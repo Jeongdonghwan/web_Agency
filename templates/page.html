@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_viz.html" as viz %}
 {% block body %}
 <main>
 <div class="hero">
@@ -22,6 +23,7 @@
       <p class="no">{{ "%02d"|format(loop.index) }}</p>
       <h2>{{ h2 }}</h2>
       <p>{{ text }}</p>
+      {% if loop.index == 1 %}{{ viz.grid(cells[0], short, cells, p.code) }}{% elif loop.index == 2 %}{{ viz.flow(area.label ~ " " ~ p.q[0], ind.name, p.code, p.S[0] ~ " · " ~ p.S[1]) }}{% endif %}
     </section>
     {% endfor %}
     <section class="faq">

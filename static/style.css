@@ -122,3 +122,57 @@ aside .btn{font-size:15px;padding:13px}
   .dock .on{background:var(--accent)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---- 그림: 지역 칸 비교 ---- */
+figure{margin:0}
+.ba{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center;margin:26px 0 8px}
+.ba-box{background:var(--paper);border:1px solid var(--line);padding:20px;height:100%}
+.ba-box.on{border-color:var(--ink);border-top:3px solid var(--accent)}
+.tag{display:inline-block;font:700 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;padding:7px 10px;background:var(--soft);color:var(--muted);margin-bottom:14px}
+.ba-box.on .tag{background:var(--accent);color:#fff}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cells span{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px;font-size:13px;font-weight:700;text-align:center;line-height:1.2;border-radius:2px}
+.cells .off{background:var(--soft);color:#b3bac5}
+.cells .near{background:#fde6e0;color:#b5321b}
+.cells .office{background:var(--deep);color:#fff}
+.cells .open{background:#f4a392;color:#5a160a}
+.cells .target{background:var(--accent);color:#fff;outline:2px solid var(--ink);outline-offset:1px}
+.cells i{position:absolute;top:-9px;right:-4px;font:700 10px/1 inherit;font-style:normal;background:#ffd84d;color:var(--ink);padding:3px 5px;border-radius:2px}
+.ba figcaption{margin-top:16px;font-size:14px;color:var(--muted);line-height:1.6}
+.ba figcaption b{display:block;font-size:17px;color:var(--ink);margin-bottom:2px}
+.ba-arrow{justify-self:center;width:36px;height:36px;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:700;z-index:1}
+.sec .ba{grid-template-columns:1fr;gap:10px}
+.sec .ba-arrow{transform:rotate(90deg)}
+.sec .cells span{min-height:38px;font-size:12px}
+
+/* ---- 그림: 검색 → 지역 번호 → 전화 연결 ---- */
+.mock{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:3px;max-width:520px;margin:26px 0 8px}
+.mock-bar{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mock-bar i{width:9px;height:9px;background:#d5d9df;border-radius:50%}
+.mock-search{display:flex;align-items:center;gap:10px;margin:16px 16px 0;padding:12px 14px;border:2px solid var(--ink)}
+.mock-search .dot{width:14px;height:14px;border:2px solid var(--accent);border-radius:50%}
+.mock-tabs{display:flex;gap:18px;padding:12px 16px 0;font-size:13px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
+.mock-tabs span{padding-bottom:9px}
+.mock-tabs .on{color:var(--ink);border-bottom:2px solid var(--accent)}
+.mock-card{margin:16px;padding:16px;border:1.5px dashed var(--accent);background:#fff7f5;display:grid;gap:5px}
+.mock-card .tag{justify-self:start;background:var(--accent);color:#fff;letter-spacing:0;font-family:inherit;font-size:12px;margin-bottom:6px}
+.mock-card b{font-size:16px}
+.mock-card .num{font:700 20px/1.3 ui-monospace,Consolas,monospace;color:var(--accent)}
+.mock-card .svc{font-size:13px;color:var(--muted)}
+.mock-call{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 16px 16px;padding:12px 14px;background:var(--deep);color:#fff;font-size:14px;font-weight:600}
+.mock-call .ar{color:var(--accent);font-weight:800}
+.mock-call .me{background:#fff;color:var(--ink);padding:4px 8px}
+.mock figcaption{padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:520px;margin-top:14px}
+.chips button{font:600 14px/1 inherit;padding:10px 12px;background:transparent;color:#c9d1dc;border:1px solid rgba(255,255,255,.3);border-radius:2px;cursor:pointer}
+.chips button.on{background:#fff;color:var(--ink);border-color:#fff}
+.flowrow{align-items:center;margin-top:8px}
+.flowrow .mock{margin-top:22px}
+.flowrow .steps{grid-template-columns:1fr;border-top:0;margin:0}
+.flowrow .steps li{position:relative;padding:0 0 26px 58px}
+.flowrow .steps li::before{position:absolute;left:0;top:0;width:38px;height:38px;display:grid;place-items:center;background:var(--accent);color:#fff;margin:0;font-size:14px}
+.flowrow .steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:44px;bottom:6px;width:1px;background:rgba(255,255,255,.3)}
+@media (max-width:860px){
+  .ba{grid-template-columns:1fr;gap:10px}.ba-arrow{transform:rotate(90deg)}
+  .cells span{min-height:40px;font-size:12px}
+}

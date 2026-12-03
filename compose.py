@@ -247,4 +247,4 @@ def compose(area, ind):
 
     return {"slug": s, "kw": kw, "h1sub": h1sub, "title": title, "desc": desc, "cat": f"{sd['name']} · {ind['group']}",
             "lead": lead, "summary": summary, "facts": facts, "sections": sections, "faq": faq,
-            "L": L, "N": N, "code": code, "cust": cust, "who": who}
+            "L": L, "N": N, "code": code, "cust": cust, "who": who, "nb": nbs, "q": q, "S": S}

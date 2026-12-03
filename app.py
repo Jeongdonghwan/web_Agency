@@ -27,6 +27,7 @@ PER_MAP = 10000
 
 app = Flask(__name__)
 app.config["JSON_AS_ASCII"] = False
+app.jinja_env.globals["j"] = j
 D = load()
 PAGES = {slug_of(a, i): (a, i) for a in D["areas"] for i in D["inds"]}
 GROUPS = {}
@@ -118,7 +119,11 @@ def home():
     desc = "타지역서비스 플레이스등록 — 지역 번호 개통, 플레이스 등록, 마케팅 서비스까지. 회선당 월 1,000원·무약정·100회선부터, 카톡·전화 상담"
     org = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "url": SITE, "telephone": TEL}
     web = {"@context": "https://schema.org", "@type": "WebSite", "name": f"{BRAND} 타지역서비스", "url": SITE}
-    return render_template("home.html", m=meta(title, desc, "/", "타지역서비스 플레이스등록", "home"), faq=faq, feat=feat,
+    demo = [("성남 누수탐지", "누수탐지", "031", "수도누수 · 열화상누수탐지"), ("부산 포장이사", "포장이사", "051", "가정이사 · 사무실이사"),
+            ("대전 하수구막힘", "하수구막힘", "042", "변기막힘 · 싱크대막힘"), ("인천 에어컨설치", "에어컨설치", "032", "벽걸이 설치 · 이전 설치"),
+            ("대구 사다리차", "사다리차", "053", "이삿짐 · 자재 양중"), ("광주 입주청소", "입주청소", "062", "입주청소 · 이사청소"),
+            ("수원 철거", "철거", "031", "상가철거 · 원상복구"), ("청주 법무사", "법무사", "043", "법인등기 · 상속등기"), ("창원 세무사", "세무사", "055", "기장 · 세무신고")]
+    return render_template("home.html", demo=demo, m=meta(title, desc, "/", "타지역서비스 플레이스등록", "home"), faq=faq, feat=feat,
                            groups=GROUPS, n_ind=len(D["inds"]), n_area=len(D["areas"]),
                            jsonld=ld(org, web, faq_ld(faq), item_list("타지역서비스 지역·업종 안내", feat)))
 
@@ -142,7 +147,10 @@ def page(slug):
                "dateModified": UPDATED, "areaServed": area["label"], "serviceType": f'{ind["name"]} 타지역서비스',
                "provider": {"@type": "Organization", "name": BRAND, "telephone": TEL, "url": SITE}}
     bc = crumbs(("홈", "/"), (sd["name"], u_sido(sd)), (area["label"], u_area(area)), (p["kw"], f"/{slug}/"))
-    return render_template("page.html", p=p, m=meta(p["title"], p["desc"], f"/{slug}/", p["kw"], slug), area=area, ind=ind, sd=sd,
+    short = area["label"].split()[-1]
+    rest = p["nb"][3:19]
+    cells = p["nb"][:3] + rest[:h(slug) % (len(rest) + 1)] + [short] + rest[h(slug) % (len(rest) + 1):]  # 사무실 예시·가까운 두 곳·나머지 사이에 이 지역
+    return render_template("page.html", p=p, cells=cells, short=short, m=meta(p["title"], p["desc"], f"/{slug}/", p["kw"], slug), area=area, ind=ind, sd=sd,
                            rel_ind=rel_ind, rel_area=rel_area, hubs=hubs, u_sido=u_sido(sd), u_area=u_area(area),
                            jsonld=ld(webpage, bc, faq_ld(p["faq"]), item_list(f'{p["kw"]} 관련 안내', rel_ind + rel_area)))
 
