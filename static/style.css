@@ -23,7 +23,7 @@ a{color:inherit}
 .cat{font:600 13px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.04em;color:var(--accent);margin:0 0 14px}
 h1{font-size:clamp(28px,4.6vw,46px);line-height:1.2;letter-spacing:-.03em;font-weight:800;margin:0 0 18px}
 h1 span{display:block}
-h1 .hero-sub{font-size:.46em;font-weight:600;letter-spacing:-.01em;color:var(--muted);margin-top:10px}
+h1 .hero-sub{font-size:.54em;font-weight:700;letter-spacing:-.01em;color:#475467;margin-top:10px}
 .lead{font-size:17px;max-width:760px;margin:0}
 .time{font-size:13px;color:var(--muted);margin:16px 0 0}
 
@@ -111,7 +111,6 @@ aside .btn{font-size:15px;padding:13px}
 @media (max-width:860px){
   .two,.cols{grid-template-columns:1fr;gap:32px}
   .hero.big{padding:44px 0}
-  .hero.big .nums{order:-1}
   .steps{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr}.codes{grid-template-columns:repeat(3,1fr)}
   .rel ul{grid-template-columns:1fr}
   aside{position:static}
@@ -175,4 +174,28 @@ figure{margin:0}
 @media (max-width:860px){
   .ba{grid-template-columns:1fr;gap:10px}.ba-arrow{transform:rotate(90deg)}
   .cells span{min-height:40px;font-size:12px}
+}
+
+/* 메인 맨 위: 짙은 바탕, 제목 먼저, 숫자는 아래 한 줄 */
+.hero.big{background:var(--deep);color:#fff;padding:76px 0 0;border-bottom:0}
+.hero.big h1{font-size:clamp(34px,6.2vw,62px);margin-bottom:22px}
+.hero.big h1 .hero-sub{font-size:.5em;font-weight:700;color:#fff;opacity:.9;margin-top:14px}
+.hero.big .lead{font-size:18px;color:#cbd5e1}
+.hero.big .text{color:#fff}
+.hero.big .nums{grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.2);margin-top:56px}
+.hero.big .nums div{padding:24px 0 30px 22px;border-bottom:0;border-left:1px solid rgba(255,255,255,.2)}
+.hero.big .nums div:first-child{border-left:0;padding-left:0}
+.hero.big .nums dt{color:#94a3b8}
+.hero.big .nums dd{font-size:38px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.picks a{border:1px solid var(--ink);padding:9px 14px;font-weight:600;font-size:15px;text-decoration:none;border-radius:2px}
+.picks a:hover{background:var(--ink);color:#fff}
+.codes b{font:700 18px/1.3 inherit;color:var(--ink)}
+@media (max-width:860px){
+  .hero.big{padding:48px 0 0}
+  .hero.big .nums{grid-template-columns:1fr 1fr;margin-top:40px}
+  .hero.big .nums div{padding:18px 0 20px 16px}
+  .hero.big .nums div:nth-child(odd){border-left:0;padding-left:0}
+  .hero.big .nums div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.2)}
+  .hero.big .nums dd{font-size:30px}
 }

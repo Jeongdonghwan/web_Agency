@@ -3,11 +3,11 @@
 {% block body %}
 <main>
 <div class="hero big">
-  <div class="wrap two">
+  <div class="wrap">
     <div>
       <p class="cat">출장 영업 · 출장 시공 업종</p>
-      <h1><span>타지역서비스 플레이스등록</span> <span class="hero-sub">지역 번호 개통부터 마케팅까지</span></h1>
-      <p class="lead">타지역서비스는 사무실이 없는 지역의 전화번호를 개통해 그 지역 손님의 전화를 받고, 그 번호로 플레이스 등록까지 진행하는 서비스입니다. {{ BRAND }}에서 가입하면 마케팅 서비스까지 함께 진행합니다.</p>
+      <h1><span>타지역서비스 플레이스등록</span> <span class="hero-sub">070 번호 개통부터 마케팅까지</span></h1>
+      <p class="lead">타지역서비스는 사무실이 없는 지역마다 070 번호를 개통해 그 지역 손님의 전화를 받고, 그 번호로 플레이스 등록까지 진행하는 서비스입니다. {{ BRAND }}에서 가입하면 마케팅 서비스까지 함께 진행합니다.</p>
       <p class="links"><a class="btn" href="#apply">가입 상담 신청</a> <a class="text" href="/qna/타지역서비스란/">타지역서비스란</a></p>
     </div>
     <dl class="nums">
@@ -22,8 +22,8 @@
   <div class="wrap">
     <p class="no">01</p>
     <h2>일은 옆 시·군에서도 나오는데, 보이는 곳은 사무실 주변뿐입니다</h2>
-    <p class="sub">지도는 등록한 주소가 기준입니다. 타지역서비스는 갈 수 있는 지역마다 그 지역 번호를 열어 이 차이를 좁힙니다.</p>
-    {{ viz.grid("김포", "성남", ["김포", "일산", "부천", "파주", "인천 서구", "광명", "시흥", "안산", "수원", "용인", "성남", "하남", "구리", "남양주", "의정부", "양주", "화성", "평택", "안양", "군포"], "031") }}
+    <p class="sub">지도는 등록한 주소가 기준입니다. 타지역서비스는 갈 수 있는 지역마다 070 번호를 열어 이 차이를 좁힙니다.</p>
+    {{ viz.grid("김포", "성남", ["김포", "일산", "부천", "파주", "인천 서구", "광명", "시흥", "안산", "수원", "용인", "성남", "하남", "구리", "남양주", "의정부", "양주", "화성", "평택", "안양", "군포"], "070") }}
   </div>
 </section>
 <section class="band dark">
@@ -32,13 +32,13 @@
     <h2>타지역서비스 플레이스등록은 이렇게 진행합니다</h2>
     <div class="two flowrow">
       <div>
-        {{ viz.flow("성남 누수탐지", "누수탐지", "031", "수도누수 · 열화상누수탐지") }}
+        {{ viz.flow("성남 누수탐지", "누수탐지", "070", "수도누수 · 열화상누수탐지") }}
         <div class="chips" role="group" aria-label="예시 업종 바꾸기">{% for q, n, c, s in demo %}<button type="button" class="{{ 'on' if loop.first }}" data-q="{{ q }}" data-n="{{ n }}" data-c="{{ c }}" data-s="{{ s }}">{{ n }}</button>{% endfor %}</div>
       </div>
     <ol class="steps">
-      <li><b>지역 번호 개통</b><span>출장 가는 지역의 지역 번호를 회선으로 개통합니다. 서울 02, 경기 031, 부산 051처럼 시·도마다 번호가 다릅니다.</span></li>
+      <li><b>070 번호 개통</b><span>출장 가는 지역마다 070 번호를 회선으로 개통합니다. 회선당 월 1,000원이고 약정이 없습니다.</span></li>
       <li><b>쓰던 전화로 연결</b><span>개통한 번호로 걸려 온 전화는 사장님 휴대폰이나 사무실 전화로 연결됩니다. 전화기를 새로 놓지 않습니다.</span></li>
-      <li><b>플레이스 등록 신청</b><span>지역 번호와 실제로 하는 서비스 항목으로 등록을 신청합니다. 승인 여부는 플랫폼 심사에 따릅니다.</span></li>
+      <li><b>플레이스 등록 신청</b><span>070 번호와 실제로 하는 서비스 항목으로 등록을 신청합니다. 승인 여부는 플랫폼 심사에 따릅니다.</span></li>
       <li><b>마케팅 서비스</b><span>가입한 업체에는 {{ BRAND }}이 마케팅 서비스를 함께 진행합니다. 범위는 상담에서 정합니다.</span></li>
     </ol>
     </div>
@@ -49,6 +49,7 @@
     <p class="no">03</p>
     <h2>타지역서비스를 쓰는 업종</h2>
     <p class="sub">손님에게 찾아가 일하는 업종과 여러 지역 의뢰를 받는 사무소가 씁니다. 업종을 누르면 그 업종의 검색어와 지역별 안내를 볼 수 있습니다.</p>
+    <p class="picks">{% for n in picks %}<a href="/업종/{{ n }}/">{{ n }}</a>{% endfor %}</p>
     <div class="groups">{% for g, inds in groups.items() %}
       <div><h3>{{ g }}</h3><p>{% for i in inds[:9] %}<a href="/업종/{{ i.name }}/">{{ i.name }}</a>{% endfor %}</p></div>{% endfor %}
     </div>
@@ -59,8 +60,8 @@
   <div class="wrap">
     <p class="no">04</p>
     <h2>지역별 타지역서비스</h2>
-    <p class="sub">시·도마다 지역 번호가 다릅니다. 지역을 누르면 그 지역에서 신청할 수 있는 업종별 안내가 나옵니다.</p>
-    <ul class="codes">{% for s in sidos %}<li><a href="/지역/{{ s.name }}/"><b>{{ s.code }}</b>{{ s.name }}<span>{{ s.areas|length }}개 {{ s.unit }}</span></a></li>{% endfor %}</ul>
+    <p class="sub">지역을 누르면 그 지역에서 신청할 수 있는 업종별 안내가 나옵니다.</p>
+    <ul class="codes">{% for s in sidos %}<li><a href="/지역/{{ s.name }}/"><b>{{ s.name }}</b><span>{{ s.areas|length }}개 {{ s.unit }}</span></a></li>{% endfor %}</ul>
   </div>
 </section>
 <section class="band">

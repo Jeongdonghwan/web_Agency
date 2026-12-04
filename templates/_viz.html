@@ -1,6 +1,6 @@
-{# 그림 두 가지: ① 지역 칸 비교(등록만 / 지역 번호를 열었을 때) ② 검색 → 지역 번호 → 쓰던 전화로 연결되는 예시 화면. 글자는 본문 문단이 아니라 그림 설명이라 p 를 쓰지 않는다. #}
+{# 그림 두 가지: ① 지역 칸 비교(등록만 / 070 번호를 열었을 때) ② 검색 → 070 번호 → 쓰던 전화로 연결되는 예시 화면. 글자는 본문 문단이 아니라 그림 설명이라 p 를 쓰지 않는다. #}
 {% macro grid(office, target, cells, code) %}
-<figure class="ba" aria-label="{{ target }} 지역 번호를 열기 전과 뒤 비교">
+<figure class="ba" aria-label="{{ target }} 070 번호를 열기 전과 뒤 비교">
   <div class="ba-box">
     <span class="tag">BEFORE</span>
     <div class="cells">{% for c in cells %}<span class="{{ 'office' if c == office else ('near' if loop.index0 in (1, 2) and c != target else 'off') }}">{% if c == office %}<i>사무실</i>{% endif %}{{ c }}</span>{% endfor %}</div>
@@ -10,20 +10,20 @@
   <div class="ba-box on">
     <span class="tag">AFTER</span>
     <div class="cells">{% for c in cells %}<span class="{{ 'office' if c == office else ('target' if c == target else 'open') }}">{% if c == office %}<i>사무실</i>{% elif c == target %}<i>{{ code }}</i>{% endif %}{{ c }}</span>{% endfor %}</div>
-    <figcaption><b>지역 번호를 열었을 때</b>{{ j(target, '을', '를') }} 포함해 갈 수 있는 지역마다 번호를 두고 플레이스 등록을 신청합니다.</figcaption>
+    <figcaption><b>070 번호를 열었을 때</b>{{ j(target, '을', '를') }} 포함해 갈 수 있는 지역마다 번호를 두고 플레이스 등록을 신청합니다.</figcaption>
   </div>
 </figure>
 {% endmacro %}
 
 {% macro flow(query, name, code, items) %}
-<figure class="mock" aria-label="{{ query }} 검색에서 지역 번호로 전화가 연결되는 예시">
+<figure class="mock" aria-label="{{ query }} 검색에서 070 번호로 전화가 연결되는 예시">
   <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="mock-search"><span class="dot" aria-hidden="true"></span><b data-q>{{ query }}</b></div>
   <div class="mock-tabs" aria-hidden="true"><span>통합</span><span class="on">플레이스</span><span>웹문서</span><span>블로그</span></div>
   <div class="mock-card">
     <span class="tag">이 자리에 등록을 신청합니다</span>
     <b><span data-n>{{ name }}</span> · 사장님 상호</b>
-    <span class="num"><span data-c>{{ code }}</span>-000-0000</span>
+    <span class="num"><span data-c>{{ code }}</span>-0000-0000</span>
     <span class="svc" data-s>{{ items }}</span>
   </div>
   <div class="mock-call"><span><span data-c>{{ code }}</span> 번호로 온 전화</span><span class="ar" aria-hidden="true">→</span><span class="me">사장님 휴대폰으로 연결</span></div>

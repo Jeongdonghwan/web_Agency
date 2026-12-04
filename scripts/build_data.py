@@ -1,5 +1,5 @@
 """python -I scripts/build_data.py — jd8.co.kr(web_Agency) 업종·시도 데이터 + 추가 업종 → data/industries.json, data/regions.json
-브랜드 본사·프랜차이즈 본사 업종군은 뺀다(찾아가는 업종이 아니라 지역 번호·플레이스 등록 대상이 아니다)."""
+브랜드 본사·프랜차이즈 본사 업종군은 뺀다(찾아가는 업종이 아니라 대상이 아니다)."""
 import collections
 import json
 from pathlib import Path
@@ -13,6 +13,9 @@ CODE = {"서울": "02", "경기": "031", "인천": "032", "강원": "033", "충�
 METRO = {"서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "제주"}  # 지역 이름 앞에 시도를 붙인다 (부산 해운대구)
 
 inds = [i for i in json.loads((SRC / "industries.json").read_text(encoding="utf-8")) if i["group"] not in BRAND]
+RENAME = {"커튼": "커텐", "폐기물처리": "폐기물", "중고가전매입": "중고가전", "화물운송": "화물", "줄눈시공": "줄눈", "페인트": "페인트시공", "방수": "방수시공"}  # 사용자가 준 업종 이름 그대로
+for i in inds:
+    i["name"] = RENAME.get(i["name"], i["name"])
 have = {i["name"] for i in inds}
 inds += [i for i in json.loads((DATA / "extra_industries.json").read_text(encoding="utf-8")) if i["name"] not in have]
 assert len({i["name"] for i in inds}) == len(inds)
