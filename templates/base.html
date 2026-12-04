@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="{{ m.og }}">{% endif %}
 <link rel="alternate" type="application/rss+xml" title="{{ BRAND }} 타지역서비스" href="/rss.xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/static/style.css?v=7">
+<link rel="stylesheet" href="/static/style.css?v=8">
 {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
 </head>
 <body>
@@ -76,6 +76,11 @@
     <p class="fine">{% for s in sidos %}<a href="/지역/{{ s.name }}/">{{ s.name }}</a>{{ " · " if not loop.last }}{% endfor %}</p>
   </div>
 </footer>
+<div class="float" aria-label="바로 상담">
+  <a class="k" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer"><b>카톡 문의</b><span>채널로 바로 상담</span></a>
+  <a class="t" href="tel:{{ TEL }}"><b>전화 상담</b><span>{{ TEL }}</span></a>
+  <a class="a" href="#apply"><b>가입 신청</b><span>상담 신청서 쓰기</span></a>
+</div>
 <div class="dock"><a href="tel:{{ TEL }}">전화 상담</a><a href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer">카톡 문의</a><a class="on" href="#apply">가입 신청</a></div>
 </body>
 </html>

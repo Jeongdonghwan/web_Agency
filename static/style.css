@@ -275,3 +275,15 @@ body{-webkit-font-smoothing:antialiased;word-break:keep-all}
   .hmap-list{border-right:0;border-top:1px solid var(--line)}
   .hmap .row:nth-child(n+5){display:none}
 }
+
+/* PC 떠 있는 상담 버튼 (휴대폰은 아래 고정 줄을 쓴다) */
+.float{position:fixed;right:24px;bottom:28px;z-index:50;display:grid;gap:8px;width:168px;animation:rise .8s 1s cubic-bezier(.2,.7,.2,1) both}
+.float a{display:grid;gap:3px;padding:13px 16px;text-decoration:none;border-radius:4px;box-shadow:0 10px 24px rgba(16,24,40,.18);transition:transform .2s,box-shadow .2s}
+.float a:hover{transform:translateX(-4px);box-shadow:0 14px 30px rgba(16,24,40,.26)}
+.float b{font-size:16px;letter-spacing:-.02em}
+.float span{font-size:12px;opacity:.8}
+.float .k{background:#fee500;color:#191600}
+.float .t{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.float .a{background:var(--accent);color:#fff}
+@media (max-width:860px){.float{display:none}}
+@media (prefers-reduced-motion:reduce){.float{animation:none}}
