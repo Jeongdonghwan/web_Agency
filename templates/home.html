@@ -3,21 +3,45 @@
 {% block body %}
 <main>
 <div class="hero big">
-  <div class="wrap">
+  <div class="wrap two">
     <div>
-      <p class="cat">출장 영업 · 출장 시공 업종</p>
+      <p class="cat">070 타지역서비스 가입 상담</p>
       <h1><span>타지역서비스 플레이스등록</span> <span class="hero-sub">070 번호 개통부터 마케팅까지</span></h1>
-      <p class="lead">타지역서비스는 사무실이 없는 지역마다 070 번호를 개통해 그 지역 손님의 전화를 받고, 그 번호로 플레이스 등록까지 진행하는 서비스입니다. {{ BRAND }}에서 가입하면 마케팅 서비스까지 함께 진행합니다.</p>
-      <p class="links"><a class="btn" href="#apply">가입 상담 신청</a> <a class="text" href="/qna/타지역서비스란/">타지역서비스란</a></p>
+      <p class="pitch">사무실이 없는 지역에서도<br>문의 전화를 받으세요.</p>
+      <p class="lead">출장 가는 지역마다 070 번호를 열고, 그 번호로 플레이스 등록을 신청합니다. {{ BRAND }}에서 가입하면 마케팅 서비스까지 함께 진행합니다.</p>
+      <p class="links"><a class="btn kakao" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer">카톡으로 문의</a>
+        <a class="btn" href="#apply">가입 상담 신청</a>
+        <a class="btn line" href="tel:{{ TEL }}">{{ TEL }}</a></p>
+      <ul class="checks"><li>회선당 월 1,000원</li><li>약정 없음</li><li>100회선부터</li><li>가입하면 마케팅 서비스 함께</li></ul>
+      <p class="more"><a class="text" href="/qna/타지역서비스란/">타지역서비스란</a> · <a class="text" href="/업종/">안내 업종 {{ n_ind }}개</a></p>
     </div>
-    <dl class="nums">
-      <div><dt>회선당 월 요금</dt><dd>1,000<small>원</small></dd></div>
-      <div><dt>약정 기간</dt><dd>없음</dd></div>
-      <div><dt>신청 단위</dt><dd>100<small>회선부터</small></dd></div>
-      <div><dt>안내 업종</dt><dd>{{ n_ind }}<small>개</small></dd></div>
-    </dl>
+    <figure class="hmap" aria-label="여러 지역 검색에 같은 업체가 등록된 예시 화면">
+      <div class="hmap-list">
+        <div class="mock-search"><span class="dot" aria-hidden="true"></span><b>누수탐지</b></div>
+        {% for a in ["성남", "용인", "하남", "경기 광주", "구리"] %}<div class="row"><b>사장님 상호</b><span>{{ a }} · 누수탐지</span><em>070-0000-0000</em></div>{% endfor %}
+      </div>
+      <div class="hmap-map" aria-hidden="true">{% for x, y in [(12,14),(34,9),(58,16),(80,10),(22,30),(46,26),(70,30),(88,40),(10,58),(30,66),(52,60),(74,64),(90,74),(18,84),(42,86),(64,82)] %}<i style="left:{{ x }}%;top:{{ y }}%"></i>{% endfor %}</div>
+      <figcaption>예시 화면입니다. 등록 승인과 노출 순위는 플랫폼이 정합니다.</figcaption>
+    </figure>
   </div>
 </div>
+<section class="band">
+  <div class="wrap">
+    <h2>이런 업체에 맞습니다</h2>
+    <ul class="worry">
+      <li>광고는 하고 싶은데 <b>어디서부터 시작할지</b> 막막한 업체</li>
+      <li>사무실 주변 말고 <b>다른 지역 손님</b>도 받고 싶은 업체</li>
+      <li><b>부담 없는 비용</b>으로 먼저 해 보고 싶은 업체</li>
+    </ul>
+    <h2>타지역서비스로 이렇게 풉니다</h2>
+    <dl class="solve">
+      <div><dt>070 번호로 <b>플레이스 등록</b></dt><dd>지역마다 연 070 번호로 플레이스 등록을 신청합니다.</dd></div>
+      <div><dt>갈 수 있는 <b>지역으로 확장</b></dt><dd>출장 가는 지역마다 번호를 두어 여러 지역 손님의 문의 전화를 받습니다.</dd></div>
+      <div><dt>회선당 <b>월 1,000원 · 무약정</b></dt><dd>약정 없이 100회선부터 가입하고, 마케팅 서비스를 함께 진행합니다.</dd></div>
+    </dl>
+    <p class="note">타지역서비스는 통신 서비스이며 플레이스 등록 승인과 검색 노출을 보장하지 않습니다.</p>
+  </div>
+</section>
 <section class="band gray">
   <div class="wrap">
     <p class="no">01</p>
