@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import quote
 from xml.sax.saxutils import escape
 
-from flask import Flask, Response, abort, redirect, render_template, request, send_file
+from flask import Flask, Response, abort, redirect, render_template, request, send_file, send_from_directory
 
 import og
 from compose import ANGLES, BRAND, KAKAO, LABEL, TEL, UPDATED, compose, h, j, kw_of, load, pick, polite, shuffle, slug_of
@@ -341,9 +341,23 @@ def sitemap_part(n):
     return urlset(f"/{s}/" for s in part) if part and n > 0 else abort(404)
 
 
+SAMPLE = HERE / "static" / "sample"
+
+
+@app.get("/sample/<sid>/")
+@app.get("/sample/<sid>/<path:f>")
+def sample(sid, f="index.html"):
+    """분야별 예시 페이지(손으로 만든 단독 HTML). 검색엔진에는 내보내지 않는다(페이지 noindex + robots Disallow)."""
+    if not (SAMPLE / sid / "index.html").exists():
+        abort(404)
+    r = send_from_directory(SAMPLE / sid, f)
+    r.headers["X-Robots-Tag"] = "noindex"
+    return r
+
+
 @app.get("/robots.txt")
 def robots():
-    return Response(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /apply\n\nSitemap: {SITE}/sitemap.xml\n", mimetype="text/plain")
+    return Response(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /apply\nDisallow: /sample/\n\nSitemap: {SITE}/sitemap.xml\n", mimetype="text/plain")
 
 
 @app.get("/rss.xml")
