@@ -41,6 +41,6 @@ web.jd8.co.kr 디자인을 그대로 쓴다 — "web 기반으로 디자인만 �
 
 ## 운영
 - 로컬: `python app.py` (5089) / 서버: gunicorn app:app
-- `.env`: SITE_URL, LAUNCH(오픈일 — 7일 안 4번 나눠 엶, 없으면 전부 열림), ADMIN_PW(관리자 /admin/ 처음 비밀번호 — 화면에서 바꾸면 leads.db 값이 우선)
+- `.env`: NAVER_VERIFY(네이버 서치어드바이저 소유 확인 태그의 content 값), SITE_URL, LAUNCH(오픈일 — 7일 안 4번 나눠 엶, 없으면 전부 열림), ADMIN_PW(관리자 /admin/ 처음 비밀번호 — 화면에서 바꾸면 leads.db 값이 우선)
 - 관리자 화면: admin.py (web.jd8 server/inquiry.py 와 같은 화면). 비밀번호 잊었을 때 `./venv/bin/python admin.py --set-pw`. 점검 `python -X utf8 scripts/test_admin.py`
 - 미배포. GitHub 저장소·DNS(law.jd8.co.kr)·서버 설정 전.

@@ -103,7 +103,7 @@ def page_links(triples):
 
 @app.context_processor
 def common():
-    return {"BRAND": BRAND, "NAME": NAME, "TEL": TEL, "KAKAO": KAKAO, "UPDATED": UPDATED, "SITE": SITE, "sidos": D["sidos"]}
+    return {"NAVER": os.environ.get("NAVER_VERIFY", ""), "BRAND": BRAND, "NAME": NAME, "TEL": TEL, "KAKAO": KAKAO, "UPDATED": UPDATED, "SITE": SITE, "sidos": D["sidos"]}
 
 
 @app.get("/")
@@ -354,10 +354,10 @@ def robots():
 
 @app.get("/rss.xml")
 def rss():
-    """글(블로그)이 없는 사이트라 Q&A 전부 + 페이지 일부를 본문 전체로 싣는다 (50개까지)."""
+    """글(블로그)이 없는 사이트라 열린 키워드 페이지 50개를 본문 전체로 싣는다. Q&A 는 답이 짧아(300자 미만) 넣지 않는다 — 네이버 RSS 가이드 '모든 내용'."""
     when = format_datetime(datetime.datetime.fromisoformat(UPDATED + "T09:00:00+09:00"))
-    items = [(q["q"], f'/qna/{q["slug"]}/', " ".join(q["a"])) for q in QNA]
-    for s in open_slugs(today())[:50 - len(items)]:
+    items = []
+    for s in open_slugs(today())[:50]:
         p = compose(*PAGES[s])
         items.append((p["kw"], f"/{s}/", " ".join([p["lead"], p["summary"]] + [f"{h2}. {t}" for h2, t in p["sections"]])))
     body = "".join(f"<item><title>{escape(t)}</title><link>{url(p)}</link><guid>{url(p)}</guid><pubDate>{when}</pubDate>"
