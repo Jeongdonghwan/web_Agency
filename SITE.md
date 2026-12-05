@@ -32,8 +32,12 @@ programmatic-seo composer-patterns §5-1~§5-4 그대로: h1 = 키워드 + 수�
 - 화면·주소: `python -I scripts/smoke.py`
 - 2단계 check_all: Flask 라 빌드 폴더가 없어 해당 없음 / 3단계 live_check: 배포 뒤
 
-## 디자인
-남색(#101b33) + 황동색(#9a6a1c) + 따뜻한 회색 띠, 제목은 Noto Serif KR, 본문 Pretendard. 맨 위는 검색어 → 사무소 페이지 예시 화면(분야가 번갈아 바뀜).
+## 디자인 (2026-12-05 사용자 지시로 교체)
+
+web.jd8.co.kr 디자인을 그대로 쓴다 — "web 기반으로 디자인만 법률 쪽으로". 
+- `static/web.css` = jd8_web_prj 빌드 CSS 복사본(파란색 5개만 남색으로 치환), `static/law.css` = 법률 색 변수(남색 #1d3a6b + 금색 강조).
+- 템플릿은 web.jd8 마크업 클래스 그대로(hd·page-hd·hd-cols·serp·sec·sh·tbl·faq·related·links·side·closing·ft·sticky·float·inq).
+- web.jd8 CSS 를 바꾸면 이 복사본도 다시 복사하고 같은 치환을 한다.
 
 ## 운영
 - 로컬: `python app.py` (5089) / 서버: gunicorn app:app

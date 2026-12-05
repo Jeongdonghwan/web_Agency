@@ -119,6 +119,7 @@ def home():
             for i in [D["ind"][n]] for x in [i["services"][1]]]
     return render_template("home.html", demo=demo, m=meta(title, desc, "/", "법률 홈페이지 제작", "home"), faq=faq, feat=feat,
                            cats=CATS, n_ind=len(D["inds"]), n_area=len(D["areas"]), n_page=len(PAGES),
+                           tiles=[a["label"].split()[-1] for a in D["sido"]["경기"]["areas"]][:20],
                            jsonld=ld(org, web, faq_ld(faq), item_list("분야·지역별 법률 홈페이지 제작 안내", feat)))
 
 

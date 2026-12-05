@@ -1,0 +1,11 @@
+/* 법률 색: web.jd8 디자인(web.css)은 그대로 두고 색만 바꾼다 — 짙은 남색 + 차분한 금색 강조 */
+.theme-law { --ink: #0f1d33; --text: #2a3445; --muted: #667085; --line: #e2e6ee; --soft: #f5f6f9; --tint: #eef1f7;
+  --accent: #1d3a6b; --accent-d: #142a4f; --primary: #0c1729; }
+.theme-law .logo b { background: var(--ink); color: #e3c27a; }
+.theme-law em.hl { color: #a8823a; }
+.theme-law .hero { background: radial-gradient(900px 480px at 86% 6%, #e9edf6 0%, rgba(233, 237, 246, 0) 62%), #fff; }
+.theme-law .mark { background: linear-gradient(transparent 62%, #efe2c2 62%); }
+.theme-law .hero-sub { color: var(--accent); }
+.theme-law .tbl caption { caption-side: top; text-align: left; font-weight: 700; color: var(--ink); padding: 0 0 10px; }
+.theme-law .hero .hd-visual { align-self: center; }
+.theme-law .closing .wrap { background: linear-gradient(135deg, #1d3a6b, #0c1729); }

@@ -1,26 +1,20 @@
 {% extends "base.html" %}
 {% block body %}
 <main>
-<div class="hero">
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href="/qna/">Q&amp;A</a></nav>
-    <p class="cat">Q&amp;A · {{ q.group }}</p>
-    <h1><span>{{ q.q }}</span></h1>
-    <p class="lead">{{ q.a[0] }}</p>
-    <p class="time">게시 <time datetime="{{ q.date }}">{{ q.date }}</time> · 최종 수정 <time datetime="{{ UPDATED }}">{{ UPDATED }}</time></p>
-  </div>
-</div>
+<div class="page-hd"><div class="wrap">
+  <nav class="crumb" aria-label="브레드크럼"><span><a href="/">홈</a></span><span><i>/</i><a href="/qna/">자주 묻는 질문</a></span><span><i>/</i>{{ q.group }}</span></nav>
+  <h1><span>{{ q.q }}</span></h1>
+  <p class="lead">{{ q.a[0] }}</p>
+  <p class="note">게시 <time datetime="{{ q.date }}">{{ q.date }}</time> · 최종 수정 <time datetime="{{ UPDATED }}">{{ UPDATED }}</time></p>
+</div></div>
 <div class="wrap">
-  <article class="wide">
-    <section class="sec"><h2>이유와 자세한 내용</h2>{% for t in q.a[1:] %}<p>{{ t }}</p>{% endfor %}</section>
-    <section class="sec"><h2>상담 전에 확인할 것</h2><ul class="sq">{% for c in q.check %}<li>{{ c }}</li>{% endfor %}</ul></section>
-    <section class="rel">
-      <h2>다른 질문</h2>
-      <ul>{% for t, href in more %}<li><a href="{{ href }}">{{ t }}</a></li>{% endfor %}</ul>
-      <h2>지역·분야별 안내</h2>
-      <ul>{% for t, href, img in feat %}<li><a href="{{ href }}">{{ t }}</a></li>{% endfor %}<li><a href="/분야/">분야별 법률 홈페이지 제작</a></li><li><a href="/지역/">지역별 법률 홈페이지 제작</a></li></ul>
-    </section>
-  </article>
+  <section class="sec"><header class="sh"><h2>이유와 자세한 내용</h2></header>{% for t in q.a[1:] %}<p>{{ t }}</p>{% endfor %}</section>
+  <section class="sec"><header class="sh"><h2>상담 전에 확인할 것</h2></header>
+    <ol class="jobs">{% for c in q.check %}<li><div><b>확인 {{ loop.index }}</b><span>{{ c }}</span></div></li>{% endfor %}</ol></section>
+  <section class="sec"><header class="sh"><h2>다른 질문</h2></header>
+    <div class="related">{% for t, href in more %}<a href="{{ href }}">{{ t }}<span>답 보기</span></a>{% endfor %}</div></section>
+  <section class="sec"><header class="sh"><h2>지역·분야별 안내</h2></header>
+    <div class="links">{% for t, href, img in feat %}<a href="{{ href }}">{{ t }}</a>{% endfor %}<a href="/분야/">분야별 법률 홈페이지 제작</a><a href="/지역/">지역별 법률 홈페이지 제작</a></div></section>
 </div>
 </main>
 {% endblock %}
