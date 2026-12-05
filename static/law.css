@@ -20,3 +20,8 @@
 .theme-law .sample-cap span { color: #e3c27a; }
 /* 히어로 제목: 직업명은 남색 칸 + 흰 글씨, '전국에서'는 금색 형광펜, 나머지는 진한 글씨 — 금색 글자가 많으면 흐려 보인다 */
 .theme-law .hero h1 em.hl { color: var(--ink); background: linear-gradient(transparent 58%, #e9cf8f 58%, #e9cf8f 92%, transparent 92%); }
+/* 히어로 제목 더 크게·진하게 (2차) */
+.theme-law .hero h1 { font-size: clamp(2.5rem, 6.2vw, 4.7rem); letter-spacing: -.045em; color: #0a1424; }
+.theme-law .hero h1 em.hl { background: linear-gradient(transparent 55%, #f5c542 55%, #f5c542 94%, transparent 94%); }
+.theme-law .rot { background: #13306b; box-shadow: 0 .08em 0 #f5c542; }
+@media (max-width: 560px) { .theme-law .hero h1 { font-size: clamp(2.3rem, 11.2vw, 3.2rem); } }
