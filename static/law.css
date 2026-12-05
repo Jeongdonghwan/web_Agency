@@ -14,3 +14,7 @@
 .theme-law .rot .w { display: inline-block; animation: lawWordIn .45s cubic-bezier(.16, 1, .3, 1); }
 @keyframes lawWordIn { from { opacity: 0; transform: translateY(85%); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .theme-law .rot .w { animation: none; } }
+
+/* 예시 페이지 9개 → PC 3열(4열이면 마지막 줄에 1개만 남는다) */
+@media (min-width: 901px) { .theme-law .samples { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.theme-law .sample-cap span { color: #e3c27a; }

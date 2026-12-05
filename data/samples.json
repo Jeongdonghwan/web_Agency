@@ -1,0 +1,83 @@
+[
+ {
+  "id": "divorce",
+  "mobile": "/static/sample/m/divorce.jpg",
+  "href": "/sample/divorce/",
+  "img": "/static/sample/thumb/divorce.jpg",
+  "label": "이혼",
+  "title": "이혼변호사 전국 상담 페이지",
+  "hook": "'지역 + 이혼변호사' 검색마다 상담 예약으로"
+ },
+ {
+  "id": "criminal",
+  "mobile": "/static/sample/m/criminal.jpg",
+  "href": "/sample/criminal/",
+  "img": "/static/sample/thumb/criminal.jpg",
+  "label": "형사",
+  "title": "형사변호사 전국 상담 페이지",
+  "hook": "조사 통보를 받고 검색한 의뢰인이 바로 전화"
+ },
+ {
+  "id": "traffic",
+  "mobile": "/static/sample/m/traffic.jpg",
+  "href": "/sample/traffic/",
+  "img": "/static/sample/thumb/traffic.jpg",
+  "label": "교통사고",
+  "title": "교통사고 전국 상담 페이지",
+  "hook": "합의 전에 알아보는 의뢰인을 먼저 만납니다"
+ },
+ {
+  "id": "inherit",
+  "mobile": "/static/sample/m/inherit.jpg",
+  "href": "/sample/inherit/",
+  "img": "/static/sample/thumb/inherit.jpg",
+  "label": "상속",
+  "title": "상속 전국 상담 페이지",
+  "hook": "기한을 검색한 유족이 읽고 바로 상담 신청"
+ },
+ {
+  "id": "hoesaeng",
+  "mobile": "/static/sample/m/hoesaeng.jpg",
+  "href": "/sample/hoesaeng/",
+  "img": "/static/sample/thumb/hoesaeng.jpg",
+  "label": "개인회생",
+  "title": "개인회생 전국 상담 페이지",
+  "hook": "'지역 + 개인회생' 검색어마다 이런 페이지가 하나씩"
+ },
+ {
+  "id": "beopmusa",
+  "mobile": "/static/sample/m/beopmusa.jpg",
+  "href": "/sample/beopmusa/",
+  "img": "/static/sample/thumb/beopmusa.jpg",
+  "label": "법무사",
+  "title": "법무사 등기 전국 안내 페이지",
+  "hook": "등기·내용증명을 찾는 의뢰인이 서류부터 확인"
+ },
+ {
+  "id": "haengjeongsa",
+  "mobile": "/static/sample/m/haengjeongsa.jpg",
+  "href": "/sample/haengjeongsa/",
+  "img": "/static/sample/thumb/haengjeongsa.jpg",
+  "label": "행정사",
+  "title": "행정사 전국 상담 페이지",
+  "hook": "비자·인허가를 검색한 의뢰인이 사무소까지"
+ },
+ {
+  "id": "semusa",
+  "mobile": "/static/sample/m/semusa.jpg",
+  "href": "/sample/semusa/",
+  "img": "/static/sample/thumb/semusa.jpg",
+  "label": "세무사",
+  "title": "세무사 전국 상담 페이지",
+  "hook": "신고 시기마다 검색하는 사장님을 만납니다"
+ },
+ {
+  "id": "nomusa",
+  "mobile": "/static/sample/m/nomusa.jpg",
+  "href": "/sample/nomusa/",
+  "img": "/static/sample/thumb/nomusa.jpg",
+  "label": "노무사",
+  "title": "노무사 전국 상담 페이지",
+  "hook": "산재·해고를 검색한 근로자가 바로 상담"
+ }
+]

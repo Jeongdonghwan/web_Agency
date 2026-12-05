@@ -117,7 +117,7 @@ def home():
     demo = [(f'{a} {x["searches"][0]}', i["name"], x["name"], polite(x["note"])) for a, n in
             [("수원", "이혼변호사"), ("부산", "개인회생"), ("대전", "형사변호사"), ("인천", "법무사"), ("대구", "세무사"), ("천안", "노무사")]
             for i in [D["ind"][n]] for x in [i["services"][1]]]
-    return render_template("home.html", demo=demo, m=meta(title, desc, "/", "법률 홈페이지 제작", "home"), faq=faq, feat=feat,
+    return render_template("home.html", samples=SAMPLES, demo=demo, m=meta(title, desc, "/", "법률 홈페이지 제작", "home"), faq=faq, feat=feat,
                            cats=CATS, n_ind=len(D["inds"]), n_area=len(D["areas"]), n_page=len(PAGES),
                            tiles=[a["label"].split()[-1] for a in D["sido"]["경기"]["areas"]][:20],
                            jsonld=ld(org, web, faq_ld(faq), item_list("분야·지역별 법률 홈페이지 제작 안내", feat)))
@@ -235,6 +235,7 @@ def area_hub(sido, area):
 
 
 QNA = json.loads((HERE / "data" / "qna.json").read_text(encoding="utf-8"))
+SAMPLES = json.loads((HERE / "data" / "samples.json").read_text(encoding="utf-8"))  # scripts/samples.py 가 만든다
 QNA_BY = {q["slug"]: q for q in QNA}
 
 
