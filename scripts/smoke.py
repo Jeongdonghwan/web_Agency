@@ -4,9 +4,9 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 import app as A
 c = A.app.test_client()
-paths = ["/", "/성남-누수탐지-타지역서비스/", "/부산-해운대구-법무사-타지역서비스/", "/업종/", "/업종/누수탐지/", "/지역/", "/지역/경기/", "/지역/경기/성남/",
+paths = ["/", "/성남-누수탐지-타지역서비스-플레이스-등록/", "/부산-해운대구-법무사-타지역서비스-플레이스-등록/", "/업종/", "/업종/누수탐지/", "/지역/", "/지역/경기/", "/지역/경기/성남/",
          "/지역/부산/부산-해운대구/", "/qna/", "/qna/타지역서비스-요금/", "/sitemap.xml", "/sitemap-hubs.xml", "/sitemap-1.xml", "/sitemap-9.xml", "/robots.txt", "/rss.xml",
-         "/og/성남-누수탐지-타지역서비스.webp", "/og/home.webp", "/og/아무거나.webp", "/없는-주소/", "/신청완료/"]
+         "/og/성남-누수탐지-타지역서비스-플레이스-등록.webp", "/og/home.webp", "/og/아무거나.webp", "/없는-주소/", "/신청완료/"]
 for p in paths:
     r = c.get(p)
     body = r.get_data(as_text=True) if "image" not in r.mimetype else ""

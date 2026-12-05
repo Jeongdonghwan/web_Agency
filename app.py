@@ -116,15 +116,15 @@ def home():
            ("요금은 얼마인가요?", "회선당 월 1,000원입니다. 약정은 없고 100회선부터 신청합니다."),
            ("가입하면 무엇을 더 해 주나요?", f"{BRAND}이 마케팅 서비스를 함께 진행합니다. 범위는 업종과 신청 지역 수에 따라 달라 상담에서 안내합니다."),
            ("플레이스 등록은 반드시 승인되나요?", "아닙니다. 플랫폼 심사를 거치며 승인 여부와 노출 순위는 약속하지 않습니다.")]
-    title = f"타지역서비스 플레이스등록 070 번호 개통부터 마케팅까지 | {BRAND}"
-    desc = "타지역서비스 플레이스등록 — 070 번호 개통, 플레이스 등록, 마케팅 서비스까지. 회선당 월 1,000원·무약정·100회선부터, 카톡·전화 상담"
+    title = f"타지역서비스 플레이스 등록 070 번호 개통부터 마케팅까지 | {BRAND}"
+    desc = "타지역서비스 플레이스 등록 — 070 번호 개통부터 마케팅 서비스까지. 회선당 월 1,000원·무약정·100회선부터, 카톡·전화 상담"
     org = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "url": SITE, "telephone": TEL}
     web = {"@context": "https://schema.org", "@type": "WebSite", "name": f"{BRAND} 타지역서비스", "url": SITE}
     demo = [("성남 누수탐지", "누수탐지", "070", "수도누수 · 열화상누수탐지"), ("부산 포장이사", "포장이사", "070", "가정이사 · 사무실이사"),
             ("대전 하수구막힘", "하수구막힘", "070", "변기막힘 · 싱크대막힘"), ("인천 에어컨설치", "에어컨설치", "070", "벽걸이 설치 · 이전 설치"),
             ("대구 사다리차", "사다리차", "070", "이삿짐 · 자재 양중"), ("광주 입주청소", "입주청소", "070", "입주청소 · 이사청소"),
             ("수원 철거", "철거", "070", "상가철거 · 원상복구"), ("청주 법무사", "법무사", "070", "법인등기 · 상속등기"), ("창원 세무사", "세무사", "070", "기장 · 세무신고")]
-    return render_template("home.html", demo=demo, picks=PICKS, m=meta(title, desc, "/", "타지역서비스 플레이스등록", "home"), faq=faq, feat=feat,
+    return render_template("home.html", demo=demo, picks=PICKS, m=meta(title, desc, "/", "타지역서비스 플레이스 등록", "home"), faq=faq, feat=feat,
                            groups=GROUPS, n_ind=len(D["inds"]), n_area=len(D["areas"]),
                            jsonld=ld(org, web, faq_ld(faq), item_list("타지역서비스 지역·업종 안내", feat)))
 
@@ -156,7 +156,17 @@ def page(slug):
                            jsonld=ld(webpage, bc, faq_ld(p["faq"]), item_list(f'{p["kw"]} 관련 안내', rel_ind + rel_area)))
 
 
+def fit80(desc):
+    """description 80자: 넘으면 쉼표로 나뉜 마지막 덩어리부터 뺀다."""
+    while len(desc) > 80 and ", " in desc:
+        desc = desc.rsplit(", ", 1)[0]
+    return desc
+
+
 def hub(kw, sub, desc, path, cat, paras, lists, faq, trail):
+    desc = fit80(desc)
+    if isinstance(sub, list):  # 수식어 후보: 키워드와 합쳐 40자 안에 드는 첫 후보, 없으면 마지막(가장 짧은) 후보
+        sub = next((x for x in sub if len(f"{kw} {x}") <= 40), sub[-1])
     head = f"{kw} {sub}"
     title = f"{head} | {BRAND}" if len(f"{head} | {BRAND}") <= 40 else head
     items = [x for _, links in lists for x in links if len(x) == 3][:30]
@@ -174,10 +184,10 @@ HUB_FAQ = [("요금은 얼마인가요?", "회선당 월 1,000원입니다. 약�
 @app.get("/업종/")
 def ind_index():
     lists = [(g, [(i["name"], u_ind(i)) for i in inds]) for g, inds in GROUPS.items()]
-    paras = [f"타지역서비스 플레이스등록은 찾아가는 일을 하는 업종이 사무실 없는 지역의 번호를 열고 플레이스에 등록하는 서비스입니다. "
+    paras = [f"타지역서비스 플레이스 등록은 찾아가는 일을 하는 업종이 사무실 없는 지역의 번호를 열고 플레이스에 등록하는 서비스입니다. "
              f"{len(GROUPS)}개 업종군 {len(D['inds'])}개 업종의 안내를 업종별로 나눠 두었습니다.",
              "업종을 고르면 그 업종의 손님이 쓰는 검색어와 등록할 서비스 항목, 지역별 안내를 볼 수 있습니다. 요금은 회선당 월 1,000원, 무약정, 100회선부터입니다."]
-    return hub("업종별 타지역서비스", f"{len(D['inds'])}개 업종 플레이스등록 안내",
+    return hub("업종별 타지역서비스", f"{len(D['inds'])}개 업종 플레이스 등록 안내",
                f"업종별 타지역서비스 — 누수탐지·이사·에어컨설치 등 {len(D['inds'])}개 업종의 070 번호 개통과 플레이스 등록 안내. 회선당 월 1,000원, 상담 {TEL}",
                "/업종/", "업종", paras, lists, HUB_FAQ, [("업종", "/업종/")])
 
@@ -194,7 +204,7 @@ def ind_hub(name):
              "요금은 회선당 월 1,000원이고 약정이 없으며 100회선부터 신청합니다. 아래에서 지역을 고르면 그 지역 검색어 기준으로 정리한 안내를 볼 수 있습니다."]
     lists = [(f'{s["name"]} {name} {SUFFIX}', page_links([(dict(a, sido=s), ind) for a in s["areas"]])) for s in D["sidos"]]
     lists = [(t, links) for t, links in lists if links]
-    return hub(kw, pick([f"{S[0]}·{S[1]} 문의를 070 번호로", "070 번호 개통과 플레이스 등록"], name),
+    return hub(kw, [pick([f"{S[0]}·{S[1]} 문의를 070 번호로", "070 번호 개통부터 마케팅까지"], name), f"{S[0]} 문의를 070 번호로", "070 번호 개통", "월 1,000원"],
                f"{kw} — {S[0]}·{S[1]} 문의를 070 번호로 받는 방법과 플레이스 등록. 회선당 월 1,000원·무약정, 상담 {TEL}"[:80],
                u_ind(ind), ind["group"], paras, lists, HUB_FAQ, [("업종", "/업종/"), (kw, u_ind(ind))])
 
@@ -239,7 +249,7 @@ def area_hub(sido, area):
              f"요금은 회선당 월 1,000원이고 약정이 없으며 100회선부터 신청합니다. 아래에서 업종을 고르면 {L} 손님이 쓰는 검색어 기준으로 정리한 안내를 볼 수 있습니다."]
     lists = [(f"{L} {g}", page_links([(a, i) for i in inds])) for g, inds in GROUPS.items()]
     lists = [(t, links) for t, links in lists if links]
-    return hub(kw, "070 번호 개통과 업종별 플레이스 등록",
+    return hub(kw, ["업종별 070 번호 개통 안내", "업종별 070 번호 안내", "업종별 안내"],
                f"{kw} — 070 번호 개통과 플레이스 등록을 업종별로 안내. 회선당 월 1,000원·무약정, 상담 {TEL}",
                u_area(a), s["name"], paras, lists, HUB_FAQ, [(s["name"], u_sido(s)), (kw, u_area(a))])
 
@@ -251,7 +261,7 @@ QNA_BY = {q["slug"]: q for q in QNA}
 @app.get("/qna/")
 def qna_index():
     lists = [(g, [(q["q"], f'/qna/{q["slug"]}/') for q in QNA if q["group"] == g]) for g in dict.fromkeys(q["group"] for q in QNA)]
-    paras = ["타지역서비스 플레이스등록을 알아보는 사장님이 자주 묻는 질문을 모았습니다. 질문을 누르면 답과 이유, 확인할 것을 볼 수 있습니다."]
+    paras = ["타지역서비스 플레이스 등록을 알아보는 사장님이 자주 묻는 질문을 모았습니다. 질문을 누르면 답과 이유, 확인할 것을 볼 수 있습니다."]
     return hub("타지역서비스 자주 묻는 질문", "요금·가입 조건·플레이스 등록",
                f"타지역서비스 자주 묻는 질문 — 요금, 약정, 신청 단위, 플레이스 등록 심사, 마케팅 서비스까지 질문별로 답합니다. 상담 {TEL}",
                "/qna/", "Q&A", paras, lists, [(q["q"], q["a"][0]) for q in QNA[:4]], [("Q&A", "/qna/")])
@@ -261,7 +271,14 @@ def qna_index():
 def qna_page(slug):
     q = QNA_BY.get(slug) or abort(404)
     path = f"/qna/{slug}/"
-    desc = q["a"][0] if 45 <= len(q["a"][0]) <= 80 else (q["a"][0] + f" 상담 {TEL}")[:80]
+    desc = q["a"][0]
+    for more_s in q["a"][1:] + [f"카톡·전화 {TEL} 상담."]:  # 45자에 못 미치면 다음 문장을 붙인다(80자 안에서)
+        if len(desc) >= 45:
+            break
+        if len(f"{desc} {more_s}") <= 80:
+            desc = f"{desc} {more_s}"
+    if len(desc) < 45:
+        desc = f"{q['q']} {desc}"[:80]
     more = [(x["q"], f'/qna/{x["slug"]}/') for x in QNA if x is not q][:6]
     feat = page_links([(pick(D["areas"], slug + i["name"]), i) for i in shuffle(D["inds"], slug)[:6]])
     title = q["q"] if len(q["q"]) + len(BRAND) + 3 > 40 else f'{q["q"]} | {BRAND}'
@@ -367,7 +384,7 @@ def rss():
     body = "".join(f"<item><title>{escape(t)}</title><link>{url(p)}</link><guid>{url(p)}</guid><pubDate>{when}</pubDate>"
                    f"<description>{escape(d)}</description></item>" for t, p, d in items)
     return xml(f'<rss version="2.0"><channel><title>{BRAND} 타지역서비스</title><link>{SITE}/</link>'
-               f"<description>타지역서비스 플레이스등록 안내</description>{body}</channel></rss>")
+               f"<description>타지역서비스 플레이스 등록 안내</description>{body}</channel></rss>")
 
 
 @app.get("/og/<slug>.webp")
@@ -377,7 +394,7 @@ def og_image(slug):
     elif slug.startswith("qna-") and slug[4:] in QNA_BY:
         kw, tag = QNA_BY[slug[4:]]["q"], "Q&A"
     elif slug == "home" or slug in {p.strip("/").replace("/", "-") for p in hub_paths()}:  # 아는 주소만 그린다
-        kw, tag = {"home": "타지역서비스 플레이스등록"}.get(slug, slug.replace("-", " ")), "JD8 타지역서비스"
+        kw, tag = {"home": "타지역서비스 플레이스 등록"}.get(slug, slug.replace("-", " ")), "JD8 타지역서비스"
     else:
         abort(404)
     resp = send_file(og.card_file(slug, kw, tag), mimetype="image/webp")

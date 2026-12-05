@@ -10,8 +10,8 @@ DATA = Path(__file__).parent / "data"
 BRAND = "JD8"
 TEL = "1566-3046"
 KAKAO = "https://pf.kakao.com/_Izxnxgn/chat"
-UPDATED = "2026-12-04"  # 본문·title 을 바꾼 날 올린다 (sitemap lastmod · <time> · dateModified 가 여기서 나온다)
-SUFFIX = "타지역서비스"
+UPDATED = "2026-12-05"  # 본문·title 을 바꾼 날 올린다 (sitemap lastmod · <time> · dateModified 가 여기서 나온다)
+SUFFIX = "타지역서비스 플레이스 등록"  # 사용자 지정 키워드 (2026-12-05)
 OFFICE = {"법률·전문직": "의뢰인", "회생·채무": "의뢰인", "대출·금융": "고객"}  # 사무소형 업종군: 손님을 부르는 말
 
 
@@ -111,14 +111,17 @@ def compose(area, ind):
     S = (S * 3)[:3]
     q = [x["searches"][0] for x in svcs]
     q = (q * 2)[:2]
-    note = [polite(x["note"]) for x in svcs]
+    # 서비스 설명이 비어 있는 업종(브랜드·프랜차이즈 본사 50개)은 업종의 고르는 기준·본사 문장으로 채운다
+    alt = [ind[k] for k in ("decide", "hq", "radius") if (ind.get(k) or "").strip()]
+    note = [polite(x["note"]) if (x.get("note") or "").strip() else polite(alt[i % len(alt)]) for i, x in enumerate(svcs)]
     cust_i, cust_n, who_g = j(cust, "이", "가"), j(cust, "은", "는"), j(who, "이", "가")
     L_n, N_l = j(L, "은", "는"), j(N, "을", "를")
 
-    subs = [f"{code} 번호 개통과 플레이스 등록", f"{S[0]} 문의를 {code} 번호로 받기", f"플레이스 등록부터 {S[0]} 홍보까지",
-            f"{nb[0]}·{nb[1]}까지 070 번호로 넓히기", "070 번호와 플레이스 등록"]
-    fit = [x for x in subs[:4] if len(f"{kw} {x}") <= 40]
-    h1sub = pick(fit, s + "h1") if fit else (subs[4] if len(f"{kw} {subs[4]}") <= 40 else "")
+    # h1 수식어: 키워드에 '플레이스 등록'이 이미 있어 수식어는 번호·요금·서비스 쪽으로. 40자 안에 드는 것 중 해시로 고른다(짧은 것은 긴 키워드용 대비).
+    subs = [f"{code} 번호 개통부터 마케팅까지", f"{S[0]} 문의를 {code} 번호로", f"{nb[0]}·{nb[1]}까지 넓히기", f"{code} 번호로 {S[0]} 문의 받기",
+            "회선당 월 1,000원·무약정", f"{code} 번호 개통", "월 1,000원", "무약정"]
+    fit = [x for x in subs[:5] if len(f"{kw} {x}") <= 40] or [x for x in subs[5:] if len(f"{kw} {x}") <= 40][:1]
+    h1sub = pick(fit, s + "h1") if fit else ""
     head = f"{kw} {h1sub}".strip()
     title = f"{head} | {BRAND}" if len(f"{head} | {BRAND}") <= 40 else head
 
@@ -178,10 +181,11 @@ def compose(area, ind):
          f"검색창에는 '{L} {q[0]}', '{L} {q[1]}'처럼 지역 이름과 필요한 일이 함께 들어옵니다."],
         [f"{L}의 {S[0]} 문의는 대개 이럴 때 들어옵니다 — {note[0]}", f"{L}에서 먼저 볼 것은 {S[0]}입니다 — {note[0]}"],
         [f"{L} {cust_n} {S[1]}도 따로 검색합니다 — {note[1 % len(note)]}", f"{L}에서는 {S[1]} 문의도 이어집니다 — {note[1 % len(note)]}"],
-        [f"그래서 플레이스에 등록할 때 {S[0]}·{S[1]}·{S[2]}처럼 실제로 하는 일을 서비스 항목으로 적습니다.",
-         f"등록 정보의 서비스 항목에는 {S[0]}, {S[1]}, {S[2]}처럼 실제로 하는 일만 넣습니다."],
+        [f"그래서 플레이스에 등록할 때 {S[0]}·{S[1]}·{S[2]}처럼 실제로 하는 일을 서비스 항목으로 빠짐없이 적습니다.",
+         f"등록 정보의 서비스 항목에는 {S[0]}, {S[1]}, {S[2]}처럼 실제로 하는 일만 골라 넣습니다."],
     ], [[f"{L} 등록은 문의가 느는 때보다 먼저 마쳐 두는 편이 좋습니다 — {polite(ind['season'])}"],
-        [f"{nb[0]}·{nb[2]}에서도 같은 검색이 생기므로 지역마다 번호를 따로 둡니다."]])
+        [f"{nb[0]}·{nb[2]}에서도 같은 검색이 생기므로 지역마다 번호를 따로 둡니다."],
+        [f"{L} 문의도 같은 070 번호로 받습니다."]])
 
     p4 = para(s + "p4", [
         [f"{kw} 요금은 070 번호 1회선에 월 1,000원입니다.", f"요금은 {code} 번호 1회선에 월 1,000원입니다."],

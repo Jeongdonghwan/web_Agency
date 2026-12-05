@@ -1,18 +1,17 @@
 """python -I scripts/build_data.py — jd8.co.kr(web_Agency) 업종·시도 데이터 + 추가 업종 → data/industries.json, data/regions.json
-브랜드 본사·프랜차이즈 본사 업종군은 뺀다(찾아가는 업종이 아니라 대상이 아니다)."""
+전 업종을 넣는다(브랜드·프랜차이즈 본사 포함 — 사용자 결정 2026-12-05)."""
 import collections
 import json
 from pathlib import Path
 
 SRC = Path("C:/side_Prj/web_Agency/data/webdoc")
 DATA = Path(__file__).parent.parent / "data"
-BRAND = {"화장품 브랜드", "건강기능식품 브랜드", "식품 브랜드", "생활·펫 브랜드", "프랜차이즈 본사"}
 CODE = {"서울": "02", "경기": "031", "인천": "032", "강원": "033", "충남": "041", "대전": "042", "충북": "043", "세종": "044",
         "부산": "051", "울산": "052", "대구": "053", "경북": "054", "경남": "055", "전남": "061", "광주": "062", "전북": "063",
         "제주": "064"}
 METRO = {"서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "제주"}  # 지역 이름 앞에 시도를 붙인다 (부산 해운대구)
 
-inds = [i for i in json.loads((SRC / "industries.json").read_text(encoding="utf-8")) if i["group"] not in BRAND]
+inds = [i for i in json.loads((SRC / "industries.json").read_text(encoding="utf-8"))]
 RENAME = {"커튼": "커텐", "폐기물처리": "폐기물", "중고가전매입": "중고가전", "화물운송": "화물", "줄눈시공": "줄눈", "페인트": "페인트시공", "방수": "방수시공"}  # 사용자가 준 업종 이름 그대로
 for i in inds:
     i["name"] = RENAME.get(i["name"], i["name"])
