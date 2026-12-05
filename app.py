@@ -1,10 +1,9 @@
 """타지역서비스 가입 안내 사이트 (taji.jd8.co.kr). 페이지를 파일로 만들지 않고 요청 때 조합기로 그린다.
 실행: python app.py (로컬 5088) / 서버: gunicorn app:app
-.env: SITE_URL, LAUNCH(오픈일 YYYY-MM-DD — 없으면 전부 열림), ADMIN_PW(가입 상담 신청 내역 보기), SECRET_KEY"""
+.env: SITE_URL, LAUNCH(오픈일 YYYY-MM-DD — 없으면 전부 열림), ADMIN_PW(관리자 /admin/ 처음 비밀번호), NAVER_VERIFY(네이버 소유 확인 content 값)"""
 import datetime
 import json
 import os
-import sqlite3
 from email.utils import format_datetime
 from functools import lru_cache
 from pathlib import Path
@@ -13,7 +12,9 @@ from xml.sax.saxutils import escape
 
 from flask import Flask, Response, abort, redirect, render_template, request, send_file
 
+import admin
 import og
+from admin import db
 from compose import BRAND, KAKAO, SUFFIX, TEL, UPDATED, compose, h, j, load, pick, polite, shuffle, slug_of
 
 HERE = Path(__file__).parent
@@ -28,6 +29,7 @@ PER_MAP = 10000
 app = Flask(__name__)
 app.config["JSON_AS_ASCII"] = False
 app.jinja_env.globals["j"] = j
+app.register_blueprint(admin.bp)  # 관리자 화면 /admin/ (web.jd8 과 같은 화면)
 D = load()
 PAGES = {slug_of(a, i): (a, i) for a in D["areas"] for i in D["inds"]}
 GROUPS = {}
@@ -102,7 +104,7 @@ def page_links(pairs):
 
 @app.context_processor
 def common():
-    return {"BRAND": BRAND, "TEL": TEL, "KAKAO": KAKAO, "UPDATED": UPDATED, "SITE": SITE, "sidos": D["sidos"]}
+    return {"NAVER": os.environ.get("NAVER_VERIFY", ""), "BRAND": BRAND, "TEL": TEL, "KAKAO": KAKAO, "UPDATED": UPDATED, "SITE": SITE, "sidos": D["sidos"]}
 
 
 # 사용자가 지정한 대표 업종 — 메인 맨 앞에 이 이름 그대로 싣는다
@@ -288,13 +290,6 @@ def qna_page(slug):
                            jsonld=ld(crumbs(("홈", "/"), ("Q&A", "/qna/"), (q["q"], path)), faq_ld([(q["q"], " ".join(q["a"]))]), art))
 
 
-def db():
-    con = sqlite3.connect(HERE / "leads.db", timeout=30)
-    con.execute("""CREATE TABLE IF NOT EXISTS leads (id INTEGER PRIMARY KEY, at TEXT, company TEXT, phone TEXT, industry TEXT,
-                   areas TEXT, memo TEXT, page TEXT, ip TEXT)""")
-    return con
-
-
 @app.post("/apply")
 def apply():
     f = request.form
@@ -318,16 +313,6 @@ def apply():
 @app.get("/신청완료/")
 def thanks():
     return render_template("thanks.html", m={"title": f"가입 상담 신청 완료 | {BRAND}", "desc": "", "canonical": url("/신청완료/"), "og": "", "noindex": True})
-
-
-@app.get("/admin/leads")
-def leads():
-    a = request.authorization
-    pw = os.environ.get("ADMIN_PW")
-    if not pw or not a or a.password != pw:
-        return Response("로그인이 필요합니다", 401, {"WWW-Authenticate": 'Basic realm="leads"'})
-    rows = db().execute("SELECT at, company, phone, industry, areas, memo, page FROM leads ORDER BY id DESC LIMIT 500").fetchall()
-    return render_template("leads.html", rows=rows, m={"title": "가입 상담 신청 내역", "desc": "", "canonical": "", "og": "", "noindex": True})
 
 
 @lru_cache(4)
@@ -375,10 +360,10 @@ def robots():
 
 @app.get("/rss.xml")
 def rss():
-    """글(블로그)이 없는 사이트라 Q&A 전부 + 페이지 일부를 본문 전체로 싣는다 (50개까지)."""
+    """글(블로그)이 없는 사이트라 열린 키워드 페이지 50개를 본문 전체로 싣는다. Q&A 는 답이 짧아(300자 미만) 넣지 않는다 — 네이버 RSS 가이드 '모든 내용'."""
     when = format_datetime(datetime.datetime.fromisoformat(UPDATED + "T09:00:00+09:00"))
-    items = [(q["q"], f'/qna/{q["slug"]}/', " ".join(q["a"])) for q in QNA]
-    for s in open_slugs(today())[:50 - len(items)]:
+    items = []
+    for s in open_slugs(today())[:50]:
         p = compose(*PAGES[s])
         items.append((p["kw"], f"/{s}/", " ".join([p["lead"], p["summary"]] + [f"{h2}. {t}" for h2, t in p["sections"]])))
     body = "".join(f"<item><title>{escape(t)}</title><link>{url(p)}</link><guid>{url(p)}</guid><pubDate>{when}</pubDate>"

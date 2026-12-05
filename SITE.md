@@ -33,13 +33,18 @@ Flask 가 요청 때 조합기(`compose.py`)로 페이지를 그린다. 파일�
 - 화면·주소: `python -I scripts/smoke.py`
 - 2단계(check_all)는 빌드 폴더가 없는 Flask 사이트라 해당 없음 → 배포 뒤 `live_check.py taji.jd8.co.kr`
 
-## 디자인
+## 디자인 (2026-12-05 교체 — law_prj 와 같은 방식)
 
-테크·B2B 톤. 표면: 흰 · 짙은 남색(#0f1b2d) · 회색(#f3f4f6), 강조색 1개(#e5482d). 모서리 0~3px, 알약·이모지 없음.
-제목 Pretendard 800, 라벨은 모노.
+web.jd8.co.kr 디자인을 그대로 쓴다.
+- `static/web.css` = jd8_web_prj 빌드 CSS(dist/jd8/_next/static/css/daa6f39405a2a842.css) 복사본, 파란색(#1f5cff) 그대로. 손대지 않는다.
+- `static/taji.css` = `.theme-taji` 와 web.jd8 에 없는 것만: 메인 제목(바뀌는 업종명·형광펜), 지도·지역 칸·검색 예시 그림(`templates/_viz.html` 의 map·grid·flow).
+- 템플릿은 web.jd8 마크업 클래스 그대로(hd·hero·page-hd·hd-cols·cols·body·side·sec·sh·tbl·faq·related·links·closing·ft·sticky·float·inq).
+- web.jd8 CSS 를 바꾸면 이 복사본도 다시 복사한다.
 
 ## 운영
 
-- 가입 상담 신청은 `leads.db` 에 쌓이고 `/admin/leads` (아이디 아무거나, 비밀번호 `.env` 의 `ADMIN_PW`)에서 본다.
+- 가입 상담 신청은 `leads.db` 에 쌓이고 관리자 화면 `/admin/`(admin.py, web.jd8·law 와 같은 화면 — 확인함·삭제·비밀번호 변경)에서 본다. 처음 비밀번호는 `.env` 의 `ADMIN_PW`, 화면에서 바꾸면 leads.db 값이 우선. 잊었을 때 `./venv/bin/python admin.py --set-pw`. 점검 `python -X utf8 scripts/test_admin.py`
+- `.env` 의 `NAVER_VERIFY` = 네이버 서치어드바이저 소유 확인 태그 content 값(있으면 모든 페이지 head 에 넣는다)
+- RSS(`/rss.xml`) = 열린 키워드 페이지 50개, 본문 전체
 - 썸네일은 `/og/{주소}.webp` 를 처음 요청받을 때 그려 `static/og/` 에 둔다.
 - 데이터 다시 만들기: `python -I scripts/build_data.py` (web_Agency 업종 데이터가 바뀌었을 때)

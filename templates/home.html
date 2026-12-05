@@ -2,158 +2,107 @@
 {% import "_viz.html" as viz %}
 {% block body %}
 <main>
-<div class="hero big">
-  <div class="wrap two">
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <p class="eyebrow">타지역서비스 플레이스 등록 · 070 번호 개통부터 마케팅까지</p>
+    <h1><span><i><span class="rot" data-words="하수구,누수탐지,도어락,입주청소,이사,철거,방충망,사다리차,도배,줄눈"><span class="w">하수구</span></span> 사장님,</i></span><span><i><em class="hl">타지역</em>에서도</i></span><span><i>손님 전화 받으세요!</i></span></h1>
+    <p class="hero-lead"><b>출장 가는 지역마다 070 번호를 열고, 그 번호로 플레이스 등록을 신청합니다.</b><b>그 지역 손님의 전화는 쓰던 휴대폰으로 받습니다.</b><span>{{ BRAND }}에서 가입하면 마케팅 서비스까지 함께 진행합니다.</span><span>등록 승인은 <em>플랫폼 심사 기준</em>이고, 실제로 갈 수 있는 지역만 신청합니다.</span></p>
+    <div class="actions"><a class="btn" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer"><span>카톡으로 문의</span></a><a class="btn-text" href="tel:{{ TEL }}">{{ TEL }}</a></div>
+    <ul class="hero-pts"><li>회선당 월 1,000원</li><li>약정 없음</li><li>100회선부터</li><li>가입하면 마케팅 서비스 함께</li></ul>
+    <p class="hero-more"><a href="/qna/타지역서비스란/">타지역서비스란</a> · <a href="/업종/">안내 업종 {{ n_ind }}개</a> · <a href="#apply">가입 상담 신청</a></p>
+  </div>
+  <div class="hero-map">{{ viz.map() }}</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <header class="sh"><h2>이런 업체에 맞습니다</h2></header>
+  <ol class="jobs">
+    <li><div><b>광고는 하고 싶은데 어디서부터 시작할지 막막한 업체</b></div></li>
+    <li><div><b>사무실 주변 말고 다른 지역 손님도 받고 싶은 업체</b></div></li>
+    <li><div><b>부담 없는 비용으로 먼저 해 보고 싶은 업체</b></div></li>
+  </ol>
+  <div class="power"><h2>타지역서비스로 이렇게 풉니다</h2><ul>
+    <li><b>070 번호로 플레이스 등록</b><span>지역마다 연 070 번호로 플레이스 등록을 신청합니다.</span></li>
+    <li><b>갈 수 있는 지역으로 확장</b><span>출장 가는 지역마다 번호를 두어 여러 지역 손님의 문의 전화를 받습니다.</span></li>
+    <li><b>회선당 월 1,000원 · 무약정</b><span>약정 없이 100회선부터 가입하고, 마케팅 서비스를 함께 진행합니다.</span></li>
+  </ul>
+  <div class="power-cta"><p>업종과 출장 가는 지역만 알려 주세요. 회선 배분과 진행 범위를 안내해 드립니다.</p>
+    <div class="actions"><a class="btn" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer"><span>카톡으로 바로 문의</span></a><a class="btn-text" href="tel:{{ TEL }}">{{ TEL }}</a></div></div></div>
+  <p class="note">타지역서비스는 통신 서비스이며 플레이스 등록 승인과 검색 노출을 보장하지 않습니다.</p>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+  <header class="sh"><h2>일은 옆 시·군에서도 나오는데, 보이는 곳은 사무실 주변뿐입니다</h2>
+    <p>지도는 등록한 주소가 기준입니다. 타지역서비스는 갈 수 있는 지역마다 070 번호를 열어 이 차이를 좁힙니다.</p></header>
+  {{ viz.grid("김포", "성남", ["김포", "일산", "부천", "파주", "인천 서구", "광명", "시흥", "안산", "수원", "용인", "성남", "하남", "구리", "남양주", "의정부", "양주", "화성", "평택", "안양", "군포"], "070") }}
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+  <header class="sh"><h2>타지역서비스 플레이스 등록은 이렇게 진행합니다</h2></header>
+  <div class="effect flowrow">
     <div>
-      <p class="cat">070 타지역서비스 가입 상담</p>
-      <h1><span>타지역서비스 플레이스 등록</span> <span class="hero-sub">070 번호 개통부터 마케팅까지</span></h1>
-      <p class="pitch">사무실이 없는 지역에서도<br>문의 전화를 받으세요.</p>
-      <p class="lead">출장 가는 지역마다 070 번호를 열고, 그 번호로 플레이스 등록을 신청합니다. {{ BRAND }}에서 가입하면 마케팅 서비스까지 함께 진행합니다.</p>
-      <p class="links"><a class="btn kakao" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer">카톡으로 문의</a>
-        <a class="btn" href="#apply">가입 상담 신청</a>
-        <a class="btn line" href="tel:{{ TEL }}">{{ TEL }}</a></p>
-      <ul class="checks"><li>회선당 월 1,000원</li><li>약정 없음</li><li>100회선부터</li><li>가입하면 마케팅 서비스 함께</li></ul>
-      <p class="more"><a class="text" href="/qna/타지역서비스란/">타지역서비스란</a> · <a class="text" href="/업종/">안내 업종 {{ n_ind }}개</a></p>
+      {{ viz.flow("성남 누수탐지", "누수탐지", "070", "수도누수 · 열화상누수탐지") }}
+      <div class="chips" role="group" aria-label="예시 업종 바꾸기">{% for q, n, c, s in demo %}<button type="button" class="{{ 'on' if loop.first }}" data-q="{{ q }}" data-n="{{ n }}" data-c="{{ c }}" data-s="{{ s }}">{{ n }}</button>{% endfor %}</div>
     </div>
-    <figure class="hmap" aria-label="여러 지역 검색에 같은 업체가 등록된 예시 화면">
-      <div class="hmap-list">
-        <div class="mock-search"><span class="dot" aria-hidden="true"></span><b class="type">누수탐지</b></div>
-        {% for a, addr in [("성남", "경기 성남시"), ("하남", "경기 하남시"), ("구리", "경기 구리시"), ("경기 광주", "경기 광주시"), ("용인", "경기 용인시")] %}<div class="row{{ ' on' if loop.first }}"><b>사장님 상호 <small class="kind">누수탐지</small></b><span>{{ addr }} · <em>070-0000-0000</em></span></div>{% endfor %}
-      </div>
-      <svg class="hmap-map" viewBox="0 0 420 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="420" height="470" fill="#f3f1ea"/>
-        <path d="M0 0H150L120 60 40 85 0 70Z M300 0h120v70l-70 20-60-40Z" fill="#dcebd3"/>
-        <path d="M250 300l70-20 60 50-20 70-80 10-50-50Z M0 330l60-20 50 60-30 70-80 10Z" fill="#dcebd3"/>
-        <path d="M330 150l50-10 40 30v50l-60 10Z" fill="#e6efdc"/>
-        <path d="M-10 150C60 120 110 170 180 150S290 70 430 110" fill="none" stroke="#a9d3f3" stroke-width="40" stroke-linecap="round"/>
-        <path d="M150 40C140 90 150 120 172 150" fill="none" stroke="#a9d3f3" stroke-width="9"/>
-        <g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round">
-          <path d="M20 20L90 110M200 10l20 90M270 0l-10 80M380 20l-40 70M60 200l300 40M30 260l160 30 200-40M40 400l340-30M100 180l-30 280M180 190l20 270M250 170l40 290M330 200l30 250M0 220l420 -30M130 300l250 110M10 340l120 100M300 250l110 60M150 230l-60 90"/>
-        </g>
-        <g fill="none" stroke-linecap="round">
-          <path d="M-10 250C80 230 150 300 230 290S350 230 430 260" stroke="#f7c873" stroke-width="6"/>
-          <path d="M210 -10C200 120 230 240 215 480" stroke="#f7c873" stroke-width="6"/>
-          <path d="M-10 420C120 380 260 440 430 380" stroke="#f3a274" stroke-width="5"/>
-          <path d="M110 -10C120 90 80 200 120 300S90 420 100 480" stroke="#fbe2a6" stroke-width="5"/>
-          <path d="M75 125l14 34M212 128l4 32M320 86l10 34" stroke="#fff" stroke-width="5"/>
-        </g>
-        <g font-family="Pretendard Variable,Pretendard,sans-serif" font-size="12" font-weight="700" fill="#6b7280" text-anchor="middle">
-          <text x="150" y="92">구리시</text><text x="335" y="195">하남시</text><text x="150" y="255">성남시</text><text x="330" y="345">광주시</text><text x="165" y="440">용인시</text>
-          <text x="265" y="118" font-size="11" font-weight="500" fill="#5a9bd4" font-style="italic">한강</text>
-          <text x="45" y="45" font-size="10" font-weight="500" fill="#7a9a6c">아차산</text><text x="50" y="395" font-size="10" font-weight="500" fill="#7a9a6c">청계산</text><text x="372" y="40" font-size="10" font-weight="500" fill="#7a9a6c">예봉산</text>
-        </g>
-        <g class="dots" fill="#e5482d" opacity=".55">{% for x, y in [(60,170),(250,215),(385,265),(40,300),(280,430),(390,430),(235,45),(95,340),(190,330),(360,120)] %}<circle cx="{{ x }}" cy="{{ y }}" r="4.5" stroke="#fff" stroke-width="1.5"/>{% endfor %}</g>
-        {% for x, y in [(150,225),(335,165),(150,72),(330,315),(165,410)] %}<g transform="translate({{ x }} {{ y }})"><circle class="pulse" r="6" fill="none" stroke="#e5482d" stroke-width="2"/><g class="pin" style="--i:{{ loop.index0 }}">
-          <path d="M0 0C-8-10-11-14-11-19a11 11 0 1 1 22 0C11-14 8-10 0 0Z" fill="#e5482d" stroke="#fff" stroke-width="2"/><circle cy="-19" r="4" fill="#fff"/>
-          <rect x="-31" y="-52" width="62" height="18" rx="2" fill="#101828"/><text y="-39.500" text-anchor="middle" font-family="Pretendard Variable,Pretendard,sans-serif" font-size="10" font-weight="700" fill="#fff">사장님 상호</text>
-        </g></g>{% endfor %}
-        <g transform="translate(384 392)"><rect width="24" height="50" rx="3" fill="#fff" stroke="#d5d9df"/><path d="M7 13h10M12 8v10M7 37h10M2 25h20" stroke="#5b6472" stroke-width="1.6" fill="none"/></g>
-        <path d="M14 452h46v-5M14 452v-5" stroke="#5b6472" stroke-width="1.4" fill="none"/><text x="37" y="446" text-anchor="middle" font-size="9" fill="#5b6472" font-family="sans-serif">5km</text>
-      </svg>
-      <figcaption>예시 화면입니다. 등록 승인과 노출 순위는 플랫폼이 정합니다.</figcaption>
-    </figure>
-  </div>
-</div>
-<section class="band">
-  <div class="wrap">
-    <h2>이런 업체에 맞습니다</h2>
-    <ul class="worry">
-      <li>광고는 하고 싶은데 <b>어디서부터 시작할지</b> 막막한 업체</li>
-      <li>사무실 주변 말고 <b>다른 지역 손님</b>도 받고 싶은 업체</li>
-      <li><b>부담 없는 비용</b>으로 먼저 해 보고 싶은 업체</li>
-    </ul>
-    <h2>타지역서비스로 이렇게 풉니다</h2>
-    <dl class="solve">
-      <div><dt>070 번호로 <b>플레이스 등록</b></dt><dd>지역마다 연 070 번호로 플레이스 등록을 신청합니다.</dd></div>
-      <div><dt>갈 수 있는 <b>지역으로 확장</b></dt><dd>출장 가는 지역마다 번호를 두어 여러 지역 손님의 문의 전화를 받습니다.</dd></div>
-      <div><dt>회선당 <b>월 1,000원 · 무약정</b></dt><dd>약정 없이 100회선부터 가입하고, 마케팅 서비스를 함께 진행합니다.</dd></div>
-    </dl>
-    <p class="note">타지역서비스는 통신 서비스이며 플레이스 등록 승인과 검색 노출을 보장하지 않습니다.</p>
-  </div>
-</section>
-<section class="band gray">
-  <div class="wrap">
-    <p class="no">01</p>
-    <h2>일은 옆 시·군에서도 나오는데, 보이는 곳은 사무실 주변뿐입니다</h2>
-    <p class="sub">지도는 등록한 주소가 기준입니다. 타지역서비스는 갈 수 있는 지역마다 070 번호를 열어 이 차이를 좁힙니다.</p>
-    {{ viz.grid("김포", "성남", ["김포", "일산", "부천", "파주", "인천 서구", "광명", "시흥", "안산", "수원", "용인", "성남", "하남", "구리", "남양주", "의정부", "양주", "화성", "평택", "안양", "군포"], "070") }}
-  </div>
-</section>
-<section class="band dark">
-  <div class="wrap">
-    <p class="no">02</p>
-    <h2>타지역서비스 플레이스 등록은 이렇게 진행합니다</h2>
-    <div class="two flowrow">
-      <div>
-        {{ viz.flow("성남 누수탐지", "누수탐지", "070", "수도누수 · 열화상누수탐지") }}
-        <div class="chips" role="group" aria-label="예시 업종 바꾸기">{% for q, n, c, s in demo %}<button type="button" class="{{ 'on' if loop.first }}" data-q="{{ q }}" data-n="{{ n }}" data-c="{{ c }}" data-s="{{ s }}">{{ n }}</button>{% endfor %}</div>
-      </div>
-    <ol class="steps">
+    <ol class="effect-steps">
       <li><b>070 번호 개통</b><span>출장 가는 지역마다 070 번호를 회선으로 개통합니다. 회선당 월 1,000원이고 약정이 없습니다.</span></li>
       <li><b>쓰던 전화로 연결</b><span>개통한 번호로 걸려 온 전화는 사장님 휴대폰이나 사무실 전화로 연결됩니다. 전화기를 새로 놓지 않습니다.</span></li>
       <li><b>플레이스 등록 신청</b><span>070 번호와 실제로 하는 서비스 항목으로 등록을 신청합니다. 승인 여부는 플랫폼 심사에 따릅니다.</span></li>
       <li><b>마케팅 서비스</b><span>가입한 업체에는 {{ BRAND }}이 마케팅 서비스를 함께 진행합니다. 범위는 상담에서 정합니다.</span></li>
     </ol>
-    </div>
   </div>
-</section>
-<section class="band">
-  <div class="wrap">
-    <p class="no">03</p>
-    <h2>타지역서비스를 쓰는 업종</h2>
-    <p class="sub">손님에게 찾아가 일하는 업종과 여러 지역 의뢰를 받는 사무소가 씁니다. 업종을 누르면 그 업종의 검색어와 지역별 안내를 볼 수 있습니다.</p>
-    <p class="picks">{% for n in picks %}<a href="/업종/{{ n }}/">{{ n }}</a>{% endfor %}</p>
-    <div class="groups">{% for g, inds in groups.items() %}
-      <div><h3>{{ g }}</h3><p>{% for i in inds[:9] %}<a href="/업종/{{ i.name }}/">{{ i.name }}</a>{% endfor %}</p></div>{% endfor %}
-    </div>
-    <p class="links"><a class="text" href="/업종/">업종 {{ n_ind }}개 전체 보기</a></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <header class="sh"><h2>타지역서비스를 쓰는 업종</h2>
+    <p>손님에게 찾아가 일하는 업종과 여러 지역 의뢰를 받는 사무소가 씁니다. 업종을 누르면 그 업종의 검색어와 지역별 안내를 볼 수 있습니다.</p></header>
+  <div class="links">{% for n in picks %}<a href="/업종/{{ n }}/">{{ n }}</a>{% endfor %}</div>
+  <div class="tz-groups">{% for g, inds in groups.items() %}
+    <div class="grp"><h3>{{ g }}</h3><p>{% for i in inds[:9] %}<a href="/업종/{{ i.name }}/">{{ i.name }}</a>{% endfor %}</p></div>{% endfor %}
   </div>
-</section>
-<section class="band gray">
-  <div class="wrap">
-    <p class="no">04</p>
-    <h2>지역별 타지역서비스</h2>
-    <p class="sub">지역을 누르면 그 지역에서 신청할 수 있는 업종별 안내가 나옵니다.</p>
-    <ul class="codes">{% for s in sidos %}<li><a href="/지역/{{ s.name }}/"><b>{{ s.name }}</b><span>{{ s.areas|length }}개 {{ s.unit }}</span></a></li>{% endfor %}</ul>
-  </div>
-</section>
-<section class="band">
-  <div class="wrap">
-    <p class="no">05</p>
-    <h2>타지역서비스 지역·업종 안내 바로 보기</h2>
-    <div class="rel"><ul>{% for t, href, img in feat %}<li><a href="{{ href }}">{{ t }}</a></li>{% endfor %}</ul></div>
-  </div>
-</section>
-<section class="band gray">
-  <div class="wrap">
-    <p class="no">06</p>
-    <div class="faq">
-      <h2>타지역서비스 플레이스 등록 자주 묻는 질문</h2>
-      {% for q, a in faq %}<details{{ " open" if loop.first }}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
-      <p class="links"><a class="text" href="/qna/">질문 전체 보기</a></p>
-    </div>
-  </div>
-</section>
+  <p class="note"><a href="/업종/">업종 {{ n_ind }}개 전체 보기</a></p>
+</div></section>
+
+<section class="sec tint"><div class="wrap">
+  <header class="sh"><h2>지역별 타지역서비스</h2><p>지역을 누르면 그 지역에서 신청할 수 있는 업종별 안내가 나옵니다.</p></header>
+  <div class="links">{% for s in sidos %}<a href="/지역/{{ s.name }}/">{{ s.name }} · {{ s.areas|length }}개 {{ s.unit }}</a>{% endfor %}</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <header class="sh"><h2>타지역서비스 지역·업종 안내 바로 보기</h2></header>
+  <div class="links">{% for t, href, img in feat %}<a href="{{ href }}">{{ t }}</a>{% endfor %}</div>
+</div></section>
+
+<section class="sec soft" id="faq"><div class="wrap">
+  <header class="sh"><h2>타지역서비스 플레이스 등록 자주 묻는 질문</h2></header>
+  <div class="faq">{% for q, a in faq %}<details{{ " open" if loop.first }}><summary><h3>{{ q }}</h3><i aria-hidden="true"></i></summary><p>{{ a }}</p></details>{% endfor %}</div>
+  <p class="note"><a href="/qna/">질문 전체 보기</a></p>
+</div></section>
 </main>
 <script>
-document.documentElement.classList.add('js');
-(()=>{
-  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll('.band').forEach(b=>io.observe(b));
-  if(calm)return;
-  const rows=[...document.querySelectorAll('.hmap .row')],pins=[...document.querySelectorAll('.hmap-map>g[transform]')].filter(g=>g.querySelector('.pin'));
-  let i=0;
-  setInterval(()=>{i=(i+1)%rows.length;rows.forEach((r,k)=>r.classList.toggle('on',k===i));pins.forEach((g,k)=>g.classList.toggle('on',k===i))},1700);
-  pins[0]&&pins[0].classList.add('on');
-  const words=['누수탐지','하수구막힘','에어컨설치','이사','사다리차','법무사'],el=document.querySelector('.hmap .type'),kinds=document.querySelectorAll('.hmap .kind');
-  let w=0;
-  const type=(s,n=0)=>{el.textContent=s.slice(0,n);if(n<s.length)setTimeout(()=>type(s,n+1),90);else{kinds.forEach(k=>k.textContent=s);setTimeout(()=>{w=(w+1)%words.length;type(words[w])},3200)}};
-  setTimeout(()=>{w=1;type(words[1])},3400);
-})();
+(()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));
   for(const k of ['q','n','c','s'])document.querySelectorAll('.flowrow [data-'+k+']:not(button)').forEach(el=>el.textContent=b.dataset[k]);
 });
+if(calm)return;
+// 맨 위 직업명 바뀌는 효과 — law 사이트와 같은 움직임
+const r=document.querySelector('.rot');const ws=r.dataset.words.split(',');let i=0;
+setInterval(()=>{i=(i+1)%ws.length;const w=document.createElement('span');w.className='w';w.textContent=ws[i];r.replaceChildren(w)},2200);
+// 지도: 목록·핀 번갈아 강조, 검색어 바뀜
+const rows=[...document.querySelectorAll('.hmap .row')],pins=[...document.querySelectorAll('.hmap-map>g[transform]')].filter(g=>g.querySelector('.pin'));
+let k=0;pins[0]&&pins[0].classList.add('on');
+setInterval(()=>{k=(k+1)%rows.length;rows.forEach((x,n)=>x.classList.toggle('on',n===k));pins.forEach((g,n)=>g.classList.toggle('on',n===k))},1700);
+const words=['누수탐지','하수구막힘','에어컨설치','이사','사다리차','법무사'],el=document.querySelector('.hmap .type'),kinds=document.querySelectorAll('.hmap .kind');
+let w=0;const type=(s,n=0)=>{el.textContent=s.slice(0,n);if(n<s.length)setTimeout(()=>type(s,n+1),90);else{kinds.forEach(x=>x.textContent=s);setTimeout(()=>{w=(w+1)%words.length;type(words[w])},3200)}};
+setTimeout(()=>{w=1;type(words[1])},3400)})();
 </script>
+{% endblock %}
+{% block apply %}{{ apply() }}
+<section class="closing"><div class="wrap">
+  <b class="closing-h">업종과 출장 가는 지역만 알려 주세요</b>
+  <p>지역별 070 번호 회선 배분과 플레이스 등록, 마케팅 서비스 범위를 안내해 드립니다. 회선당 월 1,000원 · 무약정 · 100회선부터.</p>
+  <div class="actions"><a class="btn" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer"><span>카톡으로 바로 문의</span></a><a class="btn-text" href="tel:{{ TEL }}">{{ TEL }}</a></div>
+  <p class="disclaimer">플레이스 등록 승인 여부와 노출 순위는 플랫폼의 심사와 정책에 따라 달라지며 보장하지 않습니다.</p>
+</div></section>
 {% endblock %}

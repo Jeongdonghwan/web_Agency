@@ -1,0 +1,119 @@
+/* 타지역서비스: web.jd8 디자인(web.css)과 파란색(#1f5cff)을 그대로 쓰고, 여기에는 web.jd8 에 없는 것만 둔다
+   — 맨 위 제목(바뀌는 업종명·형광펜), 지도·지역 칸·검색 예시 그림(templates/_viz.html), 제목을 h2 로 쓰는 곳 */
+.theme-taji .logo, .theme-taji .nav .tel { white-space: nowrap; }
+.theme-taji .hero-sub { color: var(--accent); }
+.theme-taji .page-hd .eyebrow { margin-bottom: 14px; }
+
+/* 메인 맨 위 제목: 업종명은 남색 칸 + 흰 글씨(바뀜), '타지역'은 노란 형광펜 — law 사이트와 같은 모양 */
+.theme-taji .rot { display: inline-flex; overflow: hidden; vertical-align: bottom; color: #fff; background: #13306b; padding: 0 .16em; border-radius: .14em; line-height: 1.15; box-shadow: 0 .08em 0 #f5c542; }
+.theme-taji .rot .w { display: inline-block; animation: tajiWordIn .45s cubic-bezier(.16, 1, .3, 1); }
+@keyframes tajiWordIn { from { opacity: 0; transform: translateY(85%); } to { opacity: 1; transform: none; } }
+.theme-taji .hero h1 { font-size: clamp(2.5rem, 5.6vw, 4.4rem); letter-spacing: -.045em; color: #0a1424; }
+.theme-taji .hero h1 em.hl { font-style: normal; color: var(--ink); background: linear-gradient(transparent 55%, #f5c542 55%, #f5c542 94%, transparent 94%); }
+@media (max-width: 560px) { .theme-taji .hero h1 { font-size: clamp(2.1rem, 10.4vw, 3rem); } }
+.theme-taji .hero-more { margin: 16px 0 0; font-size: .95rem; color: var(--muted); }
+.theme-taji .hero-more a { color: var(--ink); font-weight: 700; text-underline-offset: 4px; }
+.theme-taji .hero-map { align-self: center; padding: 20px 0 40px; min-width: 0; }
+@media (max-width: 900px) { .theme-taji .hero-map { padding: 0 0 48px; } }
+
+/* h3 대신 h2 를 쓰는 자리 */
+.theme-taji .power h2 { color: #fff; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; margin: 0 0 28px; }
+@media (min-width: 761px) { .theme-taji .power ul { grid-template-columns: repeat(3, 1fr); gap: 0 36px; } }
+.theme-taji .power li b { font-size: clamp(1.25rem, 2.4vw, 1.6rem); }
+.theme-taji .closing-h { display: block; font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 900; line-height: 1.3; color: #fff; max-width: 760px; margin: 0 auto; position: relative; }
+.theme-taji .sec > .wrap > .jobs { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .theme-taji .sec > .wrap > .jobs { grid-template-columns: 1fr; } }
+
+/* 업종군 목록 */
+.tz-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 36px; margin-top: 44px; border-top: 2px solid var(--ink); }
+.tz-groups .grp { margin: 0; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.tz-groups h3 { margin: 0 0 6px; }
+.tz-groups p { margin: 0; font-size: .94rem; color: var(--muted); }
+.tz-groups a { margin-right: 10px; text-decoration: none; white-space: nowrap; color: var(--text); }
+.tz-groups a:hover { color: var(--accent); }
+@media (max-width: 860px) { .tz-groups { grid-template-columns: 1fr; } }
+.tz-hub { padding-bottom: 80px; }
+.tz-hub .jobs { grid-template-columns: 1fr; }
+
+/* ---- 그림 ⓪ 메인 지도 예시 ---- */
+.hmap { margin: 0; border: 1px solid var(--line); background: #fff; display: grid; grid-template-columns: .8fr 1.2fr; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+.hmap-list { padding: 14px 16px; border-right: 1px solid var(--line); }
+.hmap-list .mock-search { margin: 0 0 4px; padding: 9px 12px; font-size: .9rem; }
+.hmap .row { padding: 11px 8px; margin: 0 -8px; border-bottom: 1px solid var(--line); display: grid; gap: 1px; border-radius: 10px; transition: background .4s; }
+.hmap .row:last-child { border-bottom: 0; }
+.hmap .row.on { background: var(--tint); }
+.hmap .row b { font-size: .95rem; color: #1a56db; letter-spacing: -.02em; }
+.hmap .row small { font-size: .7rem; font-weight: 500; color: var(--muted); margin-left: 3px; }
+.hmap .row span { font-size: .76rem; color: var(--muted); }
+.hmap .row em { font-style: normal; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.hmap-map { display: block; width: 100%; height: 100%; aspect-ratio: 420/470; }
+.hmap figcaption { grid-column: 1/-1; padding: 10px 16px; border-top: 1px solid var(--line); font-size: .76rem; color: var(--muted); }
+.hmap .type::after { content: ""; display: inline-block; width: 2px; height: 1em; background: var(--ink); margin-left: 2px; vertical-align: -2px; animation: tajiBlink 1s steps(1) infinite; }
+@keyframes tajiBlink { 50% { opacity: 0; } }
+@keyframes tajiDrop { 0% { opacity: 0; transform: translateY(-46px); } 70% { opacity: 1; transform: translateY(4px); } 100% { opacity: 1; transform: none; } }
+@keyframes tajiRing { from { r: 5; opacity: .9; } to { r: 26; opacity: 0; } }
+.hmap .pin { animation: tajiDrop .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * .16s + .6s); }
+.hmap .pin rect { transition: fill .4s; }
+.hmap-map g.on .pin rect { fill: var(--accent); }
+.hmap .pulse { opacity: 0; }
+.hmap-map g.on .pulse { animation: tajiRing 1.4s ease-out infinite; }
+@media (max-width: 760px) {
+  .hmap { grid-template-columns: 1fr; }
+  .hmap-map { order: -1; }
+  .hmap-list { border-right: 0; border-top: 1px solid var(--line); }
+  .hmap .row:nth-child(n+5) { display: none; }
+}
+
+/* ---- 그림 ① 지역 칸 비교 ---- */
+.tz { display: grid; grid-template-columns: 1fr 48px 1fr; align-items: center; margin: 26px 0 8px; }
+.tz-box { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; height: 100%; }
+.tz-box.on { border-color: var(--accent); box-shadow: var(--shadow); }
+.tz-tag { display: inline-block; font-size: .72rem; font-weight: 900; letter-spacing: .12em; padding: 5px 12px; border-radius: 999px; background: #dfe5ee; color: #6b7a90; margin-bottom: 14px; }
+.tz-box.on .tz-tag { background: var(--accent); color: #fff; }
+.cells { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.cells span { position: relative; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 4px; font-size: .8rem; font-weight: 700; text-align: center; line-height: 1.2; border-radius: 10px; }
+.cells .off { background: var(--soft); color: #b3bac5; }
+.cells .near { background: var(--tint); color: var(--accent-d); }
+.cells .office { background: var(--ink); color: #fff; }
+.cells .open { background: #b9cdff; color: #0b2f9e; }
+.cells .target { background: var(--accent); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent); }
+.cells i { position: absolute; top: -9px; right: -4px; font-weight: 800; font-size: .64rem; line-height: 1; font-style: normal; background: #f5c542; color: var(--ink); padding: 3px 6px; border-radius: 6px; }
+.tz figcaption { margin-top: 16px; font-size: .9rem; color: var(--muted); line-height: 1.6; }
+.tz figcaption b { display: block; font-size: 1.05rem; color: var(--ink); margin-bottom: 2px; }
+.tz-arrow { justify-self: center; width: 38px; height: 38px; display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 800; border-radius: 50%; }
+.body .tz, .tz-col .tz { grid-template-columns: 1fr; gap: 10px; }
+.body .tz-arrow { transform: rotate(90deg); }
+.body .cells span { min-height: 40px; font-size: .74rem; }
+@media (max-width: 860px) { .tz { grid-template-columns: 1fr; gap: 10px; } .tz-arrow { transform: rotate(90deg); } .cells span { min-height: 40px; font-size: .74rem; } }
+
+/* ---- 그림 ② 검색 → 070 번호 → 쓰던 전화 ---- */
+.mock { background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; max-width: 520px; margin: 0; box-shadow: var(--shadow); }
+.mock-bar { display: flex; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.mock-bar i { width: 9px; height: 9px; background: #d5d9df; border-radius: 50%; }
+.mock-search { display: flex; align-items: center; gap: 10px; margin: 16px 16px 0; padding: 12px 14px; border: 2px solid var(--green); border-radius: 12px; }
+.mock-search .dot { width: 14px; height: 14px; border: 2px solid var(--green); border-radius: 50%; flex: none; }
+.mock-tabs { display: flex; gap: 18px; padding: 12px 16px 0; font-size: .8rem; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); }
+.mock-tabs span { padding-bottom: 9px; }
+.mock-tabs .on { color: var(--green); border-bottom: 3px solid var(--green); }
+.mock-card { margin: 16px; padding: 16px; border: 2px dashed var(--accent); border-radius: 14px; background: #f5f8ff; display: grid; gap: 5px; }
+.mock-card .tz-tag { justify-self: start; background: var(--accent); color: #fff; letter-spacing: 0; font-size: .74rem; margin-bottom: 6px; }
+.mock-card b { font-size: 1rem; }
+.mock-card .num { font-size: 1.25rem; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+.mock-card .svc { font-size: .8rem; color: var(--muted); }
+.mock-call { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 16px 16px; padding: 12px 14px; background: var(--ink); color: #fff; font-size: .86rem; font-weight: 700; border-radius: 12px; }
+.mock-call .ar { color: var(--kakao); font-weight: 900; }
+.mock-call .me { background: #fff; color: var(--ink); padding: 4px 10px; border-radius: 8px; }
+.mock figcaption { padding: 10px 16px; border-top: 1px solid var(--line); font-size: .74rem; color: var(--muted); }
+.page-hd .hd-visual .mock { margin-left: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; max-width: 520px; margin-top: 18px; }
+.chips button { font: inherit; font-weight: 700; font-size: .88rem; line-height: 1; padding: 10px 14px; background: transparent; color: #c5d2e6; border: 1px solid hsla(0, 0%, 100%, .3); border-radius: 999px; cursor: pointer; }
+.chips button.on { background: #fff; color: var(--ink); border-color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-taji .rot .w, .hmap .pin, .hmap .type::after, .hmap-map g.on .pulse { animation: none; }
+}
+
+/* 메인 지도: 오른쪽 칸을 조금 넓혀 지도 핀이 잘리지 않게, 번호는 한 줄 */
+@media (min-width: 901px) { .theme-taji .hero-in { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); } }
+.hmap .row em { display: block; white-space: nowrap; }
+.theme-taji .hero-lead { max-width: 36em; }

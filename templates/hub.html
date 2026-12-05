@@ -1,31 +1,27 @@
 {% extends "base.html" %}
 {% block body %}
 <main>
-<div class="hero">
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"><a href="/">홈</a> › {{ cat }}</nav>
-    <p class="cat">{{ cat }}</p>
-    <h1><span>{{ kw }}</span> <span class="hero-sub">{{ sub }}</span></h1>
-    <p class="lead">{{ paras[0] }}</p>
-    <p class="time">최종 수정 <time datetime="{{ UPDATED }}">{{ UPDATED }}</time></p>
-  </div>
-</div>
-<div class="wrap">
-  <article class="wide">
-    {% if paras[1:] %}<section class="sum"><h2>{{ kw }} 핵심 요약</h2>{% for t in paras[1:] %}<p>{{ t }}</p>{% endfor %}
-      <dl class="spec"><div><dt>요금</dt><dd>회선당 월 1,000원</dd></div><div><dt>약정</dt><dd>없음</dd></div>
-        <div><dt>신청 단위</dt><dd>100회선부터</dd></div><div><dt>함께 진행</dt><dd>플레이스 등록 · 마케팅 서비스</dd></div></dl></section>{% endif %}
-    {% for title, links in lists %}
-    <section class="rel">
-      <h2>{{ title }}</h2>
-      <ul>{% for x in links %}<li><a href="{{ x[1] }}">{{ x[0] }}</a></li>{% endfor %}</ul>
-    </section>
-    {% endfor %}
-    <section class="faq">
-      <h2>{{ kw }} 자주 묻는 질문</h2>
-      {% for q, a in faq %}<details{{ " open" if loop.first }}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
-    </section>
-  </article>
+<div class="page-hd"><div class="wrap">
+  <nav class="crumb" aria-label="브레드크럼"><span><a href="/">홈</a></span><span><i>/</i>{{ cat }}</span></nav>
+  <h1><span>{{ kw }}</span> <span class="hero-sub">{{ sub }}</span></h1>
+  <p class="lead">{{ paras[0] }}</p>
+  <div class="actions"><a class="btn" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer"><span>카톡으로 문의</span></a><a class="btn-text" href="tel:{{ TEL }}">{{ TEL }}</a></div>
+  <p class="note">최종 수정 <time datetime="{{ UPDATED }}">{{ UPDATED }}</time></p>
+</div></div>
+<div class="wrap body tz-hub">
+  {% if paras[1:] %}<section class="sec"><header class="sh"><h2>{{ kw }} 핵심 요약</h2></header>{% for t in paras[1:] %}<p>{{ t }}</p>{% endfor %}
+    <div class="tbl-scroll"><table class="tbl"><tbody>
+      <tr><td>요금</td><td class="hl">회선당 월 1,000원</td></tr><tr><td>약정</td><td class="hl">없음</td></tr>
+      <tr><td>신청 단위</td><td class="hl">100회선부터</td></tr><tr><td>함께 진행</td><td class="hl">플레이스 등록 · 마케팅 서비스</td></tr>
+    </tbody></table></div></section>{% endif %}
+  {% for title, links in lists %}
+  <section class="sec"><header class="sh"><h2>{{ title }}</h2></header>
+    <div class="links">{% for x in links %}<a href="{{ x[1] }}">{{ x[0] }}</a>{% endfor %}</div>
+  </section>
+  {% endfor %}
+  <section class="sec"><header class="sh"><h2>{{ kw }} 자주 묻는 질문</h2></header>
+    <div class="faq">{% for q, a in faq %}<details{{ " open" if loop.first }}><summary><h3>{{ q }}</h3><i aria-hidden="true"></i></summary><p>{{ a }}</p></details>{% endfor %}</div>
+  </section>
 </div>
 </main>
 {% endblock %}

@@ -18,4 +18,4 @@ for p in paths:
 r = c.post("/apply", data={"company": "t-e-s-t", "phone": "010-1234-5678", "agree": "1", "industry": "누수탐지"}); print("apply", r.status_code, r.headers.get("Location"))
 print("apply no agree", c.post("/apply", data={"company": "x", "phone": "01012345678"}).status_code)
 con = A.db(); print("leads", con.execute("SELECT COUNT(*) FROM leads WHERE company='t-e-s-t'").fetchone()[0]); con.execute("DELETE FROM leads WHERE company='t-e-s-t'"); con.commit()
-print("admin", c.get("/admin/leads").status_code)
+print("admin", c.get("/admin/").status_code, "(303 = 로그인 창으로)")

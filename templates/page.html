@@ -2,52 +2,52 @@
 {% import "_viz.html" as viz %}
 {% block body %}
 <main>
-<div class="hero">
-  <div class="wrap">
-    <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href="{{ u_sido }}">{{ sd.name }}</a> › <a href="{{ u_area }}">{{ area.label }}</a></nav>
-    <p class="cat">{{ p.cat }}</p>
+<div class="page-hd"><div class="wrap hd-cols">
+  <div>
+    <nav class="crumb" aria-label="브레드크럼"><span><a href="/">홈</a></span><span><i>/</i><a href="{{ u_sido }}">{{ sd.name }}</a></span><span><i>/</i><a href="{{ u_area }}">{{ area.label }}</a></span><span><i>/</i>{{ ind.name }}</span></nav>
+    <p class="eyebrow">{{ p.cat }}</p>
     <h1><span>{{ p.kw }}</span> <span class="hero-sub">{{ p.h1sub }}</span></h1>
     <p class="lead">{{ p.lead }}</p>
-    <p class="time">최종 수정 <time datetime="{{ UPDATED }}">{{ UPDATED }}</time></p>
+    <div class="actions"><a class="btn" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer"><span>카톡으로 문의</span></a><a class="btn-text" href="tel:{{ TEL }}">{{ TEL }}</a></div>
+    <p class="note">최종 수정 <time datetime="{{ UPDATED }}">{{ UPDATED }}</time></p>
   </div>
-</div>
+  <div class="hd-visual">{{ viz.flow(area.label ~ " " ~ p.q[0], ind.name, p.code, p.S[0] ~ " · " ~ p.S[1]) }}</div>
+</div></div>
 <div class="wrap cols">
-  <article>
-    <section class="sum">
-      <h2>{{ p.kw }} 핵심 요약</h2>
-      <p>{{ p.summary }}</p>
-      <dl class="spec">{% for k, v in p.facts %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
-    </section>
+  <div class="body">
+    <section class="sec"><header class="sh"><h2>{{ p.kw }} 핵심 요약</h2></header><p>{{ p.summary }}</p>
+      <div class="tbl-scroll"><table class="tbl"><tbody>{% for k, v in p.facts %}<tr><td>{{ k }}</td><td class="hl">{{ v }}</td></tr>{% endfor %}</tbody></table></div></section>
     {% for h2, text in p.sections %}
-    <section class="sec">
-      <p class="no">{{ "%02d"|format(loop.index) }}</p>
-      <h2>{{ h2 }}</h2>
+    <section class="sec"><header class="sh"><span class="sh-no">{{ "%02d"|format(loop.index) }}</span><h2>{{ h2 }}</h2></header>
       <p>{{ text }}</p>
-      {% if loop.index == 1 %}{{ viz.grid(cells[0], short, cells, p.code) }}{% elif loop.index == 2 %}{{ viz.flow(area.label ~ " " ~ p.q[0], ind.name, p.code, p.S[0] ~ " · " ~ p.S[1]) }}{% endif %}
+      {% if loop.index == 1 %}{{ viz.grid(cells[0], short, cells, p.code) }}{% endif %}
     </section>
     {% endfor %}
-    <section class="faq">
-      <h2>{{ p.kw }} 자주 묻는 질문</h2>
-      {% for q, a in p.faq %}<details{{ " open" if loop.first }}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+    <section class="sec"><header class="sh"><h2>{{ p.kw }} 자주 묻는 질문</h2></header>
+      <div class="faq">{% for q, a in p.faq %}<details{{ " open" if loop.first }}><summary><h3>{{ q }}</h3><i aria-hidden="true"></i></summary><p>{{ a }}</p></details>{% endfor %}</div>
     </section>
-    <section class="rel">
-      <h2>{{ area.label }}에서 함께 보는 업종</h2>
-      <ul>{% for t, href, img in rel_ind %}<li><a href="{{ href }}">{{ t }}</a></li>{% endfor %}</ul>
-      <h2>{{ ind.name }}, 다른 지역에서는</h2>
-      <ul>{% for t, href, img in rel_area %}<li><a href="{{ href }}">{{ t }}</a></li>{% endfor %}</ul>
-      <h2>이어서 확인할 것</h2>
-      <ul>{% for t, href in hubs %}<li><a href="{{ href }}">{{ t }}</a></li>{% endfor %}</ul>
-    </section>
-  </article>
-  <aside>
-    <h3>바로 확인</h3>
-    <p>{{ area.label }} 070 번호 · 회선당 월 1,000원</p>
-    <p>무약정 · 100회선부터 · 마케팅 서비스 함께 진행</p>
-    <a class="btn" href="#apply">가입 상담 신청</a>
-    <a class="btn line" href="tel:{{ TEL }}">전화 {{ TEL }}</a>
-    <a class="btn line" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer">카톡으로 문의</a>
+    <section class="sec"><header class="sh"><h2>{{ area.label }}에서 함께 보는 업종</h2></header>
+      <div class="links">{% for t, href, img in rel_ind %}<a href="{{ href }}">{{ t }}</a>{% endfor %}</div></section>
+    <section class="sec"><header class="sh"><h2>{{ ind.name }}, 다른 지역에서는</h2></header>
+      <div class="links">{% for t, href, img in rel_area %}<a href="{{ href }}">{{ t }}</a>{% endfor %}</div></section>
+    <section class="sec"><header class="sh"><h2>이어서 확인할 것</h2></header>
+      <div class="related">{% for t, href in hubs %}<a href="{{ href }}">{{ t }}<span>모아 보기</span></a>{% endfor %}</div></section>
+  </div>
+  <aside class="side" aria-label="가입 상담 안내">
+    <b>{{ area.label }} 070 번호, 업종과 지역만 알려 주세요</b>
+    <p>회선 배분과 플레이스 등록, 마케팅 서비스 범위를 안내해 드립니다.</p>
+    <ul><li><span>요금</span><strong>회선당 월 1,000원</strong></li><li><span>약정</span><strong>없음</strong></li><li><span>신청 단위</span><strong>100회선부터</strong></li><li><span>함께 진행</span><strong>마케팅 서비스</strong></li></ul>
+    <a class="btn" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer"><span>카톡으로 문의</span></a>
+    <a class="tel" href="#apply">가입 상담 신청서 쓰기</a>
+    <a class="tel" href="tel:{{ TEL }}">전화 {{ TEL }}</a>
   </aside>
 </div>
+<section class="closing"><div class="wrap">
+  <b class="closing-h">{{ area.label }} {{ ind.name }} 타지역서비스, 출장 가는 지역만 보내 주세요</b>
+  <p>업종과 출장 가는 지역을 알려 주시면 070 번호 회선 배분과 플레이스 등록, 마케팅 서비스 범위를 안내해 드립니다.</p>
+  <div class="actions"><a class="btn" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer"><span>카톡으로 바로 문의</span></a><a class="btn-text" href="tel:{{ TEL }}">{{ TEL }}</a></div>
+  <p class="disclaimer">플레이스 등록 승인 여부와 노출 순위는 플랫폼의 심사와 정책에 따라 달라지며 보장하지 않습니다. 실제로 출장·상담이 가능한 지역만 신청받습니다.</p>
+</div></section>
 </main>
 {% endblock %}
 {% block apply %}{{ apply(ind.name, area.label) }}{% endblock %}
