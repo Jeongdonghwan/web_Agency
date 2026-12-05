@@ -24,7 +24,7 @@
 <link rel="alternate" type="application/rss+xml" title="{{ BRAND }} {{ NAME }}" href="/rss.xml">
 {# 디자인: web.jd8.co.kr 의 CSS 그대로(static/web.css = jd8_web_prj 빌드 CSS 복사본) + 법률 색(static/law.css) #}
 <link rel="stylesheet" href="/static/web.css?v=1">
-<link rel="stylesheet" href="/static/law.css?v=3">
+<link rel="stylesheet" href="/static/law.css?v=4">
 {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
 <!-- Meta Pixel Code (jd8_law) -->
 <script>
@@ -46,7 +46,7 @@ src="https://www.facebook.com/tr?id=996911466829124&ev=PageView&noscript=1"
 </head>
 <body>
 <header class="hd"><div class="wrap hd-in">
-  <a class="logo" href="/"><b>JD8</b> {{ NAME }}</a>
+  <a class="logo" href="/"><b>JD8</b> 전문직 웹페이지<span class="logo-x"> 대량제작</span></a>
   <nav class="nav" aria-label="주 메뉴">
     <a href="/#why">왜 필요한가</a><a href="/분야/">분야별</a><a href="/지역/">지역별</a><a href="/qna/">자주 묻는 질문</a>
     <a href="https://jd8.co.kr/#portfolio" target="_blank" rel="noopener noreferrer">제작 레퍼런스</a>
@@ -56,7 +56,7 @@ src="https://www.facebook.com/tr?id=996911466829124&ev=PageView&noscript=1"
 {% block body %}{% endblock %}
 {% macro apply(industry='', areas='') %}
 <section class="sec soft" id="apply"><div class="wrap">
-  <header class="sh"><h2>법률 홈페이지 제작 상담 신청</h2>
+  <header class="sh"><h2>전문직 웹페이지 대량제작 상담 신청</h2>
     <p>분야와 상담 가능한 지역을 적어 주시면 메뉴 구성안과 견적을 정리해 드립니다. 홈페이지 30만원부터, 평균 7일.</p></header>
   <form class="inq" method="post" action="/apply">
     <label><span>사무소명 <i>필수</i></span><input name="company" required maxlength="80" autocomplete="organization"></label>

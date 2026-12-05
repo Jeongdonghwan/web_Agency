@@ -12,6 +12,53 @@
   <figure class="wall"><div class="wall-cols">{% for col in [samples[0:3], samples[3:6], samples[6:9]] %}<div class="wall-col"><div class="wall-track">{% for x in col %}<img src="{{ x.mobile }}" width="390" height="1500" alt="{{ x.title }} 모바일 예시 화면" loading="{{ "eager" if loop.first and loop.index0 == 0 else "lazy" }}">{% endfor %}{% for x in col %}<img src="{{ x.mobile }}" width="390" height="1500" alt="" aria-hidden="true" loading="lazy">{% endfor %}</div></div>{% endfor %}</div><figcaption>분야별로 따로 디자인한 예시 페이지입니다. 사무소명·전화번호는 가렸습니다. <a href="#samples">예시 페이지 보기</a></figcaption></figure>
 </div></section>
 
+<section class="sec dark" id="cases"><div class="wrap">
+  <header class="sh"><h2>웹문서를 연 뒤 한 달, 검색 노출이 5~7배로 늘었습니다</h2>
+    <p>JD8이 만든 사이트 두 곳의 결과입니다. 무엇이 어떻게 달라졌는지 순서대로 보여 드립니다.</p></header>
+  <div class="effect">
+    <div class="serp-rot">
+      <div class="serp-rot-view"><figure class="serp" aria-label="검색 결과 예시">
+        <div class="serp-top" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="serp-q" data-q>수원 이혼변호사</div>
+        <div class="serp-tabs" aria-hidden="true"><span>통합</span><span class="on">웹문서</span><span>지도</span><span>블로그</span></div>
+        <div class="serp-hit"><span class="serp-badge">이 자리에 사무소 페이지가 나옵니다</span>
+          <strong><span data-q>수원 이혼변호사</span> | ○○ 사무소</strong>
+          <p><span data-q>수원 이혼변호사</span> 상담 안내, 진행 절차, 자주 묻는 질문. 전화·카톡으로 상담을 신청합니다.</p></div>
+        <div class="serp-row"><strong data-r="0">용인 양육권 상담</strong><span></span></div>
+        <div class="serp-row"><strong data-r="1">화성 재산분할 변호사</strong><span></span></div>
+        <figcaption>예시 화면입니다. 실제 검색 결과와 순위는 검색엔진이 정합니다.</figcaption>
+      </figure></div>
+      <ul class="serp-rot-list" aria-label="분야 고르기">{% for x in serp %}<li><button type="button"{{ ' class="on" aria-pressed="true"' if loop.first else ' aria-pressed="false"' }} data-i="{{ loop.index0 }}">{{ x[0] }}</button></li>{% endfor %}</ul>
+    </div>
+    <ol class="effect-steps">
+      <li><b>검색 결과에 사무소 페이지가 생깁니다</b><span>의뢰인이 ‘지역 + 분야’로 검색하면 광고·지도 아래 웹문서 자리에 사무소 페이지가 나올 수 있습니다. 이혼·형사·회생부터 등기·세무·노무까지, 분야마다 검색어와 제목이 그대로 맞는 페이지를 만듭니다.</span></li>
+      <li><b>노출 = 검색 결과에 보인 횟수</b><span>사이트 A는 한 달 동안 검색 결과에 2.6만 번 보였습니다. 지난달보다 443.9% 늘어난 숫자입니다. 페이지 수가 늘어난 만큼 보이는 검색어가 늘었기 때문입니다.</span></li>
+      <li><b>클릭 = 의뢰인이 눌러 들어온 횟수</b><span>그 가운데 약 600번이 실제 방문으로 이어졌습니다(지난달 대비 +729.2%). 검색광고였다면 클릭마다 비용이 나갔을 방문입니다.</span></li>
+      <li><b>들어온 의뢰인은 전화·카톡으로 상담을 신청합니다</b><span>모든 페이지에 전화·카톡 버튼이 붙어 있습니다. 광고를 끄면 멈추는 방문과 달리, 페이지가 있는 동안 계속 들어옵니다.</span></li>
+    </ol>
+  </div>
+  <p class="effect-cap">최근 30일, 2026.12.04 업데이트 기준 네이버 서치어드바이저 '콘텐츠 노출/클릭' 화면입니다.</p>
+  <div class="cases">
+    <figure class="case" data-reveal><div class="case-top"><span>사이트 A</span><div><b>+443.9%</b><small>지난달 대비 노출</small></div></div>
+      <img src="/static/proof/a.png" width="396" height="443" loading="lazy" alt="사이트 A 네이버 서치어드바이저 노출·클릭 현황 — 최근 30일 클릭 6.0백, 노출 2.6만, CTR 2.3%">
+      <figcaption>최근 30일 노출 <b>2.6만</b> · 클릭 <b>6.0백</b> · 클릭 증가 <b>+729.2%</b></figcaption></figure>
+    <figure class="case" data-reveal><div class="case-top"><span>사이트 B</span><div><b>+584%</b><small>지난달 대비 노출</small></div></div>
+      <img src="/static/proof/b.png" width="507" height="568" loading="lazy" alt="사이트 B 네이버 서치어드바이저 노출·클릭 현황 — 최근 30일 클릭 5.2백, 노출 2.3만, CTR 2.2%">
+      <figcaption>최근 30일 노출 <b>2.3만</b> · 클릭 <b>5.2백</b> · 클릭 증가 <b>+779.7%</b></figcaption></figure>
+  </div>
+  <p class="note">노출·클릭 결과는 분야·지역·경쟁 상황에 따라 달라지며 보장하지 않습니다.</p>
+</div></section>
+<script>
+(()=>{const D={{ serp|tojson }},bs=[...document.querySelectorAll('.serp-rot-list button')];let i=0,auto=true;
+const show=k=>{i=k;const x=D[k];document.querySelectorAll('#cases [data-q]').forEach(e=>e.textContent=x[1]);
+document.querySelectorAll('#cases [data-r]').forEach(e=>e.textContent=x[2][+e.dataset.r]);
+bs.forEach((b,n)=>{b.classList.toggle('on',n===k);b.setAttribute('aria-pressed',n===k)});
+const v=document.querySelector('.serp-rot-view');v.style.animation='none';v.offsetWidth;v.style.animation=''};
+bs.forEach((b,n)=>b.onclick=()=>{auto=false;show(n)});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>auto&&show((i+1)%D.length),2600)})();
+</script>
+
+
 <section class="sec" id="why"><div class="wrap">
   <header class="sh"><h2>사무소가 없는 지역에서도, 전국에서 의뢰를 받을 수 있습니다</h2>
     <p>의뢰인은 ‘수원 이혼변호사’, ‘부산 개인회생’처럼 지역 이름과 분야를 붙여 검색합니다. 상담 가능한 지역마다 분야별 사무소 페이지를 두면, 사무소가 없는 지역의 검색에서도 의뢰인이 사무소를 찾을 수 있습니다.</p></header>
@@ -42,23 +89,8 @@
     <div class="sample-cap"><span>{{ x.label }}</span><b>{{ x.title }}</b><p>{{ x.hook }}</p><small>예시 페이지 보기 ↗</small></div></a>{% endfor %}</div>
 </div></section>
 
-<section class="sec dark" id="cases"><div class="wrap">
-  <header class="sh"><h2>웹문서를 연 뒤 한 달, 검색 노출이 5~7배로 늘었습니다</h2>
-    <p>JD8이 만든 사이트 두 곳의 네이버 서치어드바이저 실제 화면입니다. 법률 사무소 페이지도 같은 방식으로 만들고 등록합니다.</p></header>
-  <p class="effect-cap">최근 30일, 2026.12.04 업데이트 기준 네이버 서치어드바이저 '콘텐츠 노출/클릭' 화면입니다.</p>
-  <div class="cases">
-    <figure class="case" data-reveal><div class="case-top"><span>사이트 A</span><div><b>+443.9%</b><small>지난달 대비 노출</small></div></div>
-      <img src="/static/proof/a.png" width="396" height="443" loading="lazy" alt="사이트 A 네이버 서치어드바이저 노출·클릭 현황 — 최근 30일 클릭 6.0백, 노출 2.6만, CTR 2.3%">
-      <figcaption>최근 30일 노출 <b>2.6만</b> · 클릭 <b>6.0백</b> · 클릭 증가 <b>+729.2%</b></figcaption></figure>
-    <figure class="case" data-reveal><div class="case-top"><span>사이트 B</span><div><b>+584%</b><small>지난달 대비 노출</small></div></div>
-      <img src="/static/proof/b.png" width="507" height="568" loading="lazy" alt="사이트 B 네이버 서치어드바이저 노출·클릭 현황 — 최근 30일 클릭 5.2백, 노출 2.3만, CTR 2.2%">
-      <figcaption>최근 30일 노출 <b>2.3만</b> · 클릭 <b>5.2백</b> · 클릭 증가 <b>+779.7%</b></figcaption></figure>
-  </div>
-  <p class="note">노출·클릭 결과는 분야·지역·경쟁 상황에 따라 달라지며 보장하지 않습니다.</p>
-</div></section>
-
 <section class="sec soft"><div class="wrap">
-  <header class="sh"><h2>법률 홈페이지 제작은 이렇게 진행합니다</h2><p>맡지 않는 분야는 넣지 않습니다. 실제로 맡는 분야와 상담 가능한 지역으로만 만듭니다.</p></header>
+  <header class="sh"><h2>전문직 웹페이지 대량제작은 이렇게 진행합니다</h2><p>맡지 않는 분야는 넣지 않습니다. 실제로 맡는 분야와 상담 가능한 지역으로만 만듭니다.</p></header>
   <ol class="timeline">
     <li><b>분야·지역 정리</b><span>실제로 맡는 분야와 상담 가능한 지역을 표로 정리합니다.</span></li>
     <li><b>자료 받기</b><span>분야 설명과 상담 방식, 사무소 소개 자료를 카톡으로 받습니다.</span></li>
@@ -71,23 +103,23 @@
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <header class="sh"><h2>분야별 법률 홈페이지 제작</h2><p>분야를 누르면 그 분야 의뢰인이 쓰는 검색어와 메뉴 구성, 지켜야 할 광고 기준을 볼 수 있습니다.</p></header>
+  <header class="sh"><h2>분야별 전문직 웹페이지 대량제작</h2><p>분야를 누르면 그 분야 의뢰인이 쓰는 검색어와 메뉴 구성, 지켜야 할 광고 기준을 볼 수 있습니다.</p></header>
   <div class="klist">{% for c, inds in cats.items() %}{% for i in inds %}<a href="/분야/{{ i.name }}/"><b>{{ i.name }}</b><span>{{ c }}</span></a>{% endfor %}{% endfor %}</div>
   <p class="note"><a href="/분야/">분야 {{ n_ind }}개 전체 보기</a></p>
 </div></section>
 
 <section class="sec tint"><div class="wrap">
-  <header class="sh"><h2>지역별 법률 홈페이지 제작</h2><p>지역을 누르면 그 지역 이름이 들어간 분야별 안내가 나옵니다. 전국 {{ n_area }}개 시·군·구입니다.</p></header>
+  <header class="sh"><h2>지역별 전문직 웹페이지 대량제작</h2><p>지역을 누르면 그 지역 이름이 들어간 분야별 안내가 나옵니다. 전국 {{ n_area }}개 시·군·구입니다.</p></header>
   <div class="links">{% for s in sidos %}<a href="/지역/{{ s.name }}/">{{ s.name }} · {{ s.areas|length }}개 {{ s.unit }}</a>{% endfor %}</div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <header class="sh"><h2>분야·지역별 법률 홈페이지 제작 안내 바로 보기</h2></header>
+  <header class="sh"><h2>분야·지역별 전문직 웹페이지 대량제작 안내 바로 보기</h2></header>
   <div class="links">{% for t, href, img in feat %}<a href="{{ href }}">{{ t }}</a>{% endfor %}</div>
 </div></section>
 
 <section class="sec soft" id="faq"><div class="wrap">
-  <header class="sh"><h2>법률 홈페이지 제작 자주 묻는 질문</h2></header>
+  <header class="sh"><h2>전문직 웹페이지 대량제작 자주 묻는 질문</h2></header>
   <div class="faq">{% for q, a in faq %}<details{{ " open" if loop.first }}><summary><h3>{{ q }}</h3><i aria-hidden="true"></i></summary><p>{{ a }}</p></details>{% endfor %}</div>
   <p class="note"><a href="/qna/">질문 전체 보기</a></p>
 </div></section>

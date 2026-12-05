@@ -24,7 +24,7 @@ SITE = os.environ.get("SITE_URL", "https://law.jd8.co.kr").rstrip("/")
 LAUNCH = os.environ.get("LAUNCH")
 WAVES = (0, 2, 4, 6)  # 오픈일부터 며칠 뒤에 여는지 — 7일 안에 네 번(25→50→75→100%)
 PER_MAP = 10000
-NAME = "법률 홈페이지"
+NAME = "전문직 웹페이지 대량제작"
 A = [a for a, _ in ANGLES]
 
 app = Flask(__name__)
@@ -110,17 +110,17 @@ def home():
            ("제작 기간은 얼마나 걸리나요?", "평균 7일입니다. 분야 설명과 상담 방식 자료가 준비돼 있으면 진행이 수월합니다."),
            ("변호사·법무사 광고 기준에 맞춰 만드나요?", "네, 분야별 광고 기준에 맞춰 문구를 씁니다. 결과를 약속하는 문장이나 확인할 수 없는 사례는 넣지 않고, 공개 전에 사무소에서 전체 문구를 확인하시길 권합니다."),
            ("검색 순위를 보장하나요?", "아닙니다. 순위는 검색엔진이 정하므로 보장하지 않습니다. 페이지를 등록하고 수집되는지 확인하는 일까지 맡습니다.")]
-    title = f"법률 홈페이지 제작 변호사·법무사·세무사 분야별 구성 | {BRAND}"
-    desc = "법률 홈페이지 제작 — 변호사·법무사·세무사·회생 분야 메뉴와 지역 검색 페이지, 광고 기준에 맞춘 문구. 홈페이지 30만원부터·평균 7일"
+    title = f"전문직 웹페이지 대량제작 전국에서 의뢰를 수임하세요 | {BRAND}"
+    desc = "변호사·법무사·세무사 사무소를 '지역 + 분야' 검색어마다 페이지로 만들어 전국에서 의뢰를 받게 합니다. 30만원부터·평균 7일"
     org = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "url": SITE, "telephone": TEL}
     web = {"@context": "https://schema.org", "@type": "WebSite", "name": f"{BRAND} {NAME}", "url": SITE}
     demo = [(f'{a} {x["searches"][0]}', i["name"], x["name"], polite(x["note"])) for a, n in
             [("수원", "이혼변호사"), ("부산", "개인회생"), ("대전", "형사변호사"), ("인천", "법무사"), ("대구", "세무사"), ("천안", "노무사")]
             for i in [D["ind"][n]] for x in [i["services"][1]]]
-    return render_template("home.html", samples=SAMPLES, demo=demo, m=meta(title, desc, "/", "법률 홈페이지 제작", "home"), faq=faq, feat=feat,
+    return render_template("home.html", samples=SAMPLES, serp=SERP, demo=demo, m=meta(title, desc, "/", "전문직 웹페이지 대량제작", "home"), faq=faq, feat=feat,
                            cats=CATS, n_ind=len(D["inds"]), n_area=len(D["areas"]), n_page=len(PAGES),
                            tiles=[a["label"].split()[-1] for a in D["sido"]["경기"]["areas"]][:20],
-                           jsonld=ld(org, web, faq_ld(faq), item_list("분야·지역별 법률 홈페이지 제작 안내", feat)))
+                           jsonld=ld(org, web, faq_ld(faq), item_list("분야·지역별 전문직 웹페이지 대량제작 안내", feat)))
 
 
 @app.get("/<slug>/")
@@ -137,8 +137,8 @@ def page(slug):
     rel_ind = page_links([(area, i, g) for i in same + other])
     rel_area = page_links([(dict(a, sido=sd), ind, g) for a in near] + [(a, ind, g) for a in far])
     rel_ang = page_links([(area, ind, x) for x in A if x != g])
-    hubs = [(f'{ind["name"]} 홈페이지 제작 전국 지역 보기', u_ind(ind)), (f'{area["label"]} 법률 홈페이지 제작 분야 보기', u_area(area)),
-            (f'{sd["name"]} 법률 홈페이지 제작 {sd["unit"]} 보기', u_sido(sd)), ("법률 홈페이지 제작 자주 묻는 질문", "/qna/")]
+    hubs = [(f'{ind["name"]} 홈페이지 제작 전국 지역 보기', u_ind(ind)), (f'{area["label"]} 전문직 웹페이지 대량제작 분야 보기', u_area(area)),
+            (f'{sd["name"]} 전문직 웹페이지 대량제작 {sd["unit"]} 보기', u_sido(sd)), ("전문직 웹페이지 대량제작 자주 묻는 질문", "/qna/")]
     svc = {"@context": "https://schema.org", "@type": "Service", "name": p["kw"], "description": p["desc"], "url": url(f"/{slug}/"),
            "dateModified": UPDATED, "areaServed": area["label"], "serviceType": f'{ind["name"]} {LABEL[g]}',
            "provider": {"@type": "Organization", "name": BRAND, "telephone": TEL, "url": SITE}}
@@ -171,8 +171,8 @@ def ind_index():
     paras = [f"법률·전문직 홈페이지 제작 안내를 분야별로 나눠 두었습니다. 변호사, 법무·등기·공증, 세무·회계·노무, 회생·파산 {len(CATS)}개 묶음 {len(D['inds'])}개 분야입니다.",
              "분야를 고르면 그 분야 의뢰인이 쓰는 검색어와 메뉴 구성, 지켜야 할 광고 기준, 지역별 안내를 볼 수 있습니다.",
              "홈페이지는 30만원부터, 평균 7일에 만들고 지역 페이지는 수에 따라 따로 견적을 드립니다."]
-    return hub("분야별 법률 홈페이지 제작", f"{len(D['inds'])}개 분야 메뉴와 검색어 안내",
-               f"분야별 법률 홈페이지 제작 — 변호사·법무사·세무사·회생 등 {len(D['inds'])}개 분야의 메뉴 구성과 검색어 안내. 30만원부터, 상담 {TEL}",
+    return hub("분야별 전문직 웹페이지 대량제작", f"{len(D['inds'])}개 분야 메뉴와 검색어 안내",
+               f"분야별 전문직 웹페이지 대량제작 — 변호사·법무사·세무사·회생 등 {len(D['inds'])}개 분야의 메뉴 구성과 검색어 안내. 30만원부터, 상담 {TEL}",
                "/분야/", "분야", paras, lists, HUB_FAQ, [("분야", "/분야/")])
 
 
@@ -196,15 +196,15 @@ def sido_index():
     lists = [(s["name"], [(a["label"], u_area(dict(a, sido=s))) for a in s["areas"]]) for s in D["sidos"]]
     paras = [f"법률·전문직 홈페이지 제작 안내를 전국 {len(D['areas'])}개 지역으로 나눠 두었습니다. 의뢰인은 지역 이름을 붙여 검색하므로 지역마다 검색어가 따로 생깁니다.",
              "지역을 고르면 그 지역 이름이 들어간 분야별 안내를 볼 수 있습니다."]
-    return hub("지역별 법률 홈페이지 제작", f"전국 {len(D['areas'])}개 지역 안내",
-               f"지역별 법률 홈페이지 제작 — 서울·경기·부산 등 전국 {len(D['areas'])}개 지역의 변호사·법무사·세무사 홈페이지 제작 안내. 상담 {TEL}",
+    return hub("지역별 전문직 웹페이지 대량제작", f"전국 {len(D['areas'])}개 지역 안내",
+               f"지역별 전문직 웹페이지 대량제작 — 서울·경기·부산 등 전국 {len(D['areas'])}개 지역의 변호사·법무사·세무사 홈페이지 제작 안내. 상담 {TEL}",
                "/지역/", "지역", paras, lists, HUB_FAQ, [("지역", "/지역/")])
 
 
 @app.get("/지역/<sido>/")
 def sido_hub(sido):
     s = D["sido"].get(sido) or abort(404)
-    kw = f"{sido} 법률 홈페이지 제작"
+    kw = f"{sido} 전문직 웹페이지 대량제작"
     areas = [dict(a, sido=s) for a in s["areas"]]
     feat = page_links([(pick(areas, i["name"]), i, A[k % 3]) for k, i in enumerate(D["inds"])])
     paras = [f"{j(kw, '은', '는')} {s['full']}의 변호사·법무사·세무사 사무소가 지역 검색을 받도록 홈페이지와 지역 페이지를 만드는 일입니다.",
@@ -222,7 +222,7 @@ def area_hub(sido, area):
     if not a or a["sido"]["name"] != sido:
         abort(404)
     s, L = a["sido"], a["label"]
-    kw = f"{L} 법률 홈페이지 제작"
+    kw = f"{L} 전문직 웹페이지 대량제작"
     nb = [x["label"].split()[-1] for x in shuffle([x for x in s["areas"] if x["label"] != L], L)][:3]
     paras = [f"{j(kw, '은', '는')} {L}의 변호사·법무사·세무사 사무소가 '{L} + 분야' 검색을 받도록 홈페이지와 지역 페이지를 만드는 일입니다.",
              f"{j(L, '은', '는')} {s['full']}에 속하고 {'·'.join(nb)} 등과 이웃합니다. 상담이 가능한 곳이라면 이웃 지역 페이지도 함께 붙일 수 있습니다.",
@@ -235,6 +235,11 @@ def area_hub(sido, area):
 
 
 QNA = json.loads((HERE / "data" / "qna.json").read_text(encoding="utf-8"))
+SERP = [("이혼", "수원 이혼변호사", ["용인 양육권 상담", "화성 재산분할 변호사"]), ("형사", "대전 형사변호사", ["유성 음주운전 변호사", "세종 고소 대리"]),
+        ("교통사고", "창원 교통사고 변호사", ["마산 보험사 합의 상담", "김해 교통사고 형사"]), ("상속", "강남 상속변호사", ["서초 유류분 상담", "송파 상속포기 기한"]),
+        ("개인회생", "부산 개인회생", ["해운대 개인회생 비용", "김해 개인파산 절차"]), ("법무사", "인천 법무사", ["송도 부동산 등기", "부평 법인 설립 등기"]),
+        ("행정사", "청주 행정사", ["청주 영업허가 대행", "충북 체류 비자 연장"]), ("세무사", "대구 세무사", ["수성구 종합소득세 신고", "대구 법인 기장"]),
+        ("노무사", "천안 노무사", ["아산 산재 신청", "천안 부당해고 구제"])]  # 메인 '검색 결과 예시' 그림이 돌아가며 보여 주는 검색어
 SAMPLES = json.loads((HERE / "data" / "samples.json").read_text(encoding="utf-8"))  # scripts/samples.py 가 만든다
 QNA_BY = {q["slug"]: q for q in QNA}
 
@@ -243,8 +248,8 @@ QNA_BY = {q["slug"]: q for q in QNA}
 def qna_index():
     lists = [(g, [(q["q"], f'/qna/{q["slug"]}/') for q in QNA if q["group"] == g]) for g in dict.fromkeys(q["group"] for q in QNA)]
     paras = ["법률·전문직 사무소 홈페이지 제작을 알아보는 분이 자주 묻는 질문을 모았습니다. 질문을 누르면 답과 이유, 확인할 것을 볼 수 있습니다."]
-    return hub("법률 홈페이지 제작 자주 묻는 질문", "비용·기간·광고 기준",
-               f"법률 홈페이지 제작 자주 묻는 질문 — 비용, 기간, 광고 기준, 지역 페이지, 검색 등록까지 질문별로 답합니다. 상담 {TEL}",
+    return hub("전문직 웹페이지 대량제작 자주 묻는 질문", "비용·기간·광고 기준",
+               f"전문직 웹페이지 대량제작 자주 묻는 질문 — 비용, 기간, 광고 기준, 지역 페이지, 검색 등록까지 질문별로 답합니다. 상담 {TEL}",
                "/qna/", "Q&A", paras, lists, [(q["q"], q["a"][0]) for q in QNA[:4]], [("Q&A", "/qna/")])
 
 
@@ -382,7 +387,7 @@ def og_image(slug):
     elif slug.startswith("qna-") and slug[4:] in QNA_BY:
         kw, tag = QNA_BY[slug[4:]]["q"], "Q&A"
     elif slug == "home" or slug in {p.strip("/").replace("/", "-") for p in hub_paths()}:  # 아는 주소만 그린다
-        kw, tag = {"home": "법률 홈페이지 제작"}.get(slug, slug.replace("-", " ")), f"{BRAND} {NAME}"
+        kw, tag = {"home": "전문직 웹페이지 대량제작"}.get(slug, slug.replace("-", " ")), f"{BRAND} {NAME}"
     else:
         abort(404)
     resp = send_file(og.card_file(slug, kw, tag), mimetype="image/webp")
