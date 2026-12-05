@@ -14,6 +14,8 @@ from xml.sax.saxutils import escape
 from flask import Flask, Response, abort, redirect, render_template, request, send_file, send_from_directory
 
 import og
+import admin
+from admin import db
 from compose import ANGLES, BRAND, KAKAO, LABEL, TEL, UPDATED, compose, h, j, kw_of, load, pick, polite, shuffle, slug_of
 
 HERE = Path(__file__).parent
@@ -28,6 +30,7 @@ NAME = "전문직 웹페이지 대량제작"
 A = [a for a, _ in ANGLES]
 
 app = Flask(__name__)
+app.register_blueprint(admin.bp)  # 관리자 화면 /admin/ (web.jd8 과 같은 화면)
 app.config["JSON_AS_ASCII"] = False
 app.jinja_env.globals["j"] = j
 D = load()
@@ -267,13 +270,6 @@ def qna_page(slug):
                            jsonld=ld(crumbs(("홈", "/"), ("Q&A", "/qna/"), (q["q"], path)), faq_ld([(q["q"], " ".join(q["a"]))]), art))
 
 
-def db():
-    con = sqlite3.connect(HERE / "leads.db", timeout=30)
-    con.execute("""CREATE TABLE IF NOT EXISTS leads (id INTEGER PRIMARY KEY, at TEXT, company TEXT, phone TEXT, industry TEXT,
-                   areas TEXT, memo TEXT, page TEXT, ip TEXT)""")
-    return con
-
-
 @app.post("/apply")
 def apply():
     f = request.form
@@ -297,16 +293,6 @@ def apply():
 @app.get("/신청완료/")
 def thanks():
     return render_template("thanks.html", m={"title": f"상담 신청 완료 | {BRAND}", "desc": "", "canonical": url("/신청완료/"), "og": "", "noindex": True})
-
-
-@app.get("/admin/leads")
-def leads():
-    a = request.authorization
-    pw = os.environ.get("ADMIN_PW")
-    if not pw or not a or a.password != pw:
-        return Response("로그인이 필요합니다", 401, {"WWW-Authenticate": 'Basic realm="leads"'})
-    rows = db().execute("SELECT at, company, phone, industry, areas, memo, page FROM leads ORDER BY id DESC LIMIT 500").fetchall()
-    return render_template("leads.html", rows=rows, m={"title": "상담 신청 내역", "desc": "", "canonical": "", "og": "", "noindex": True})
 
 
 @lru_cache(4)
