@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block body %}
+<main>
+<div class="hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="위치"><a href="/">홈</a> › {{ cat }}</nav>
+    <p class="cat">{{ cat }}</p>
+    <h1><span>{{ kw }}</span> <span class="hero-sub">{{ sub }}</span></h1>
+    <p class="lead">{{ paras[0] }}</p>
+    <p class="time">최종 수정 <time datetime="{{ UPDATED }}">{{ UPDATED }}</time></p>
+  </div>
+</div>
+<div class="wrap">
+  <article class="wide">
+    {% if paras[1:] %}<section class="sum"><h2>{{ kw }} 핵심 요약</h2>{% for t in paras[1:] %}<p>{{ t }}</p>{% endfor %}
+      <dl class="spec"><div><dt>홈페이지</dt><dd>30만원부터</dd></div><div><dt>제작 기간</dt><dd>평균 7일</dd></div>
+        <div><dt>지역 페이지</dt><dd>수에 따라 견적</dd></div><div><dt>함께 하는 일</dt><dd>검색 등록 · 광고 기준 문구</dd></div></dl></section>{% endif %}
+    {% for title, links in lists %}
+    <section class="rel">
+      <h2>{{ title }}</h2>
+      <ul>{% for x in links %}<li><a href="{{ x[1] }}">{{ x[0] }}</a></li>{% endfor %}</ul>
+    </section>
+    {% endfor %}
+    <section class="faq">
+      <h2>{{ kw }} 자주 묻는 질문</h2>
+      {% for q, a in faq %}<details{{ " open" if loop.first }}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </section>
+  </article>
+</div>
+</main>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block body %}
+<main>
+<div class="hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="위치"><a href="/">홈</a> › <a href="{{ u_sido }}">{{ sd.name }}</a> › <a href="{{ u_area }}">{{ area.label }}</a></nav>
+    <p class="cat">{{ p.cat }}</p>
+    <h1><span>{{ p.kw }}</span> <span class="hero-sub">{{ p.h1sub }}</span></h1>
+    <p class="lead">{{ p.lead }}</p>
+    <p class="time">최종 수정 <time datetime="{{ UPDATED }}">{{ UPDATED }}</time></p>
+  </div>
+</div>
+<div class="wrap cols">
+  <article>
+    <section class="sum">
+      <h2>{{ p.kw }} 핵심 요약</h2>
+      <p>{{ p.summary }}</p>
+      <dl class="spec">{% for k, v in p.facts %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
+    </section>
+    {% for h2, text in p.sections %}
+    <section class="sec">
+      <p class="no">{{ "%02d"|format(loop.index) }}</p>
+      <h2>{{ h2 }}</h2>
+      <p>{{ text }}</p>
+      {% if loop.index == 3 and rows %}<table class="kwt"><caption>{{ area.label }} {{ ind.name }} 분야별 검색어 예시</caption>
+        <thead><tr><th>분야</th><th>검색어</th><th>의뢰인이 확인하는 것</th></tr></thead>
+        <tbody>{% for a, b, c in rows %}<tr><th>{{ a }}</th><td>{{ b }}</td><td>{{ c }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+    </section>
+    {% endfor %}
+    <section class="faq">
+      <h2>{{ p.kw }} 자주 묻는 질문</h2>
+      {% for q, a in p.faq %}<details{{ " open" if loop.first }}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </section>
+    <section class="rel">
+      <h2>{{ area.label }}에서 함께 보는 분야</h2>
+      <ul>{% for t, href, img in rel_ind %}<li><a href="{{ href }}">{{ t }}</a></li>{% endfor %}</ul>
+      <h2>{{ ind.name }}, 다른 지역에서는</h2>
+      <ul>{% for t, href, img in rel_area %}<li><a href="{{ href }}">{{ t }}</a></li>{% endfor %}</ul>
+      <h2>이어서 확인할 것</h2>
+      <ul>{% for t, href, img in rel_ang %}<li><a href="{{ href }}">{{ t }}</a></li>{% endfor %}{% for t, href in hubs %}<li><a href="{{ href }}">{{ t }}</a></li>{% endfor %}</ul>
+    </section>
+  </article>
+  <aside>
+    <h3>바로 확인</h3>
+    <p>{{ area.label }} {{ ind.name }} · 홈페이지 30만원부터</p>
+    <p>평균 7일 · 지역 페이지는 수에 따라 견적</p>
+    <a class="btn" href="#apply">상담 신청</a>
+    <a class="btn line" href="tel:{{ TEL }}">전화 {{ TEL }}</a>
+    <a class="btn kakao" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer">카톡으로 문의</a>
+  </aside>
+</div>
+</main>
+{% endblock %}
+{% block apply %}{{ apply(ind.name, area.label) }}{% endblock %}

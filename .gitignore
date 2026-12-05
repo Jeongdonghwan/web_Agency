@@ -1,0 +1,6 @@
+.env
+leads.db
+__pycache__/
+static/og/
+scripts/_*.txt
+*.log
