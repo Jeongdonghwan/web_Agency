@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import quote
 from xml.sax.saxutils import escape
 
-from flask import Flask, Response, abort, redirect, render_template, request, send_file, send_from_directory
+from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_file, send_from_directory
 
 import og
 import admin
@@ -274,9 +274,12 @@ def qna_page(slug):
 def apply():
     f = request.form
     company, phone = f.get("company", "").strip()[:80], f.get("phone", "").strip()[:40]
+    js = request.headers.get("X-Requested-With") == "fetch"  # 화면 안 알림창으로 결과를 보여 줄 때
     if f.get("website"):  # 사람에게는 안 보이는 칸 — 채워져 있으면 자동 프로그램
-        return redirect("/신청완료/")
+        return jsonify(ok=True) if js else redirect("/신청완료/")
     if not company or sum(c.isdigit() for c in phone) < 8 or f.get("agree") != "1":
+        if js:
+            return jsonify(ok=False, msg="전화번호(숫자 8자리 이상)와 개인정보 동의를 확인해 주세요."), 400
         return render_template("thanks.html", bad=True, m={"title": f"연락처를 확인해 주세요 | {BRAND}", "desc": "", "canonical": url("/신청완료/"), "og": "", "noindex": True}), 400
     ip = request.headers.get("X-Forwarded-For", request.remote_addr or "").split(",")[0].strip()
     con = db()
@@ -287,7 +290,7 @@ def apply():
                     (now.isoformat(timespec="seconds"), company, phone, f.get("industry", "").strip()[:80], f.get("areas", "").strip()[:300],
                      f.get("memo", "").strip()[:2000], f.get("page", "")[:300], ip))
         con.commit()
-    return redirect("/신청완료/")
+    return jsonify(ok=True) if js else redirect("/신청완료/")
 
 
 @app.get("/신청완료/")

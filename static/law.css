@@ -28,3 +28,14 @@
 /* 로고: 휴대폰에서는 '대량제작'을 빼서 한 줄 유지 */
 .theme-law .logo, .theme-law .nav .tel { white-space: nowrap; }
 @media (max-width: 560px) { .theme-law .logo-x { display: none; } }
+
+/* 상담 신청 완료 알림창 */
+.done-dlg { border: 0; border-radius: 22px; padding: 36px 32px 28px; width: min(420px, calc(100% - 40px)); text-align: center; box-shadow: 0 30px 80px rgba(12,23,41,.28); color: var(--text); }
+.done-dlg::backdrop { background: rgba(12,23,41,.55); backdrop-filter: blur(3px); }
+.done-dlg[open] { animation: dlg-in .28s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+.done-ic { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; background: #e7f6ee; color: #16a05a; }
+.done-dlg h3 { font-size: 1.45rem; color: var(--ink); margin: 0 0 10px; }
+.done-dlg p { color: var(--muted); line-height: 1.65; margin: 0 0 22px; font-size: .97rem; }
+.done-dlg p a { color: var(--accent); font-weight: 700; }
+.done-dlg .inq-btn { width: 100%; }
