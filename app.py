@@ -277,7 +277,7 @@ def apply():
     if f.get("website"):  # 사람에게는 안 보이는 칸 — 채워져 있으면 자동 프로그램
         return redirect("/신청완료/")
     if not company or sum(c.isdigit() for c in phone) < 8 or f.get("agree") != "1":
-        abort(400)
+        return render_template("thanks.html", bad=True, m={"title": f"연락처를 확인해 주세요 | {BRAND}", "desc": "", "canonical": url("/신청완료/"), "og": "", "noindex": True}), 400
     ip = request.headers.get("X-Forwarded-For", request.remote_addr or "").split(",")[0].strip()
     con = db()
     now = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
