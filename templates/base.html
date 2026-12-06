@@ -55,20 +55,18 @@ src="https://www.facebook.com/tr?id=996911466829124&ev=PageView&noscript=1"
   </nav>
 </div></header>
 {% block body %}{% endblock %}
-{% macro apply(industry='', areas='') %}
+{% macro apply(industry='') %}
 <section class="sec soft" id="apply"><div class="wrap">
   <header class="sh"><h2>전문직 웹페이지 대량제작 상담 신청</h2>
-    <p>분야와 상담 가능한 지역을 적어 주시면 메뉴 구성안과 견적을 정리해 드립니다. 홈페이지 30만원부터, 평균 7일.</p></header>
+    <p>업종과 연락처를 남겨 주시면 메뉴 구성안과 견적을 정리해 드립니다. 홈페이지 30만원부터, 평균 7일.</p></header>
   <form class="inq" method="post" action="/apply">
-    <label><span>사무소명 <i>필수</i></span><input name="company" required maxlength="80" autocomplete="organization"></label>
+    <label><span>업종 <i>필수</i></span><input name="company" required maxlength="80" value="{{ industry }}" placeholder="예: 변호사, 세무사, 노무사"></label>
     <label><span>연락처 <i>필수</i></span><input name="phone" required maxlength="40" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>
-    <label><span>분야</span><input name="industry" maxlength="80" value="{{ industry }}" placeholder="예: 이혼, 형사, 개인회생"></label>
-    <label><span>상담 가능한 지역</span><input name="areas" maxlength="300" value="{{ areas }}" placeholder="예: 수원, 용인, 화성"></label>
     <label class="inq-wide"><span>문의 내용</span><textarea name="memo" rows="4" maxlength="2000"></textarea></label>
     <input class="inq-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="page" value="{{ request.path }}">
     <label class="inq-wide inq-agree"><input type="checkbox" name="agree" value="1" required>
-      <span>개인정보 수집·이용에 동의합니다. <small>수집 항목: 사무소명, 연락처, 분야, 지역, 문의 내용 / 목적: 제작 상담 / 보유 기간: 상담 목적 달성 후 지체 없이 파기</small></span></label>
+      <span>개인정보 수집·이용에 동의합니다. <small>수집 항목: 업종, 연락처, 문의 내용 / 목적: 제작 상담 / 보유 기간: 상담 목적 달성 후 지체 없이 파기</small></span></label>
     <div class="inq-wide inq-foot"><button class="inq-btn" type="submit" data-fb-event="Contact" data-fb-method="form_submit">상담 신청하기</button></div>
   </form>
 </div></section>
