@@ -6,243 +6,371 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <script>(function(d){var s=/[?&]shot=1/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches;d.className+=s?' shot':' js'})(document.documentElement)</script>
-<title>가죽·패브릭 소파 리폼, 방석 교체 | ○○소파 리폼 (예시)</title>
+<title>소파 천갈이·리폼 | ○○소파 리폼 (예시)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap">
 <style>
-:root{--ink:#1c1f1d;--sub:#6c716e;--line:#e3e5e3;--bg2:#f4f4f2;--brand:#234536;--serif:'Nanum Myeongjo',serif}
+:root{--gr:#1b382d;--gr2:#122920;--bg:#f0e9dc;--bg2:#e2d7c3;--br:#b8935a;--ink:#1c201b;--mut:#77756a;--ln:rgba(28,32,27,.18);--lnl:rgba(240,233,220,.22);--e:cubic-bezier(.2,.7,.2,1);
+ --co:'Cormorant Garamond','Gowun Batang',serif;--gb:'Gowun Batang',serif}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:16px;line-height:1.75;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased}
+html{background:var(--gr)}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:15px;line-height:1.8;color:var(--ink);background:var(--bg);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-h1,h2,h3{margin:0;font-family:var(--serif);font-weight:800;line-height:1.45;letter-spacing:-.02em}
-.w{max-width:1200px;margin:0 auto;padding:0 40px}
-.hd .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:88px}
-.hd nav{display:flex;gap:32px;font-size:15px;color:var(--sub)}
-.hd nav a.on{color:var(--brand);font-weight:700}
-.logo{font-family:var(--serif);font-size:22px;font-weight:800;white-space:nowrap}
-.hd .tel{justify-self:end;font-weight:600;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;background:var(--brand);color:#fff;font-weight:600}
-/* editorial hero */
-.cover img{width:100%;height:480px;object-fit:cover;object-position:center 60%}
-.lead{display:grid;grid-template-columns:1fr 1fr;gap:64px;padding-top:64px;align-items:end}
-.lead h1{font-size:40px}
-.lead p{margin:0 0 24px;color:#4a504c;font-size:17px}
-/* sections */
-.sec{padding:112px 0}
-.sec.alt{background:var(--bg2)}
-.tit{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;padding-bottom:24px;border-bottom:1px solid var(--ink)}
-.tit h2{font-size:30px}
-.tit p{margin:4px 0 0;color:var(--sub)}
-.tit .more{font-size:15px;color:var(--sub);white-space:nowrap}
-/* blog */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.card img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.card .cat{display:block;margin:20px 0 8px;font-size:14px;font-weight:600;color:var(--brand)}
-.card h3{font-size:21px}
-.card p{margin:8px 0 0;color:var(--sub);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .date{display:block;margin-top:16px;font-size:14px;color:#9a9f9c}
-.card:hover h3{color:var(--brand)}
-/* work types */
-.works{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.works img{width:100%;aspect-ratio:3/4;object-fit:cover;margin-bottom:16px}
-.works h3{font-size:19px;margin-bottom:4px}
-.works p{margin:0;color:var(--sub);font-size:15px}
-/* steps */
-.flow{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.flow img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.flow ol{list-style:none;margin:0;padding:0;counter-reset:s}
-.flow li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;padding:20px 0;border-bottom:1px solid var(--line)}
-.flow li::before{content:counter(s);font-family:var(--serif);font-size:22px;font-weight:800;color:var(--brand)}
-.flow h3{font-size:19px;margin-bottom:4px}
-.flow p{margin:0;color:var(--sub);font-size:15px}
-/* faq */
-.faq{max-width:860px}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-family:var(--serif);font-weight:700;font-size:18px;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';position:absolute;right:4px;top:20px;font-family:'Pretendard Variable',sans-serif;font-size:22px;font-weight:300}
-details[open] summary::after{content:'−'}
-details p{margin:0 0 24px;color:var(--sub)}
-.ct{background:var(--brand);color:#fff;padding:96px 0;text-align:center}
-.ct h2{font-size:30px}
-.ct p{color:#c5d2cb;margin:12px 0 32px}
-.ct .tel{font-size:34px;font-weight:700}
-.ft{background:#16201b;color:#97a29c;padding:48px 0;font-size:14px;line-height:1.9}
-.ft b{color:#fff;font-family:var(--serif);font-size:18px}
-.ft .info span{display:inline-block;margin-right:16px}
-.ft small{display:block;margin-top:16px;font-size:13px;color:#77837c}
-@media (max-width:960px){
- .hd .w{grid-template-columns:1fr auto}
- .hd nav{display:none}
- .lead,.flow{grid-template-columns:1fr;gap:24px}
- .works{grid-template-columns:1fr 1fr}
-}
-@media (max-width:640px){
- body{font-size:15px}
- .w{padding:0 20px}
- .hd .w{height:auto;padding-top:16px}
- .logo{font-size:19px;padding-bottom:12px}
- .hd .tel{font-size:14px;padding-bottom:12px}
- .hd nav{display:flex;grid-column:1/-1;grid-row:2;justify-content:space-between;gap:0;font-size:14px;border-top:1px solid var(--line);padding:10px 0}
- .cover img{height:280px}
- .lead{padding-top:32px;gap:12px}
- .lead h1{font-size:25px}
- .lead p{font-size:15px}
- .lead .btn{width:100%}
- .sec{padding:56px 0}
- .tit{margin-bottom:16px;padding-bottom:16px}
- .tit h2{font-size:23px}
- .tit p{font-size:14px}
- .tit .more{font-size:14px}
- .cards{grid-template-columns:1fr;gap:0}
- .card{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
- .card img{width:96px;height:96px}
- .card .cat{margin:0 0 2px;font-size:13px}
- .card h3{font-size:16px}
- .card p{font-size:14px;margin-top:4px}
- .card .date{margin-top:4px;font-size:13px}
- .works{gap:24px 12px}
- .works img{margin-bottom:8px}
- .works h3{font-size:16px}
- .works p{font-size:13.5px}
- .flow img{display:none}
- summary{font-size:16px}
- .ct{padding:56px 0}
- .ct h2{font-size:22px}
- .ct .tel{font-size:26px}
- .ft{font-size:13px}
-}
-
-/* ---- motion (common) ---- */
-:root{--ease:cubic-bezier(.2,.7,.2,1)}
 a,button,summary{cursor:default}
-.splash{display:none}
-.js .splash{display:flex;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;flex-direction:column}
-.js.done .splash{display:none}
-.js [data-r]:not([data-r=stag]):not([data-r=clip]){opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-html.js [data-r].in.in.in{opacity:1;transform:none}
-.js [data-r=stag]>*{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.js [data-r=stag].in>*{opacity:1;transform:none}
-.js [data-r=stag].in>:nth-child(2){transition-delay:.12s}
-.js [data-r=stag].in>:nth-child(3){transition-delay:.24s}
-.js [data-r=stag].in>:nth-child(4){transition-delay:.36s}
-.js [data-r=stag].in>:nth-child(5){transition-delay:.48s}
-.js [data-r=stag].in>:nth-child(6){transition-delay:.6s}
-.js [data-r=clip]{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease)}
-.js [data-r=clip].in{clip-path:inset(0 0 0 0)}
-.js .hi{opacity:0;transform:translateY(28px)}
-.js.ready .hi{opacity:1;transform:none;transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
-.js .hd{transform:translateY(-100%)}
-.js.ready .hd{transform:none;transition:transform .8s var(--ease) .1s,box-shadow .3s,background-color .3s}
-.js.ready .kb{animation:kb 10s var(--ease) both}
-@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
-.hd nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
-.hd nav a:hover{background-size:100% 1px}
-.th{display:block;overflow:hidden;border-radius:var(--thr,0)}
-.th img{transition:transform .9s var(--ease)}
-a:hover .th img{transform:scale(1.07)}
-details>:not(summary){overflow:hidden}
-details[open]>:not(summary){animation:acc .5s var(--ease)}
-@keyframes acc{from{opacity:0;transform:translateY(-10px)}}
-.marq{overflow:hidden;white-space:nowrap}
-.marq .tr{display:inline-flex;animation:marq 36s linear infinite}
-.marq span{padding:0 28px}
-@keyframes marq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-:root{--thr:0}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+.w{padding:0 22px;max-width:1200px;margin:0 auto}
+.co{font-family:var(--co);font-style:italic;font-weight:400}
+.sc{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;font-weight:500}
+.th{display:block;overflow:hidden;position:relative}
+.th img{transition:transform 1.5s var(--e)}
+a:hover .th img,li:hover .th img{transform:scale(1.06)}
+.arch{border-radius:999px 999px 0 0}
 
-.js .splash{background:var(--brand);color:#fff}
-.sp-t{font-family:var(--serif);font-size:38px;font-weight:800;opacity:0;letter-spacing:.4em;animation:spTrack 1.2s var(--ease) .05s forwards}
-@keyframes spTrack{to{opacity:1;letter-spacing:0}}
-.sp-l{font-style:normal;font-size:15px;color:#c5d2cb;margin-top:12px;opacity:0;animation:spFade .8s var(--ease) .6s forwards}
-@keyframes spFade{to{opacity:1}}
-.js.ready .splash{transform:translateY(100%);transition:transform 1s cubic-bezier(.76,0,.24,1)}
-.hd{position:sticky;top:0;z-index:20;background:#fff}
-.scrolled .hd{box-shadow:0 1px 0 var(--line)}
-.cover{overflow:hidden}
-.js .cover{clip-path:inset(0 0 100% 0)}
-.js.ready .cover{clip-path:inset(0 0 0 0);transition:clip-path 1.4s var(--ease) .1s}
-@media (max-width:640px){.works{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.works>div{scroll-snap-align:start}}
+/* header */
+.hd{position:absolute;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;color:var(--bg)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--gb);font-size:15.5px;letter-spacing:.02em}
+.mono{width:36px;height:36px;flex:none}
+.mono circle{fill:none;stroke:var(--br);stroke-width:1}
+.mono text{font-family:var(--co);font-style:italic;font-size:25px;fill:var(--br)}
+.hd nav{display:flex;gap:18px;font-size:13px}
+.hd nav a{padding:3px 0;background:linear-gradient(var(--br),var(--br)) 0 100%/0 1px no-repeat;transition:background-size .4s var(--e)}
+.hd nav a.on,.hd nav a:hover{background-size:100% 1px}
+.hd .tel{display:none}
+
+/* hero */
+.hero{position:relative;height:770px;overflow:hidden;background:var(--gr);color:var(--bg)}
+.hero::before{content:'';position:absolute;left:0;right:0;bottom:0;height:84px;background:var(--gr2)}
+.ha{position:absolute;right:22px;top:84px;width:246px;height:400px}
+.ha::before{content:'';position:absolute;inset:0 0 13px;border:1px solid var(--br);border-bottom:0;border-radius:999px 999px 0 0;transform:translate(-13px,13px)}
+.ha .th{height:100%}
+.ha .th::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(27,56,45,.88) 86%,var(--gr))}
+.ha img{object-position:26% center}
+.vt{position:absolute;left:24px;top:112px;writing-mode:vertical-rl;font-size:10px;letter-spacing:.36em;color:rgba(240,233,220,.62);white-space:nowrap;display:flex;align-items:center;gap:14px}
+.vt::after{content:'';width:1px;height:70px;background:var(--br)}
+.ht{position:absolute;z-index:3;left:22px;right:22px;bottom:26px}
+.ht .co{display:block;font-size:30px;color:var(--br);line-height:1;margin-bottom:8px}
+.hero h1{font-family:var(--gb);font-weight:400;font-size:45px;line-height:1.24;letter-spacing:-.05em}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l>span{display:block}
+.lead{margin-top:16px;font-size:13.5px;line-height:1.8;color:#cfc8b6;max-width:300px}
+.go{display:flex;align-items:center;gap:22px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 24px;background:var(--br);color:var(--gr2);font-weight:700;font-size:14px;letter-spacing:.01em;transition:background .4s,color .4s}
+.btn:hover{background:var(--bg)}
+.tx{font-size:13.5px;border-bottom:1px solid var(--br);padding-bottom:2px}
+.kinds{display:flex;gap:0;margin-top:34px}
+.kinds span{flex:1;padding-top:12px;font-family:var(--gb);font-size:14px;display:flex;gap:8px;align-items:baseline}
+.kinds i{font-family:var(--co);font-size:14px;color:var(--br)}
+
+/* intro */
+.intro{padding:54px 0 46px;text-align:center}
+.intro .mono{width:44px;height:44px;margin:0 auto 22px;display:block}
+.intro h2{font-family:var(--gb);font-weight:400;font-size:24px;line-height:1.62;letter-spacing:-.045em}
+.intro h2 em{font-style:normal;background:linear-gradient(var(--br),var(--br)) 0 92%/100% 1px no-repeat}
+
+/* journal */
+.jr{padding:0 0 76px}
+.jh{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--ink);padding-top:18px;margin-bottom:6px}
+.jh h2{font-family:var(--co);font-style:italic;font-weight:400;font-size:58px;line-height:.9;letter-spacing:-.02em}
+.jh h2 small{display:block;font-family:Pretendard Variable,sans-serif;font-style:normal;font-size:10.5px;letter-spacing:.32em;color:var(--br);font-weight:600;margin-bottom:10px}
+.jh a{font-size:13px;border-bottom:1px solid var(--ink);padding-bottom:1px;margin-bottom:6px}
+.jl a{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid var(--ln)}
+.jl .th{width:92px;height:118px}
+.jl .mt{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--mut)}
+.jl .mt b{color:var(--gr);font-weight:700;letter-spacing:.04em}
+.jl .mt i{font-family:var(--co);font-size:15px}
+.jl h3{font-family:var(--gb);font-weight:400;font-size:19px;line-height:1.48;letter-spacing:-.04em;margin-top:5px;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;transition:background-size .6s var(--e);display:inline}
+.jl a:hover h3{background-size:100% 1px}
+.jl a.ftp{display:block;padding:20px 0 26px}
+.jl .ftp .th{width:auto;height:250px;margin-bottom:18px}
+.jl .ftp h3{font-size:23px}
+.jl .ftp p{font-size:13.5px;color:#5c5a50;margin-top:8px}
+.jl .rd{display:block;font-family:var(--co);font-style:italic;font-size:16px;color:var(--br);margin-top:6px}
+
+/* rail */
+.rl{background:var(--gr);color:var(--bg);padding:70px 0 64px;overflow:hidden}
+.sh .sc{color:var(--br)}
+.sh h2{font-family:var(--gb);font-weight:400;font-size:32px;line-height:1.36;letter-spacing:-.05em;margin-top:12px}
+.sh h2 .co{font-size:1.16em;color:var(--br);letter-spacing:0}
+.sh p{font-size:14px;margin-top:12px;opacity:.72;max-width:420px}
+.rail{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;margin-top:54px;padding:36px 22px 0}
+.rail::-webkit-scrollbar{display:none}
+.rail li{flex:0 0 250px;scroll-snap-align:start;scroll-margin-left:22px;position:relative}
+.rail .th{aspect-ratio:3/4}
+.rail li:nth-child(odd) .th{border-radius:999px 999px 0 0}
+.rail .no{position:absolute;z-index:2;left:-4px;top:-36px;font-family:var(--co);font-style:italic;font-size:64px;line-height:1;color:var(--br)}
+.rail h3{font-family:var(--gb);font-weight:400;font-size:21px;letter-spacing:-.04em;margin-top:16px}
+.rail p{font-size:13.5px;opacity:.7;margin-top:4px;line-height:1.7}
+.pg{height:1px;background:var(--lnl);margin:36px 22px 0;position:relative}
+.pg i{position:absolute;left:0;top:-1px;height:3px;width:22%;background:var(--br);transition:left .2s linear}
+.pg span{position:absolute;right:0;top:12px;font-size:10.5px;letter-spacing:.28em;opacity:.6}
+
+/* swatches */
+.sw{background:var(--bg2);padding:70px 0}
+.sw .sh .sc{color:#8b6b39}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px;margin-top:38px}
+.sg li{text-align:center;font-size:12.5px;color:#5c5a50}
+.sg i{display:block;aspect-ratio:1;border-radius:50%;margin-bottom:8px;background-color:var(--c);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px),repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 1px,transparent 1px 4px),radial-gradient(circle at 30% 26%,rgba(255,255,255,.3),transparent 55%);box-shadow:inset 0 -6px 14px rgba(0,0,0,.2);transition:transform .6s var(--e)}
+.sg li:hover i{transform:scale(1.1) rotate(12deg)}
+.sg .lt i{background-image:radial-gradient(circle at 30% 26%,rgba(255,255,255,.34),transparent 55%)}
+
+/* process */
+.pr{padding:76px 0}
+.pi{height:300px;margin:36px 0 10px}
+.pi .th{height:100%}
+.st li{display:grid;grid-template-columns:54px 1fr;gap:6px;padding:22px 0;border-bottom:1px solid var(--ln)}
+.st .no{font-family:var(--co);font-style:italic;font-size:34px;line-height:1;color:var(--br)}
+.st h3{font-family:var(--gb);font-weight:700;font-size:18px;letter-spacing:-.04em}
+.st p{font-size:14px;color:#5c5a50;margin-top:3px}
+
+/* faq */
+.fq{padding:0 0 80px}
+details{border-bottom:1px solid var(--ln)}
+details:first-of-type{border-top:1px solid var(--ink)}
+summary{list-style:none;position:relative;padding:22px 40px 22px 0;font-family:var(--gb);font-size:17.5px;letter-spacing:-.04em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:2px;top:14px;font-family:var(--co);font-size:30px;line-height:1.2;color:var(--br);transition:transform .5s var(--e)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 30px 24px 0;font-size:14.5px;color:#5c5a50}
+details[open] p{animation:ac .6s var(--e)}
+@keyframes ac{from{opacity:0;transform:translateY(-8px)}}
+
+/* contact / footer */
+.ct{background:var(--gr);color:var(--bg);padding:84px 0 76px;text-align:center;position:relative;overflow:hidden}
+.ct::before{content:'';position:absolute;left:50%;top:40px;width:560px;height:900px;margin-left:-280px;border:1px solid rgba(184,147,90,.35);border-radius:999px 999px 0 0}
+.ct .w{position:relative}
+.ct .co{font-size:36px;color:var(--br);display:block;line-height:1}
+.ct h2{font-family:var(--gb);font-weight:400;font-size:33px;line-height:1.4;letter-spacing:-.05em;margin:12px 0 26px}
+.ct .tel{display:block;font-family:var(--gb);font-size:26px;letter-spacing:.03em;margin-bottom:24px}
+.ft{background:var(--gr2);color:#93a096;padding:44px 0 34px;font-size:12.5px;line-height:1.95}
+.ft .logo{color:var(--bg);font-size:17px;margin-bottom:14px}
+.ft .info span{display:inline-block;margin-right:14px}
+.ft small{display:block;margin-top:14px;font-size:12px;color:#6c7b70}
+
+@media (min-width:900px){
+ body{font-size:16px}
+ .w{padding:0 56px}
+ .hd{padding:30px 56px}
+ .logo{font-size:18px}
+ .mono{width:44px;height:44px}
+ .hd nav{position:absolute;left:50%;transform:translateX(-50%);gap:44px;font-size:14.5px;color:var(--bg)}
+ .hd .tel{display:block;color:var(--gr2);font-size:14.5px;letter-spacing:.04em;border-bottom:1px solid var(--br);padding-bottom:2px}
+ .hd nav a:nth-child(n+3){color:var(--gr2)}
+ .hero{height:100vh;min-height:680px;max-height:940px}
+ .hero::before{left:50%;top:0;height:auto;background:var(--bg2)}
+ .ha{right:auto;left:calc(75% - 190px);top:auto;bottom:0;width:380px;height:calc(100% - 150px)}
+ .ha::before{transform:translate(-20px,20px);border-color:var(--gr)}
+ .ha img{object-position:30% center}
+ .ha .th::after{display:none}
+ .vt{left:auto;right:36px;top:auto;bottom:60px;color:rgba(28,32,27,.55);font-size:11px}
+ .ht{left:56px;right:auto;bottom:64px;width:calc(50% + 60px)}
+ .ht .co{font-size:52px;margin-bottom:14px}
+ .hero h1{font-size:clamp(70px,7.1vw,100px);line-height:1.18}
+ .lead{font-size:15.5px;max-width:370px;margin-top:26px}
+ .go{margin-top:32px;gap:30px}
+ .btn{height:58px;padding:0 34px;font-size:15.5px}
+ .tx{font-size:15px}
+ .kinds{max-width:460px;margin-top:48px;border-top:1px solid var(--lnl)}
+ .kinds span{font-size:16px}
+ .intro{padding:150px 0 130px}
+ .intro .mono{width:60px;height:60px;margin-bottom:36px}
+ .intro h2{font-size:46px;line-height:1.56}
+ .jr{padding-bottom:150px}
+ .jr .w{display:grid;grid-template-columns:1fr 2fr;gap:40px}
+ .jh{display:block;border:0;padding:0}
+ .jh h2{font-size:112px}
+ .jh h2 small{font-size:12px;margin-bottom:18px}
+ .jh a{display:inline-block;margin-top:36px;font-size:15px}
+ .jl{border-top:1px solid var(--ink)}
+ .jl a{grid-template-columns:150px 1fr auto;gap:40px;padding:34px 0}
+ .jl .th{width:150px;height:190px}
+ .jl h3{font-size:28px}
+ .jl a.ftp{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:end;padding:40px 0}
+ .jl .ftp .th{height:340px;margin:0}
+ .jl .ftp h3{font-size:34px}
+ .jl .ftp p{font-size:15.5px;margin-top:14px}
+ .jl .mt{font-size:13.5px}
+ .jl .rd{font-size:20px;margin-top:12px}
+ .rl{padding:140px 0 120px}
+ .sh h2{font-size:56px}
+ .sh p{font-size:16px}
+ .rail{gap:32px;margin-top:80px;padding:60px 56px 0}
+ .rail li{flex-basis:340px;scroll-margin-left:56px}
+ .rail .no{font-size:108px;top:-60px;left:-12px}
+ .rail h3{font-size:26px;margin-top:22px}
+ .rail p{font-size:15px}
+ .pg{margin:60px 56px 0}
+ .sw{padding:140px 0}
+ .sw .w{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:center}
+ .sg{margin:0;gap:36px 28px}
+ .sg li{font-size:14px}
+ .pr{padding:150px 0}
+ .pr .w{display:grid;grid-template-columns:1fr 1.15fr;gap:0 90px}
+ .pr .sh{grid-column:2}
+ .pi{grid-column:1;grid-row:1/3;height:auto;min-height:620px;margin:0}
+ .st{margin-top:30px}
+ .st li{grid-template-columns:90px 1fr;padding:28px 0}
+ .st .no{font-size:52px}
+ .st h3{font-size:22px}
+ .st p{font-size:15.5px}
+ .fq{padding-bottom:150px}
+ .fq .w{display:grid;grid-template-columns:1fr 1.6fr;gap:60px}
+ summary{font-size:22px;padding:30px 60px 30px 0}
+ summary::after{top:20px;font-size:38px}
+ details p{font-size:15.5px;padding-right:90px}
+ .ct{padding:170px 0 150px}
+ .ct::before{width:900px;margin-left:-450px;top:70px}
+ .ct .co{font-size:60px}
+ .ct h2{font-size:64px;margin:18px 0 40px}
+ .ct .tel{font-size:38px;margin-bottom:34px}
+ .ft{padding:70px 0 48px;font-size:13.5px}
+}
+
+/* ---- motion ---- */
+.splash{display:none}
+.js .splash{display:flex;position:fixed;inset:0;z-index:100;background:var(--gr2);color:var(--bg);align-items:center;justify-content:center;flex-direction:column;gap:20px;clip-path:circle(125% at 50% 50%);transition:clip-path 1.05s cubic-bezier(.76,0,.24,1)}
+.js.ready .splash{clip-path:circle(0% at 50% 50%)}
+.js.done .splash{display:none}
+.splash .mono{width:92px;height:92px}
+.splash .mono circle{stroke-dasharray:120;stroke-dashoffset:120;animation:spD 1.15s cubic-bezier(.6,0,.2,1) .05s forwards;transform:rotate(-90deg);transform-origin:center}
+.splash .mono text{opacity:0;animation:spF .7s .45s forwards}
+.sp-t{font-family:var(--gb);font-size:17px;letter-spacing:.42em;padding-left:.42em;opacity:0;animation:spF .8s .55s forwards}
+@keyframes spD{to{stroke-dashoffset:0}}
+@keyframes spF{to{opacity:1}}
+.hero h1 .l>span,.hi{transition:transform 1.25s var(--e) var(--d,0s),opacity 1.25s var(--e) var(--d,0s)}
+.js:not(.ready) .hero h1 .l>span{transform:translateY(108%)}
+.js:not(.ready) .hi{opacity:0;transform:translateY(22px)}
+.ha .th{transition:clip-path 1.5s cubic-bezier(.7,0,.2,1) .15s}
+.js:not(.ready) .ha .th{clip-path:inset(100% 0 0 0)}
+.ha::before{transition:opacity 1s .9s}
+.js:not(.ready) .ha::before{opacity:0}
+.js.ready .kb{animation:kb 10s var(--e) both}
+@keyframes kb{from{transform:scale(1.2)}to{transform:scale(1.02)}}
+[data-r=up],[data-r=stag]>*{transition:opacity 1.1s var(--e),transform 1.1s var(--e)}
+.js [data-r=up]:not(.in),.js [data-r=stag]:not(.in)>*{opacity:0;transform:translateY(36px)}
+[data-r=stag]>:nth-child(2){transition-delay:.1s}
+[data-r=stag]>:nth-child(3){transition-delay:.2s}
+[data-r=stag]>:nth-child(4){transition-delay:.3s}
+[data-r=stag]>:nth-child(5){transition-delay:.4s}
+[data-r=stag]>:nth-child(6){transition-delay:.5s}
+[data-r=stag]>:nth-child(7){transition-delay:.6s}
+[data-r=stag]>:nth-child(8){transition-delay:.7s}
+[data-r=clip] .th{transition:clip-path 1.4s cubic-bezier(.7,0,.2,1)}
+.js [data-r=clip]:not(.in) .th{clip-path:inset(100% 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="splash" aria-hidden="true"><b class="sp-t">○○소파 리폼</b><i class="sp-l">공방에서 직접 고칩니다</i></div>
-<header class="hd"><div class="w">
- <nav><a href="#works">리폼 종류</a><a href="#flow">작업 순서</a><a class="on" href="#blog">블로그</a><a href="#faq">자주 묻는 질문</a></nav>
- <a class="logo" href="#">○○소파 리폼</a>
- <a class="tel" href="#ct">010-○○○○-○○○○</a>
-</div></header>
+<div class="splash" aria-hidden="true"><svg class="mono" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19"/><text x="20" y="28.5" text-anchor="middle">S</text></svg><span class="sp-t">○○소파 리폼</span></div>
 
-<section class="cover"><img class="kb" src="./hero.jpg" alt="초록 벽 거실에 놓인 브라운 가죽 소파"></section>
-<section><div class="w lead">
- <h1 class="hi" style="--d:.4s">오래 쓴 소파, 겉감과 속만<br>새로 바꿔 드립니다</h1>
- <div class="hi" style="--d:.55s"><p>가죽 갈이, 원단 교체, 꺼진 방석 속 교체를 공방에서 직접 합니다. 소파 사진을 보내 주시면 어떤 작업이 맞는지 먼저 말씀드립니다.</p><a class="btn" href="#ct">사진으로 상담하기</a></div>
+<header class="hd hi">
+ <a class="logo" href="#"><svg class="mono" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><text x="20" y="28.5" text-anchor="middle">S</text></svg>○○소파 리폼</a>
+ <nav><a href="#reform">리폼 종류</a><a href="#process">과정</a><a class="on" href="#blog">블로그</a><a href="#contact">문의</a></nav>
+ <a class="tel" href="#contact">010-○○○○-○○○○</a>
+</header>
+
+<section class="hero">
+ <div class="ha"><span class="th arch"><img class="kb" src="./rust.jpg" alt="초록 벽 앞에 놓인 주황빛 패브릭 소파와 분홍 쿠션"></span></div>
+ <span class="vt hi" style="--d:.8s">SOFA REFORM ATELIER</span>
+ <div class="ht">
+  <span class="co hi" style="--d:.3s">Re-upholstery</span>
+  <h1><span class="l"><span style="--d:.25s">버리지 않고,</span></span><span class="l"><span style="--d:.38s">다시 입힙니다</span></span></h1>
+  <p class="lead hi" style="--d:.55s">가죽이 갈라지고 방석이 꺼진 소파를 뼈대만 남기고 새로 짓습니다. 원단과 가죽은 견본을 보고 직접 고르세요.</p>
+  <div class="go hi" style="--d:.66s"><a class="btn" href="#contact">사진으로 견적 문의</a><a class="tx" href="#reform">리폼 종류 보기</a></div>
+  <div class="kinds hi" style="--d:.76s"><span><i class="co">i.</i>가죽</span><span><i class="co">ii.</i>패브릭</span><span><i class="co">iii.</i>쿠션</span></div>
+ </div>
+</section>
+
+<section class="intro"><div class="w" data-r="up">
+ <svg class="mono" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><text x="20" y="28.5" text-anchor="middle">S</text></svg>
+ <h2>겉은 낡아도<br><em>뼈대가 튼튼한 소파</em>는<br>한 번 더 쓸 수 있습니다</h2>
 </div></section>
 
-<section class="sec" id="blog"><div class="w">
- <div class="tit" data-r><div><h2>블로그</h2><p>상담 때 많이 받는 질문을 공방 작업과 함께 적습니다.</p></div><a class="more" href="#">전체 글 ›</a></div>
- <div class="cards" data-r="stag">
-  <a class="card" href="#"><span class="th"><img src="./leather.jpg" alt="브라운 가죽 소파 방석" style="object-position:35% 60%"></span><div><span class="cat">가죽</span><h3>가죽 소파가 갈라졌는데, 부분 보수로 될까요?</h3><p>갈라진 면적과 가죽 종류에 따라 부분 보수와 전체 갈이가 나뉩니다. 사진으로 보는 기준을 정리했습니다.</p><span class="date">2026.12.06</span></div></a>
-  <a class="card" href="#"><span class="th"><img src="./fabric.jpg" alt="초록 벨벳 소파" style="object-position:45% center"></span><div><span class="cat">방석</span><h3>꺼진 소파 방석, 스펀지만 바꿔도 되나요?</h3><p>겉감 상태가 괜찮다면 속만 교체할 수 있습니다. 스펀지 단단함을 고르는 방법도 함께 적었습니다.</p><span class="date">2026.11.25</span></div></a>
-  <a class="card" href="#"><span class="th"><img src="./workshop.jpg" alt="원단이 걸린 공방" style="object-position:20% center"></span><div><span class="cat">원단</span><h3>반려동물이 있는 집은 어떤 원단이 좋을까요?</h3><p>털이 덜 붙고 발톱에 덜 긁히는 원단을 고르는 기준과 관리 방법입니다.</p><span class="date">2026.11.13</span></div></a>
+<section class="jr" id="blog"><div class="w">
+ <header class="jh" data-r="up"><h2><small>블로그</small>Journal</h2><a href="#">전체 글 보기</a></header>
+ <div class="jl" data-r="stag">
+  <a class="ftp" href="#"><span class="th arch"><img src="./leather.jpg" alt="카멜색 가죽 3인 소파" style="object-position:50% 72%"></span><div><span class="mt"><b>가죽</b><i class="co">—</i>2026.12.06</span><br><h3>가죽이 갈라진 소파, 천갈이와 새로 사는 것 중 무엇이 나을까요?</h3><p>갈라진 범위와 뼈대 상태로 판단하는 기준을 사진과 함께 정리했습니다.</p><span class="rd">Read</span></div></a>
+  <a href="#"><span class="th arch"><img src="./chair.jpg" alt="회색 패브릭 의자"></span><div><span class="mt"><b>패브릭</b><i class="co">—</i>2026.11.24</span><br><h3>패브릭 소파 원단은 무엇을 보고 고르나요?</h3><span class="rd">Read</span></div></a>
+  <a href="#"><span class="th arch"><img src="./olive.jpg" alt="올리브색 패브릭 소파가 놓인 거실" style="object-position:30% center"></span><div><span class="mt"><b>쿠션</b><i class="co">—</i>2026.11.12</span><br><h3>방석만 꺼졌을 때 스펀지만 바꿀 수 있나요?</h3><span class="rd">Read</span></div></a>
  </div>
 </div></section>
 
-<section class="sec alt" id="works"><div class="w">
- <div class="tit" data-r><div><h2>리폼 종류</h2><p>소파 상태를 보고 필요한 작업만 고릅니다.</p></div></div>
- <div class="works" data-r="stag">
-  <div><img src="./leather.jpg" alt="브라운 가죽 3인 소파" style="object-position:15% center"><h3>가죽 갈이</h3><p>갈라지고 벗겨진 가죽을 새 가죽으로 바꿉니다.</p></div>
-  <div><img src="./fabric.jpg" alt="초록 벨벳 원단 소파" style="object-position:70% center"><h3>원단 교체</h3><p>샘플을 보고 색과 재질을 고릅니다.</p></div>
-  <div><img src="./hero.jpg" alt="거실의 소파" style="object-position:40% 70%"><h3>방석 속 교체</h3><p>꺼진 스펀지를 새로 재단해 넣습니다.</p></div>
-  <div><img src="./workshop.jpg" alt="공방 작업실" style="object-position:40% center"><h3>프레임 보수</h3><p>흔들리는 다리와 처진 스프링을 손봅니다.</p></div>
+<section class="rl" id="reform">
+ <div class="w"><header class="sh" data-r="up"><span class="sc">Reform</span><h2>무엇을 <span class="co">고칠</span> 수 있나요</h2><p>소파 한 채 전체부터 식탁 의자 한 개까지 맡습니다. 상태를 보고 필요한 만큼만 권합니다.</p></header></div>
+ <ul class="rail" data-r="stag" id="rail">
+  <li><span class="no">i.</span><span class="th"><img src="./leather.jpg" alt="카멜색 가죽 소파" loading="lazy" style="object-position:30% center"></span><h3>가죽 천갈이</h3><p>갈라지고 벗겨진 가죽을 걷어 내고 새 가죽으로 재단해 입힙니다.</p></li>
+  <li><span class="no">ii.</span><span class="th"><img src="./hero.jpg" alt="짙은 초록 벨벳 소파" loading="lazy" style="object-position:38% center"></span><h3>패브릭 천갈이</h3><p>벨벳, 린넨, 생활 방수 원단 가운데 쓰임에 맞는 것으로 바꿉니다.</p></li>
+  <li><span class="no">iii.</span><span class="th"><img src="./olive.jpg" alt="올리브색 소파의 방석" loading="lazy" style="object-position:22% center"></span><h3>쿠션·스펀지 교체</h3><p>꺼진 방석 속을 새 스펀지와 솜으로 채워 앉는 느낌을 되살립니다.</p></li>
+  <li><span class="no">iv.</span><span class="th"><img src="./blue.jpg" alt="파란 패브릭 1인 체어" loading="lazy"></span><h3>1인 체어</h3><p>오래 쓴 암체어와 라운지 체어의 천과 속을 함께 손봅니다.</p></li>
+  <li><span class="no">v.</span><span class="th"><img src="./taupe.jpg" alt="베이지색 패브릭 라운지 체어" loading="lazy" style="object-position:50% 80%"></span><h3>식탁 의자·스툴</h3><p>좌판과 등판만 벗겨 새로 씌웁니다. 여러 개를 한 번에 맡기셔도 됩니다.</p></li>
+ </ul>
+ <div class="pg" aria-hidden="true"><i id="pgi"></i><span>DRAG →</span></div>
+</section>
+
+<section class="sw"><div class="w">
+ <header class="sh" data-r="up"><span class="sc">Fabric &amp; Leather</span><h2>원단과 가죽은 <span class="co">견본</span>으로 고릅니다</h2><p style="opacity:1;color:#5c5a50">화면으로 보는 색과 실제 색은 다릅니다. 견본을 가져가 집 조명 아래에서 같이 봅니다.</p></header>
+ <ul class="sg" data-r="stag">
+  <li class="lt"><i style="--c:#b47a45"></i>카멜 가죽</li>
+  <li class="lt"><i style="--c:#5a3a28"></i>브라운 가죽</li>
+  <li class="lt"><i style="--c:#23221f"></i>블랙 가죽</li>
+  <li class="lt"><i style="--c:#d8cbb4"></i>아이보리 가죽</li>
+  <li><i style="--c:#1f4a3a"></i>딥그린 벨벳</li>
+  <li><i style="--c:#7b8468"></i>올리브 린넨</li>
+  <li><i style="--c:#b5532f"></i>테라코타</li>
+  <li><i style="--c:#8a8d91"></i>그레이 부클</li>
+ </ul>
+</div></section>
+
+<section class="pr" id="process"><div class="w">
+ <header class="sh" data-r="up"><span class="sc" style="color:#8b6b39">Process</span><h2>사진 한 장에서 <span class="co">배송</span>까지</h2></header>
+ <div class="pi" data-r="clip"><span class="th"><img data-par=".08" src="./spot.jpg" alt="조명 아래 놓인 나무 의자" loading="lazy" style="object-position:50% 42%"></span></div>
+ <ol class="st" data-r="stag">
+  <li><span class="no">01</span><div><h3>사진 상담</h3><p>소파 전체와 해진 곳의 사진을 보내 주시면 가능한 작업을 알려 드립니다.</p></div></li>
+  <li><span class="no">02</span><div><h3>원단·가죽 선택</h3><p>견본을 보며 색과 질감을 고르고, 작업 범위와 금액을 확정합니다.</p></div></li>
+  <li><span class="no">03</span><div><h3>수거</h3><p>약속한 날 방문해 소파를 포장하고 공방으로 옮깁니다.</p></div></li>
+  <li><span class="no">04</span><div><h3>재단·봉제·조립</h3><p>기존 천을 벗겨 본을 뜨고, 속을 보강한 뒤 새 천을 입힙니다.</p></div></li>
+  <li><span class="no">05</span><div><h3>배송·설치</h3><p>제자리에 놓고 앉아 보신 뒤 마무리합니다.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="fq" id="faq"><div class="w">
+ <header class="sh" data-r="up" style="margin-bottom:28px"><span class="sc" style="color:#8b6b39">FAQ</span><h2>자주 묻는 <span class="co">질문</span></h2></header>
+ <div data-r="up">
+  <details open><summary>어떤 소파든 리폼할 수 있나요?</summary><p>뼈대가 부러지거나 심하게 뒤틀린 경우에는 권하지 않습니다. 사진을 보내 주시면 가능한지 먼저 말씀드립니다.</p></details>
+  <details><summary>작업하는 동안 소파 없이 지내야 하나요?</summary><p>수거해서 공방에서 작업하므로 그동안은 비어 있습니다. 걸리는 날은 작업 범위에 따라 달라 상담 때 안내합니다.</p></details>
+  <details><summary>가죽을 패브릭으로 바꿀 수도 있나요?</summary><p>바꿀 수 있습니다. 소재가 달라지면 재단 방식과 속 보강이 달라져서 견본을 고를 때 함께 설명해 드립니다.</p></details>
  </div>
 </div></section>
 
-<section class="sec" id="flow"><div class="w flow">
- <img data-r="clip" src="./workshop.jpg" alt="원단과 패턴이 걸린 공방에서 일하는 작업자">
- <div>
-  <div class="tit" data-r><div><h2>작업 순서</h2></div></div>
-  <ol data-r="stag">
-   <li><div><h3>사진 상담</h3><p>소파 전체와 해진 부분 사진을 보내 주세요.</p></div></li>
-   <li><div><h3>원단·가죽 선택</h3><p>샘플을 보고 고르거나 공방에 오셔서 직접 보셔도 됩니다.</p></div></li>
-   <li><div><h3>수거와 공방 작업</h3><p>소파를 공방으로 옮겨 해체하고 속과 겉감을 새로 작업합니다.</p></div></li>
-   <li><div><h3>배송·설치</h3><p>완성된 소파를 집으로 옮겨 자리에 놓고 함께 확인합니다.</p></div></li>
-  </ol>
- </div>
-</div></section>
-
-<section class="sec alt" id="faq"><div class="w">
- <div class="tit" data-r><div><h2>자주 묻는 질문</h2></div></div>
- <div class="faq" data-r>
-  <details open><summary>새로 사는 것과 리폼, 어느 쪽이 나을까요?</summary><p>프레임이 튼튼하고 크기와 모양이 마음에 든다면 리폼을 권합니다. 틀이 상했다면 새로 사시는 편이 나을 수 있어 사진을 보고 솔직하게 말씀드립니다.</p></details>
-  <details><summary>작업하는 동안 소파는 어디에 있나요?</summary><p>공방으로 수거해 작업합니다. 수거일과 설치일은 처음에 함께 정합니다.</p></details>
-  <details><summary>식탁 의자나 침대 헤드도 작업하나요?</summary><p>천이나 가죽을 씌운 가구라면 상담할 수 있습니다. 사진을 먼저 보내 주세요.</p></details>
- </div>
-</div></section>
-
-<section class="ct" id="ct"><div class="w">
- <h2>소파 전체 사진과 해진 곳 사진을 보내 주세요</h2>
- <p>문자나 카카오톡으로 받고, 필요한 작업부터 말씀드립니다.</p>
+<section class="ct" id="contact"><div class="w" data-r="stag">
+ <span class="co">Send a photo</span>
+ <h2>소파 사진을 보내 주시면<br>고칠 수 있는지 알려 드립니다</h2>
  <a class="tel" href="#">010-○○○○-○○○○</a>
+ <a class="btn" href="#">카카오톡으로 사진 보내기</a>
 </div></section>
+
 <footer class="ft"><div class="w">
- <b>○○소파 리폼</b>
- <div class="info"><span>대표 ○○○</span><span>사업자등록번호 ○○○-○○-○○○○○</span><span>공방 ○○시 ○○구 ○○로</span><span>전화 010-○○○○-○○○○</span></div>
+ <div class="logo"><svg class="mono" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/><text x="20" y="28.5" text-anchor="middle">S</text></svg>○○소파 리폼</div>
+ <div class="info"><span>대표 ○○○</span><span>사업자등록번호 ○○○-○○-○○○○○</span><span>주소 ○○시 ○○구 ○○로</span><span>전화 010-○○○○-○○○○</span></div>
  <small>업종별 홈페이지 예시입니다. 상호·연락처는 가렸습니다.</small>
 </div></footer>
 <script>
 (function(){var d=document.documentElement;
 document.addEventListener('click',function(e){if(e.target.closest('a,button'))e.preventDefault()},true);
 document.addEventListener('submit',function(e){e.preventDefault()},true);
+var rail=document.getElementById('rail'),pgi=document.getElementById('pgi');
+rail.addEventListener('scroll',function(){pgi.style.left=(rail.scrollLeft/(rail.scrollWidth-rail.clientWidth||1)*78)+'%'},{passive:true});
 if(!d.classList.contains('js'))return;
-var S=+d.getAttribute('data-splash')||1300,io;
+var S=+d.getAttribute('data-splash')||1400;
 setTimeout(function(){d.classList.add('ready');
- io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){(e.target._r||e.target).classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
- document.querySelectorAll('[data-r]').forEach(function(el){var t=el;if(el.getAttribute('data-r')=='clip'){t=el.parentNode;t._r=el}io.observe(t)})},S);
-setTimeout(function(){d.classList.add('done')},S+1100);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('[data-r]').forEach(function(el){io.observe(el)})},S);
+setTimeout(function(){d.classList.add('done')},S+1150);
 var par=document.querySelectorAll('[data-par]'),t=0;
-function on(){d.classList.toggle('scrolled',scrollY>60);for(var i=0;i<par.length;i++)par[i].style.transform='translate3d(0,'+Math.min(scrollY*.2,200)+'px,0)'}
+function on(){for(var i=0;i<par.length;i++){var r=par[i].parentNode.getBoundingClientRect(),m=r.height*.06;par[i].style.transform='scale(1.14) translate3d(0,'+Math.max(-m,Math.min(m,(r.top+r.height/2-innerHeight/2)*-par[i].getAttribute('data-par'))).toFixed(1)+'px,0)'}}
 addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(function(){t=0;on()})},{passive:true});on();
 })();
 </script>

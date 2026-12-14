@@ -1,251 +1,360 @@
 <!doctype html>
-<html lang="ko" data-splash="1400">
+<html lang="ko" data-splash="1500">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <script>(function(d){var s=/[?&]shot=1/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches;d.className+=s?' shot':' js'})(document.documentElement)</script>
-<title>로스터리 카페 원두 판매 | ○○커피 로스터스 (예시)</title>
+<title>로스터리 카페 | ○○커피 로스터스 (예시)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
 <style>
-:root{--ink:#2e231c;--sub:#76695f;--line:#e8e2dc;--bg2:#f7f4f1;--brand:#a3432c;--serif:'Gowun Batang',serif}
+:root{--es:#1a110c;--es2:#261912;--cr:#f1e6d2;--cr2:#e5d6bb;--rd:#b8391f;--mut:#8d7a66;--e:cubic-bezier(.2,.7,.2,1);
+ --an:'Anton','Pretendard Variable',sans-serif;--is:'Instrument Serif','Noto Serif KR',serif}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:16px;line-height:1.75;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased}
+html{background:var(--es)}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:15px;line-height:1.7;color:var(--es);background:var(--cr);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-h1,h2,h3{margin:0;line-height:1.45;font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
-.w{max-width:1200px;margin:0 auto;padding:0 40px}
-.hd .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:88px}
-.logo{font-family:var(--serif);font-weight:700;font-size:21px;white-space:nowrap}
-.hd nav{display:flex;gap:40px;font-size:15px}
-.hd nav a.on{color:var(--brand);font-weight:700}
-.hd .r{justify-self:end;font-size:15px;font-weight:600;border:1px solid var(--ink);padding:8px 16px;white-space:nowrap}
-/* hero: photo strip */
-.strip{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px;height:520px}
-.strip img{width:100%;height:100%;object-fit:cover}
-.intro{text-align:center;padding:80px 0 0}
-.intro h1{font-size:40px}
-.intro p{margin:16px auto 0;color:var(--sub);font-size:17px;max-width:560px}
-/* sections */
-.sec{padding:112px 0}
-.sec.alt{background:var(--bg2)}
-.tit{text-align:center;margin-bottom:48px}
-.tit h2{font-size:32px}
-.tit p{margin:8px 0 0;color:var(--sub)}
-/* blog cards */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
-.card .cat{display:block;margin:20px 0 8px;font-size:14px;font-weight:600;color:var(--brand)}
-.card h3{font-size:21px}
-.card p{margin:8px 0 0;color:var(--sub);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .date{display:block;margin-top:16px;font-size:14px;color:#a59a90}
-.card:hover h3{text-decoration:underline;text-underline-offset:5px}
-.allpost{display:block;width:fit-content;margin:56px auto 0;border:1px solid var(--ink);padding:12px 32px;font-weight:600;font-size:15px}
-/* beans menu */
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-.menu img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.menu h2{font-size:32px;margin-bottom:8px}
-.menu>div>p{color:var(--sub);margin:0 0 32px}
-.item{padding:24px 0;border-top:1px solid var(--line)}
-.item:last-child{border-bottom:1px solid var(--line)}
-.item h3{font-size:20px;display:flex;justify-content:space-between;gap:16px}
-.item h3 small{font-family:'Pretendard Variable',sans-serif;font-size:14px;font-weight:500;color:var(--brand);white-space:nowrap}
-.item p{margin:4px 0 0;color:var(--sub);font-size:15px}
-/* store */
-.store{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center}
-.store img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.store h2{font-size:32px;margin-bottom:24px}
-.store dl{margin:0}
-.store dl div{display:grid;grid-template-columns:88px 1fr;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
-.store dt{color:var(--sub)}
-.store dd{margin:0}
-/* faq */
-.faq{max-width:800px;margin:0 auto}
-details{border-bottom:1px solid var(--line)}
-details:first-of-type{border-top:1px solid var(--ink)}
-summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-size:17px;font-weight:600;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';position:absolute;right:4px;top:20px;font-size:22px;font-weight:300;color:var(--sub)}
-details[open] summary::after{content:'−'}
-details p{margin:0 0 24px;color:var(--sub)}
-.ft{background:var(--ink);color:#bfb3a9;padding:56px 0;font-size:14px;line-height:1.9}
-.ft .w{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
-.ft b{display:block;color:#fff;font-family:var(--serif);font-size:20px;margin-bottom:8px}
-.ft .info span{display:inline-block;margin-right:16px}
-.ft .tel{color:#fff;font-size:22px;font-weight:700}
-.ft small{display:block;margin-top:16px;color:#8d8178;font-size:13px}
-@media (max-width:960px){
- .hd .w{grid-template-columns:1fr auto}
- .hd nav{display:none}
- .menu,.store{grid-template-columns:1fr;gap:40px}
- .menu img{aspect-ratio:16/10}
-}
-@media (max-width:640px){
- body{font-size:15px}
- .w{padding:0 20px}
- .hd .w{height:auto;padding-top:16px;row-gap:0}
- .logo{font-size:19px;padding-bottom:16px}
- .hd .r{font-size:13px;padding:6px 10px;margin-bottom:16px;grid-row:1;grid-column:2}
- .hd nav{display:flex;grid-column:1/-1;justify-content:space-between;gap:0;font-size:14px;border-top:1px solid var(--line);padding:10px 0}
- .strip{grid-template-columns:1fr;height:300px}
- .strip img:not(:nth-child(2)){display:none}
- .intro{padding:40px 0 0;text-align:left}
- .intro h1{font-size:26px}
- .intro p{font-size:15px;margin-top:8px}
- .sec{padding:56px 0}
- .tit{text-align:left;margin-bottom:24px}
- .tit h2{font-size:24px}
- .tit p{font-size:14px}
- .cards{grid-template-columns:1fr;gap:0}
- .card{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
- .card:first-child{padding-top:0}
- .card img{width:104px;height:104px}
- .card .cat{margin:0 0 2px;font-size:13px}
- .card h3{font-size:16px}
- .card p{font-size:14px;margin-top:4px}
- .card .date{margin-top:4px;font-size:13px}
- .allpost{margin-top:24px;width:100%;text-align:center}
- .menu h2,.store h2{font-size:24px}
- .item h3{font-size:18px}
- .store dl div{grid-template-columns:72px 1fr}
- summary{font-size:16px}
-}
-
-/* ---- motion (common) ---- */
-:root{--ease:cubic-bezier(.2,.7,.2,1)}
 a,button,summary{cursor:default}
-.splash{display:none}
-.js .splash{display:flex;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;flex-direction:column}
-.js.done .splash{display:none}
-.js [data-r]:not([data-r=stag]):not([data-r=clip]){opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-html.js [data-r].in.in.in{opacity:1;transform:none}
-.js [data-r=stag]>*{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.js [data-r=stag].in>*{opacity:1;transform:none}
-.js [data-r=stag].in>:nth-child(2){transition-delay:.12s}
-.js [data-r=stag].in>:nth-child(3){transition-delay:.24s}
-.js [data-r=stag].in>:nth-child(4){transition-delay:.36s}
-.js [data-r=stag].in>:nth-child(5){transition-delay:.48s}
-.js [data-r=stag].in>:nth-child(6){transition-delay:.6s}
-.js [data-r=clip]{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease)}
-.js [data-r=clip].in{clip-path:inset(0 0 0 0)}
-.js .hi{opacity:0;transform:translateY(28px)}
-.js.ready .hi{opacity:1;transform:none;transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
-.js .hd{transform:translateY(-100%)}
-.js.ready .hd{transform:none;transition:transform .8s var(--ease) .1s,box-shadow .3s,background-color .3s}
-.js.ready .kb{animation:kb 10s var(--ease) both}
-@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
-.hd nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
-.hd nav a:hover{background-size:100% 1px}
-.th{display:block;overflow:hidden;border-radius:var(--thr,0)}
-.th img{transition:transform .9s var(--ease)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p,figure,ol,ul,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+.w{padding:0 16px;max-width:1320px;margin:0 auto}
+.an{font-family:var(--an);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+.it{font-family:var(--is);font-style:italic;font-weight:400}
+.o{display:inline-block;width:.5em;height:.725em;border:.15em solid currentColor;border-radius:50%;margin-right:.07em}
+.th{display:block;overflow:hidden;position:relative}
+.th img{transition:transform 1.2s var(--e)}
 a:hover .th img{transform:scale(1.07)}
-details>:not(summary){overflow:hidden}
-details[open]>:not(summary){animation:acc .5s var(--ease)}
-@keyframes acc{from{opacity:0;transform:translateY(-10px)}}
-.marq{overflow:hidden;white-space:nowrap}
-.marq .tr{display:inline-flex;animation:marq 36s linear infinite}
-.marq span{padding:0 28px}
-@keyframes marq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-:root{--thr:2px}
 
-.js .splash{background:var(--ink);color:#fff}
-.sp-c{width:120px;height:120px;fill:none;stroke:#d8b49a;stroke-width:1.5;stroke-dasharray:340;stroke-dashoffset:340;animation:spDraw 1.1s var(--ease) forwards;transform:rotate(-90deg)}
-@keyframes spDraw{to{stroke-dashoffset:0}}
-.sp-t{font-family:var(--serif);font-size:26px;margin-top:-80px;opacity:0;animation:spFade .8s var(--ease) .35s forwards}
-@keyframes spFade{to{opacity:1;margin-top:-76px}}
-.js.ready .splash{opacity:0;transform:scale(1.06);transition:opacity .8s var(--ease),transform .9s var(--ease)}
-.hd{position:sticky;top:0;z-index:20;background:#fff}
-.scrolled .hd{box-shadow:0 1px 0 var(--line)}
-.js .strip img{clip-path:inset(100% 0 0 0)}
-.js.ready .strip img{clip-path:inset(0 0 0 0);transition:clip-path 1.3s var(--ease)}
-.js.ready .strip img:nth-child(2){transition-delay:.15s}
-.js.ready .strip img:nth-child(3){transition-delay:.3s}
-.beansline{margin-top:72px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;font-family:var(--serif);font-size:22px}
-.beansline span::after{content:'·';margin-left:56px;color:var(--brand)}
-@media (max-width:640px){.beansline{margin-top:40px;font-size:18px;padding:12px 0}.beansline span{padding:0 16px}.beansline span::after{margin-left:32px}}
+/* header */
+.hd{position:absolute;z-index:20;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:16px;color:var(--cr)}
+.logo{font-weight:800;font-size:16px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--rd)}
+.hd nav{display:flex;gap:6px;font-size:13px;font-weight:600}
+.hd nav a{padding:6px 12px;border:1px solid rgba(241,230,210,.45);border-radius:2px;transition:background .3s,color .3s,border-color .3s}
+.hd nav a.on,.hd nav a:hover{background:var(--cr);color:var(--es);border-color:var(--cr)}
+.hd .hr{display:none}
+
+/* hero */
+.hero{position:relative;height:740px;overflow:hidden;background:var(--es);color:var(--cr)}
+.hp{position:absolute;inset:0}
+.hp img{object-position:68% center}
+.hp::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,17,12,.7),rgba(26,17,12,.05) 24%,rgba(26,17,12,.1) 45%,rgba(26,17,12,.93) 88%)}
+.ht{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
+.tag{font-size:34px;line-height:1.05;margin-bottom:10px}
+.sub{font-size:13.5px;max-width:250px;color:#dccdb4;margin-bottom:20px}
+.wm{font-size:calc((100vw - 32px)*.249);white-space:nowrap}
+.wm .l{display:block;overflow:hidden;padding-top:.06em}
+.wm .l>span{display:block}
+.wm .l2{font-size:calc((100vw - 32px)*.269);color:var(--rd);margin-top:-.02em}
+.wm .sp{display:none}
+.bdg{position:absolute;z-index:3;right:14px;top:330px;width:112px;height:112px;border-radius:50%;overflow:hidden}
+.bdg svg{width:100%;height:100%;display:block;animation:spin 16s linear infinite}
+.bdg text{font-family:var(--an);font-size:13.4px;letter-spacing:.14em;fill:var(--cr)}
+.bdg::after{content:'';position:absolute;left:50%;top:50%;width:26px;height:36px;margin:-18px 0 0 -13px;border-radius:50%;background:var(--cr);transform:rotate(28deg);box-shadow:inset 0 0 0 0 var(--rd)}
+.bdg::before{content:'';position:absolute;z-index:1;left:50%;top:50%;width:2px;height:30px;margin:-15px 0 0 -1px;background:var(--rd);transform:rotate(28deg);border-radius:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* marquee */
+.mq{overflow:hidden;white-space:nowrap;background:var(--rd);color:var(--cr);padding:12px 0 10px}
+.mq .tr{display:inline-flex;align-items:center;animation:mq 30s linear infinite}
+.mq span{font-family:var(--an);font-size:26px;padding:0 16px;text-transform:uppercase;letter-spacing:.02em}
+.mq i{width:12px;height:12px;border-radius:50%;border:3px solid var(--cr);flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* journal */
+.jr{padding:62px 0 64px;background:var(--cr)}
+.jh{position:relative;margin-bottom:22px}
+.jh h2{font-size:27.5vw;color:var(--rd);margin-left:-3px}
+.jh .it{position:absolute;right:2px;top:-44px;font-size:30px;transform:rotate(-6deg);color:var(--es)}
+.jh p{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--es);margin-top:10px;padding-top:10px;font-size:13px;font-weight:600}
+.jh p a{border-bottom:1.5px solid}
+.pc{display:block;position:relative}
+.pc .th{aspect-ratio:4/5;border-radius:3px}
+.cat{position:absolute;z-index:2;left:12px;top:12px;background:var(--rd);color:var(--cr);font-size:12.5px;font-weight:800;padding:5px 12px;transform:rotate(-4deg);transition:transform .5s var(--e)}
+a:hover .cat{transform:rotate(3deg) scale(1.06)}
+.pc .dt{display:block;margin-top:14px;font-family:var(--an);font-size:15px;letter-spacing:.06em;color:var(--rd)}
+.pc h3{font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.04em;margin-top:4px}
+.pc p{font-size:14px;color:#5e4c3d;margin-top:8px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;padding-top:26px;border-top:1px solid rgba(26,17,12,.25)}
+.pg .th{aspect-ratio:1}
+.pg h3{font-size:16.5px;line-height:1.36;letter-spacing:-.035em}
+.pg .dt{font-size:13px;margin-top:10px}
+.pg .cat{font-size:11.5px;left:8px;top:8px;padding:4px 9px}
+
+/* beans */
+.bn{background:var(--es);color:var(--cr);padding:60px 0 50px;position:relative}
+.bh{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:16px;border-bottom:1px solid rgba(241,230,210,.3)}
+.bh h2{font-size:15px;font-family:var(--an);font-weight:400;letter-spacing:.14em;color:var(--rd);text-transform:uppercase}
+.bh .it{font-size:28px;line-height:1}
+.bl li{position:relative;display:grid;grid-template-columns:30px 1fr 62px;align-items:center;gap:6px;padding:17px 0;border-bottom:1px solid rgba(241,230,210,.3)}
+.bl .no{font-family:var(--an);font-size:13px;color:var(--rd);align-self:start;padding-top:9px}
+.bl li>div{min-width:0}.bl h3{font-size:37px;font-weight:900;line-height:1.08;letter-spacing:-.055em;transition:transform .6s var(--e),color .4s}
+.bl p{font-size:12.5px;color:#b9a68d;margin-top:-2px;grid-column:2;grid-row:2}
+.bl p b{font-family:var(--is);font-style:italic;font-weight:400;font-size:16px;color:var(--cr);margin-right:8px}
+.bl .im{width:62px;height:62px;border-radius:50%;overflow:hidden;grid-column:3;grid-row:1/3}
+
+/* band */
+.bd{position:relative;height:440px;overflow:hidden;color:var(--cr);display:flex;align-items:flex-end}
+.bd .bp{position:absolute;inset:-12% 0}
+.bd::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,17,12,.15),rgba(26,17,12,.85))}
+.bd .w{position:relative;z-index:1;width:100%;padding-bottom:34px}
+.bd .it{font-size:52px;line-height:.98}
+.bd p{font-size:14px;margin-top:12px;color:#dccdb4}
+
+/* visit poster */
+.vs{background:var(--rd);color:var(--cr);padding:14px}
+.vf{border:1.5px solid var(--cr);padding:28px 18px 22px;position:relative;overflow:hidden}
+.vf h2{font-size:31vw;margin:0 0 0 -4px}
+.vf .it{font-size:28px;line-height:1.1;margin:6px 0 24px}
+.vp{width:112px;height:148px;border-radius:70px 70px 0 0;overflow:hidden;position:absolute;right:16px;top:26px;border:1.5px solid var(--cr)}
+.vl div{display:grid;grid-template-columns:76px 1fr;padding:13px 0;border-top:1.5px solid rgba(241,230,210,.55);font-size:15px}
+.vl dt{font-family:var(--an);letter-spacing:.1em;font-size:13px;padding-top:3px}
+.vl dd{font-weight:700}
+.vb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;font-weight:800;font-size:15px;background:var(--cr);color:var(--es);border-radius:2px;transition:transform .4s var(--e),background .3s}
+.btn.ln{background:transparent;color:var(--cr);border:1.5px solid var(--cr)}
+.btn:hover{transform:translateY(-3px)}
+
+/* faq */
+.fq{padding:60px 0;background:var(--cr)}
+.fq h2{font-size:64px;color:var(--es);margin-bottom:20px}
+.fq h2 .it{font-size:30px;text-transform:none;color:var(--rd);margin-left:10px;letter-spacing:0}
+details{border-top:2px solid var(--es)}
+details:last-child{border-bottom:2px solid var(--es)}
+summary{list-style:none;position:relative;padding:20px 48px 20px 0;font-weight:800;font-size:17px;letter-spacing:-.03em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:0;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:var(--es);color:var(--cr);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:400;transition:transform .5s var(--e),background .3s}
+details[open] summary::after{transform:rotate(135deg);background:var(--rd)}
+details p{padding:0 40px 22px 0;color:#5e4c3d;font-size:14.5px}
+details[open] p{animation:ac .6s var(--e)}
+@keyframes ac{from{opacity:0;transform:translateY(-8px)}}
+
+/* footer */
+.ft{background:var(--es);color:#a8957d;padding:36px 0 30px;font-size:12.5px;line-height:1.9;overflow:hidden}
+.ft .wm{color:var(--cr);margin-bottom:24px}
+.ft b{color:var(--cr);font-size:16px}
+.ft .info span{display:inline-block;margin-right:14px}
+.ft small{display:block;margin-top:12px;font-size:12px;color:#7c6a56}
+
+@media (min-width:900px){
+ body{font-size:16px}
+ .w{padding:0 48px}
+ .hd{padding:26px 48px}
+ .logo{font-size:19px}
+ .hd nav{margin-left:auto;gap:8px;font-size:14px}
+ .hd nav a{padding:8px 18px}
+ .hd .hr{display:block;margin-left:28px;font-size:13.5px;font-weight:600;letter-spacing:.02em}
+ .hero{height:100vh;min-height:660px;max-height:940px}
+ .hp img{object-position:50% 40%}
+ .hp::after{background:linear-gradient(180deg,rgba(26,17,12,.65),rgba(26,17,12,.05) 22%,rgba(26,17,12,.15) 50%,rgba(26,17,12,.92) 92%),linear-gradient(90deg,rgba(26,17,12,.5),transparent 50%)}
+ .ht{left:48px;right:48px;bottom:18px}
+ .tag{font-size:66px;margin-bottom:14px}
+ .sub{font-size:16px;max-width:340px;margin-bottom:26px}
+ .wm{font-size:calc((100vw - 111px)*.1262)}
+ .wm .l{display:inline-block;vertical-align:bottom}
+ .wm .l2{font-size:1em;margin:0 0 0 .2em}
+ .bdg{width:168px;height:168px;right:64px;top:auto;bottom:calc(11vw + 96px)}
+ .bdg::after{width:38px;height:52px;margin:-26px 0 0 -19px}
+ .bdg::before{height:44px;margin-top:-22px}
+ .mq{padding:18px 0 15px}
+ .mq span{font-size:40px;padding:0 26px}
+ .mq i{width:16px;height:16px;border-width:4px}
+ .jr{padding:100px 0 130px}
+ .jh{margin-bottom:44px}
+ .jh h2{font-size:21vw;line-height:.86}
+ .jh .it{font-size:54px;right:4%;top:6px}
+ .jh p{font-size:16px;margin-top:22px;padding-top:16px}
+ .jg{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
+ .pc .th{aspect-ratio:5/4}
+ .pc h3{font-size:38px}
+ .pc p{font-size:16px;max-width:520px}
+ .pc .dt{font-size:18px;margin-top:22px}
+ .cat{font-size:15px;left:20px;top:20px;padding:7px 16px}
+ .pg{grid-template-columns:1fr 1fr;gap:24px;margin:0;padding:0;border:0}
+ .pg .pc:nth-child(2){margin-top:90px}
+ .pg .th{aspect-ratio:4/5}
+ .pg h3{font-size:22px}
+ .pg .dt{font-size:15px;margin-top:16px}
+ .bn{padding:120px 0 110px}
+ .bh{padding-bottom:26px}
+ .bh h2{font-size:20px}
+ .bh .it{font-size:48px}
+ .bl li{grid-template-columns:70px auto 1fr;gap:20px;padding:26px 0;align-items:baseline}
+ .bl p,.bl .im{grid-column:auto;grid-row:auto}
+ .bl .no{font-size:18px;padding:0}
+ .bl h3{font-size:clamp(72px,8.6vw,124px);line-height:1}
+ .bl p{font-size:16px;margin:0;justify-self:end;text-align:right;transition:opacity .4s}
+ .bl p b{font-size:26px;display:block;margin:0}
+ .bl .im{position:absolute;z-index:3;right:22%;top:50%;width:270px;height:340px;margin-top:-170px;border-radius:3px;opacity:0;transform:rotate(8deg) scale(.82);transition:opacity .45s,transform .7s var(--e);pointer-events:none}
+ .bl:hover h3{color:rgba(241,230,210,.28)}
+ .bl li:hover h3{color:var(--rd);transform:translateX(34px)}
+ .bl li:hover .im{opacity:1;transform:rotate(-4deg) scale(1)}
+ .bl li:nth-child(even):hover .im{transform:rotate(5deg) scale(1)}
+ .bd{height:660px}
+ .bd .w{padding-bottom:70px}
+ .bd .it{font-size:124px}
+ .bd p{font-size:18px;margin-top:20px}
+ .vs{padding:28px}
+ .vf{padding:56px 56px 48px;display:grid;grid-template-columns:1.1fr 1fr;gap:0 72px;align-items:end}
+ .vf h2{font-size:25vw;line-height:.84;grid-row:1/3;align-self:start}
+ .vf .it{font-size:48px;margin:0 0 30px;max-width:420px}
+ .vp{width:220px;height:290px;border-radius:110px 110px 0 0;right:auto;left:56px;top:auto;bottom:48px}
+ .vl div{grid-template-columns:120px 1fr;padding:18px 0;font-size:18px}
+ .vl dt{font-size:15px}
+ .vb{margin-top:30px}
+ .btn{height:62px;font-size:17px}
+ .fq{padding:120px 0}
+ .fq .w{display:grid;grid-template-columns:1fr 1.5fr;gap:60px}
+ .fq h2{font-size:132px}
+ .fq h2 .it{display:block;font-size:44px;margin:8px 0 0}
+ summary{font-size:22px;padding:28px 60px 28px 0}
+ summary::after{width:38px;height:38px;margin-top:-19px}
+ details p{font-size:16px;padding-right:90px}
+ .ft{padding:70px 0 44px;font-size:13.5px}
+ .ft .wm{margin-bottom:40px}
+}
+
+/* ---- motion ---- */
+.splash,.splash2{display:none}
+.js .splash,.js .splash2{display:flex;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;flex-direction:column;transition:transform .95s cubic-bezier(.76,0,.24,1)}
+.js .splash{background:var(--rd);color:var(--cr)}
+.js .splash2{z-index:99;background:var(--cr);transition-delay:.14s}
+.js.ready .splash,.js.ready .splash2{transform:translateY(-100%)}
+.js.done .splash,.js.done .splash2{display:none}
+.splash .bdg{position:relative;right:auto;top:auto;bottom:auto;width:132px;height:132px;transform:scale(0) rotate(-120deg);animation:spB .9s var(--e) .05s forwards}
+.sp-t{font-family:var(--an);font-size:54px;line-height:1;margin-top:22px;overflow:hidden;display:block;padding-top:4px}
+.sp-t b{display:block;font-weight:400;transform:translateY(110%);animation:spU .8s var(--e) .3s forwards}
+@keyframes spB{to{transform:none}}
+@keyframes spU{to{transform:none}}
+.wm .l>span,.hi{transition:transform 1.2s var(--e) var(--d,0s),opacity 1.2s var(--e) var(--d,0s)}
+.js:not(.ready) .hero .wm .l>span{transform:translateY(108%)}
+.js:not(.ready) .hi{opacity:0;transform:translateY(24px)}
+.hero>.bdg{transition:transform 1.1s var(--e) .75s,opacity .6s .75s}
+.js:not(.ready) .hero>.bdg{transform:scale(.3) rotate(-90deg);opacity:0}
+.js.ready .kb{animation:kb 10s var(--e) both}
+@keyframes kb{from{transform:scale(1.22)}to{transform:scale(1.03)}}
+[data-r=up],[data-r=stag]>*{transition:opacity 1s var(--e),transform 1s var(--e)}
+.js [data-r=up]:not(.in),.js [data-r=stag]:not(.in)>*{opacity:0;transform:translateY(40px)}
+[data-r=stag]>:nth-child(2){transition-delay:.1s}
+[data-r=stag]>:nth-child(3){transition-delay:.2s}
+[data-r=stag]>:nth-child(4){transition-delay:.3s}
+[data-r=stag]>:nth-child(5){transition-delay:.4s}
+[data-r=rise]{overflow:hidden}
+[data-r=rise]>*{display:block;transition:transform 1.1s var(--e)}
+.js [data-r=rise]:not(.in)>*{transform:translateY(105%)}
+[data-r=clip] .th{transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+.js [data-r=clip]:not(.in) .th{clip-path:inset(100% 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="splash" aria-hidden="true"><svg class="sp-c" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg><b class="sp-t">○○커피 로스터스</b></div>
-<header class="hd"><div class="w">
- <a class="logo" href="#">○○커피 로스터스</a>
- <nav><a href="#beans">원두</a><a href="#store">매장 안내</a><a class="on" href="#blog">블로그</a><a href="#faq">자주 묻는 질문</a></nav>
- <a class="r" href="#store">원두 주문 문의</a>
-</div></header>
-
-<div class="strip">
- <img src="./counter.jpg" alt="조명 아래 에스프레소 머신이 놓인 카페 바" style="object-position:30% center">
- <img src="./hero.jpg" alt="스팀 피처에 우유를 데우는 바리스타" style="object-position:55% center">
- <img src="./beans.jpg" alt="원두와 분쇄 커피가 담긴 포터필터">
+<div class="splash" aria-hidden="true">
+ <span class="bdg"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="59" fill="none" stroke="#f1e6d2" stroke-width="1.5"/><path id="c0" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" fill="none"/><text><textPath href="#c0" textLength="272">ROAST · BREW · SHARE · ROAST · BREW · SHARE ·</textPath></text></svg></span>
+ <span class="sp-t"><b><i class="o"></i><i class="o"></i> COFFEE</b></span>
 </div>
-<section class="intro"><div class="w">
- <h1 class="hi" style="--d:.35s">오늘 볶은 원두로 커피를 내립니다</h1>
- <p class="hi" style="--d:.5s">매장 안 로스터에서 일주일에 몇 번씩 조금씩 볶습니다. 원두는 매장과 전화 주문으로 판매합니다.</p>
-</div></section>
+<div class="splash2" aria-hidden="true"></div>
 
-<div class="marq beansline" aria-hidden="true"><div class="tr"><span>하우스 블렌드</span><span>싱글 오리진</span><span>디카페인</span><span>에스프레소</span><span>핸드드립</span><span>원두 판매</span><span>하우스 블렌드</span><span>싱글 오리진</span><span>디카페인</span><span>에스프레소</span><span>핸드드립</span><span>원두 판매</span></div></div>
-<section class="sec" id="blog"><div class="w">
- <div class="tit" data-r><h2>블로그</h2><p>원두 고르는 법, 집에서 내리는 법, 매장 소식을 적습니다.</p></div>
- <div class="cards" data-r="stag">
-  <a class="card" href="#"><span class="th"><img src="./beans.jpg" alt="포터필터에 담긴 원두" style="object-position:30% 60%"></span><div><span class="cat">원두</span><h3>원두는 볶은 뒤 언제 마셔야 가장 맛있나요?</h3><p>볶은 직후에는 가스가 많이 나와 맛이 덜 잡힙니다. 핸드드립과 에스프레소로 나눠 마시기 좋은 때를 적었습니다.</p><span class="date">2026.12.10</span></div></a>
-  <a class="card" href="#"><span class="th"><img src="./cup.jpg" alt="나무 테이블 위 커피 컵" style="object-position:35% center"></span><div><span class="cat">홈카페</span><h3>집에서 분쇄도는 어떻게 맞추면 되나요?</h3><p>추출 시간이 너무 짧거나 길 때 어느 쪽으로 돌리면 되는지, 도구별로 정리했습니다.</p><span class="date">2026.11.30</span></div></a>
-  <a class="card" href="#"><span class="th"><img src="./counter.jpg" alt="카페 카운터" style="object-position:20% center"></span><div><span class="cat">매장 소식</span><h3>원두를 사면 매장에서 갈아 주시나요?</h3><p>쓰시는 도구를 알려 주시면 그에 맞게 갈아 드립니다. 통원두로 가져가실 때 보관법도 함께 적었습니다.</p><span class="date">2026.11.21</span></div></a>
+<header class="hd hi">
+ <a class="logo" href="#">○○커피 로스터스</a>
+ <nav><a href="#beans">원두</a><a class="on" href="#blog">블로그</a><a href="#visit">매장</a></nav>
+ <span class="hr">010-○○○○-○○○○</span>
+</header>
+
+<section class="hero">
+ <div class="hp"><img class="kb" src="./pour.jpg" alt="주전자로 드립 커피를 내리는 손"></div>
+ <span class="bdg" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="#b8391f"/><path id="c1" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0" fill="none"/><text><textPath href="#c1" textLength="272">ROAST · BREW · SHARE · ROAST · BREW · SHARE ·</textPath></text></svg></span>
+ <div class="ht">
+  <p class="tag it hi" style="--d:.35s">Roasted slow,<br>poured fresh.</p>
+  <p class="sub hi" style="--d:.5s">직접 볶은 원두로 한 잔씩 내립니다. 매장에서 마시고, 원두로도 가져가세요.</p>
+  <h1 class="wm an" aria-label="○○커피 로스터스"><span class="l"><span style="--d:.2s"><i class="o"></i><i class="o"></i> COFFEE</span></span><span class="l l2"><span style="--d:.32s">ROASTERS</span></span></h1>
  </div>
- <a class="allpost" data-r href="#">블로그 글 모두 보기</a>
-</div></section>
+</section>
 
-<section class="sec alt" id="beans"><div class="w menu">
- <img data-r="clip" src="./beans.jpg" alt="원두가 담긴 포터필터를 든 손">
- <div>
-  <h2>원두</h2>
-  <p>산지와 로스팅 정도는 시즌마다 바뀝니다. 바뀔 때는 블로그에 먼저 알립니다.</p>
-  <div class="item" data-r><h3>하우스 블렌드 <small>에스프레소 · 라테</small></h3><p>고소하고 묵직한 맛. 우유와 섞여도 단맛이 남도록 볶습니다.</p></div>
-  <div class="item" data-r><h3>싱글 오리진 <small>핸드드립</small></h3><p>한 산지의 원두를 가볍게 볶아 산미와 향을 살립니다.</p></div>
-  <div class="item" data-r><h3>디카페인 <small>에스프레소 · 핸드드립</small></h3><p>저녁에도 편하게 마실 수 있는 부드러운 맛입니다.</p></div>
+<div class="mq" aria-hidden="true"><div class="tr">
+ <span>Fresh Roast</span><i></i><span>Hand Drip</span><i></i><span>Espresso</span><i></i><span>Beans To Go</span><i></i><span>Decaf</span><i></i>
+ <span>Fresh Roast</span><i></i><span>Hand Drip</span><i></i><span>Espresso</span><i></i><span>Beans To Go</span><i></i><span>Decaf</span><i></i>
+ <span>Fresh Roast</span><i></i><span>Hand Drip</span><i></i><span>Espresso</span><i></i><span>Beans To Go</span><i></i><span>Decaf</span><i></i>
+ <span>Fresh Roast</span><i></i><span>Hand Drip</span><i></i><span>Espresso</span><i></i><span>Beans To Go</span><i></i><span>Decaf</span><i></i>
+</div></div>
+
+<section class="jr" id="blog"><div class="w">
+ <header class="jh">
+  <h2 class="an" data-r="rise"><span>Journal</span></h2>
+  <span class="it" data-r="up">the blog</span>
+  <p data-r="up"><span>블로그 — 집에서 더 맛있게 마시는 법</span><a href="#">전체 글</a></p>
+ </header>
+ <div class="jg">
+  <a class="pc" href="#" data-r="clip"><span class="cat">브루잉</span><span class="th"><img src="./board.jpg" alt="나무 도마 위의 원두와 포터필터, 라테 한 잔"></span><span class="dt">2026.12.09</span><h3>핸드드립, 물 온도는 몇 도가 좋을까요?</h3><p>볶음 정도에 따라 물 온도를 다르게 잡는 이유와, 온도계 없이 맞추는 방법을 적었습니다.</p></a>
+  <div class="pg" data-r="stag">
+   <a class="pc" href="#"><span class="cat">보관</span><span class="th"><img src="./roast.jpg" alt="볶은 원두"></span><span class="dt">2026.11.28</span><h3>원두는 냉장고에 넣어 두면 안 되나요?</h3></a>
+   <a class="pc" href="#"><span class="cat">메뉴</span><span class="th"><img src="./ice.jpg" alt="우유가 섞이는 아이스 커피"></span><span class="dt">2026.11.16</span><h3>디카페인도 맛있게 내릴 수 있나요?</h3></a>
+  </div>
  </div>
 </div></section>
 
-<section class="sec" id="store"><div class="w store">
- <img data-r="clip" src="./counter.jpg" alt="에스프레소 머신과 조명이 있는 매장 카운터">
- <div>
-  <h2>매장 안내</h2>
-  <dl data-r="stag">
-   <div><dt>주소</dt><dd>○○시 ○○구 ○○로</dd></div>
-   <div><dt>영업시간</dt><dd>블로그 공지에 매달 올립니다</dd></div>
-   <div><dt>원두 주문</dt><dd>매장 방문 · 전화 주문</dd></div>
-   <div><dt>단체 주문</dt><dd>수량과 시간을 전화로 먼저 알려 주세요</dd></div>
+<section class="bn" id="beans"><div class="w">
+ <header class="bh" data-r="up"><h2>Our Beans — 원두</h2><span class="it">this season</span></header>
+ <ul class="bl" data-r="stag">
+  <li><span class="no">01</span><div><h3>에티오피아</h3></div><p><b>Ethiopia</b>꽃향 · 베리 · 홍차</p><span class="im"><img src="./pour.jpg" alt="" loading="lazy" style="object-position:62% center"></span></li>
+  <li><span class="no">02</span><div><h3>콜롬비아</h3></div><p><b>Colombia</b>캐러멜 · 오렌지 · 견과</p><span class="im"><img src="./dark.jpg" alt="" loading="lazy" style="object-position:55% center"></span></li>
+  <li><span class="no">03</span><div><h3>과테말라</h3></div><p><b>Guatemala</b>다크 초콜릿 · 구운 아몬드</p><span class="im"><img src="./roast.jpg" alt="" loading="lazy"></span></li>
+  <li><span class="no">04</span><div><h3>하우스 블렌드</h3></div><p><b>House Blend</b>에스프레소 · 라테용</p><span class="im"><img src="./beans.jpg" alt="" loading="lazy" style="object-position:35% 70%"></span></li>
+  <li><span class="no">05</span><div><h3>디카페인</h3></div><p><b>Decaf</b>흑설탕 · 곡물 · 부드러운 끝맛</p><span class="im"><img src="./ice.jpg" alt="" loading="lazy"></span></li>
+ </ul>
+</div></section>
+
+<section class="bd">
+ <div class="bp"><img data-par=".12" src="./hall.jpg" alt="나무 테이블이 놓인 어두운 톤의 카페 홀" loading="lazy"></div>
+ <div class="w" data-r="stag"><p class="it">Good coffee<br>takes its time.</p><p>서두르지 않고 볶고, 주문을 받은 뒤에 갈아서 내립니다.</p></div>
+</section>
+
+<section class="vs" id="visit"><div class="vf">
+ <h2 class="an" data-r="rise"><span>Visit</span></h2>
+ <span class="vp" data-r="up"><img src="./hero.jpg" alt="조명이 켜진 카페 카운터와 에스프레소 머신" loading="lazy"></span>
+ <div data-r="stag">
+  <p class="it">Come by,<br>stay a while.</p>
+  <dl class="vl">
+   <div><dt>ADDRESS</dt><dd>○○시 ○○구 ○○로 ○○</dd></div>
+   <div><dt>OPEN</dt><dd>○○:○○ – ○○:○○</dd></div>
+   <div><dt>CLOSED</dt><dd>매주 ○요일</dd></div>
+   <div><dt>TEL</dt><dd>010-○○○○-○○○○</dd></div>
   </dl>
+  <div class="vb"><a class="btn" href="#">길 찾기</a><a class="btn ln" href="#">원두 주문 문의</a></div>
  </div>
 </div></section>
 
-<section class="sec alt" id="faq"><div class="w">
- <div class="tit" data-r><h2>자주 묻는 질문</h2></div>
- <div class="faq" data-r>
-  <details open><summary>원두는 어떻게 보관하면 좋을까요?</summary><p>밀폐 용기에 담아 햇빛이 들지 않는 서늘한 곳에 두시면 됩니다. 냉장 보관은 꺼낼 때 습기가 생겨 권하지 않습니다.</p></details>
-  <details><summary>원두를 갈아서 받을 수 있나요?</summary><p>핸드드립, 모카포트, 에스프레소처럼 쓰시는 도구를 알려 주시면 그에 맞게 갈아 드립니다.</p></details>
-  <details><summary>회의나 행사용 커피도 주문할 수 있나요?</summary><p>수량과 시간을 미리 알려 주시면 준비할 수 있는지 전화로 안내드립니다.</p></details>
+<section class="fq" id="faq"><div class="w">
+ <h2 class="an" data-r="up">FAQ<span class="it">자주 묻는 질문</span></h2>
+ <div data-r="up">
+  <details open><summary>커피를 마시지 않고 원두만 살 수 있나요?</summary><p>살 수 있습니다. 매장에서 향을 맡아 보고 고르셔도 되고, 전화나 카카오톡으로 미리 말씀해 주시면 포장해 둡니다.</p></details>
+  <details><summary>원두를 갈아서 받을 수 있나요?</summary><p>쓰시는 도구(드립, 모카포트, 에스프레소 머신)를 알려 주시면 그에 맞는 굵기로 갈아 드립니다.</p></details>
+  <details><summary>사무실이나 가게에 정기로 받을 수 있나요?</summary><p>받으실 주기와 양을 알려 주시면 볶는 날에 맞춰 보내 드립니다. 자세한 조건은 문의해 주세요.</p></details>
  </div>
 </div></section>
 
 <footer class="ft"><div class="w">
- <div><b>○○커피 로스터스</b><div class="info"><span>대표 ○○○</span><span>사업자등록번호 ○○○-○○-○○○○○</span><span>주소 ○○시 ○○구 ○○로</span></div><small>업종별 홈페이지 예시입니다. 상호·연락처는 가렸습니다.</small></div>
- <div><span class="tel">010-○○○○-○○○○</span></div>
+ <div class="wm an" aria-hidden="true"><span class="l"><span><i class="o"></i><i class="o"></i> COFFEE</span></span><span class="l l2"><span>ROASTERS</span></span></div>
+ <b>○○커피 로스터스</b>
+ <div class="info"><span>대표 ○○○</span><span>사업자등록번호 ○○○-○○-○○○○○</span><span>주소 ○○시 ○○구 ○○로</span><span>전화 010-○○○○-○○○○</span></div>
+ <small>업종별 홈페이지 예시입니다. 상호·연락처는 가렸습니다.</small>
 </div></footer>
 <script>
 (function(){var d=document.documentElement;
 document.addEventListener('click',function(e){if(e.target.closest('a,button'))e.preventDefault()},true);
 document.addEventListener('submit',function(e){e.preventDefault()},true);
 if(!d.classList.contains('js'))return;
-var S=+d.getAttribute('data-splash')||1300,io;
+var S=+d.getAttribute('data-splash')||1400;
 setTimeout(function(){d.classList.add('ready');
- io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){(e.target._r||e.target).classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
- document.querySelectorAll('[data-r]').forEach(function(el){var t=el;if(el.getAttribute('data-r')=='clip'){t=el.parentNode;t._r=el}io.observe(t)})},S);
-setTimeout(function(){d.classList.add('done')},S+1100);
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('[data-r]').forEach(function(el){io.observe(el)})},S);
+setTimeout(function(){d.classList.add('done')},S+1200);
 var par=document.querySelectorAll('[data-par]'),t=0;
-function on(){d.classList.toggle('scrolled',scrollY>60);for(var i=0;i<par.length;i++)par[i].style.transform='translate3d(0,'+Math.min(scrollY*.2,200)+'px,0)'}
+function on(){for(var i=0;i<par.length;i++){var r=par[i].parentNode.getBoundingClientRect(),m=r.height*.09;par[i].style.transform='translate3d(0,'+Math.max(-m,Math.min(m,(r.top+r.height/2-innerHeight/2)*-par[i].getAttribute('data-par'))).toFixed(1)+'px,0)'}}
 addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(function(){t=0;on()})},{passive:true});on();
 })();
 </script>
