@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /*?_rsc=
+Disallow: /*/index.txt
+Disallow: /sample/
+
+Sitemap: https://onda.jd8.co.kr/sitemap.xml
