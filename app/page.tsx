@@ -26,8 +26,38 @@ const FAQS = FAQS_RAW.map((f) => ({ q: f.q, a: f.a.replaceAll('ONDA', BRAND) }))
 // 히어로 검색어 예시 — 이런 검색어마다 업체 페이지 한 장
 const KEYWORDS = ['수원 개인회생 상담', '이천 포크레인 임대', '일산 에어컨 설치', '강남 비상주사무실', '부산 포장이사', '대전 누수탐지', '인천 입주청소', '창원 하수구막힘'];
 
-const TILES = ['김포', '일산', '파주', '부천', '인천 서구', '광명', '시흥', '안산', '수원', '용인', '성남', '하남', '구리', '남양주', '의정부', '양주', '화성', '평택', '안양', '군포'];
-const NEAR = new Set(['김포', '일산', '부천']); // 사무실(김포) 주변만 지도에 보이는 경우
+// 지도(약도) — 실제 위치를 대략 옮긴 점. [이름, x, y, 글자 위치(r 오른쪽·l 왼쪽·b 아래)]
+const SPOTS: [string, number, number, string][] = [
+  ['김포', 80, 103, 'l'], ['일산', 119, 84, 'r'], ['파주', 126, 40, 'r'], ['부천', 116, 153, 'r'], ['인천 서구', 53, 134, 'b'],
+  ['광명', 185, 164, 'r'], ['시흥', 142, 207, 'l'], ['안산', 162, 232, 'l'], ['수원', 300, 258, 'r'], ['용인', 405, 268, 'r'],
+  ['성남', 368, 189, 'r'], ['하남', 430, 137, 'r'], ['구리', 371, 113, 'l'], ['남양주', 431, 94, 'r'], ['의정부', 304, 49, 'l'],
+  ['양주', 312, 29, 'r'], ['화성', 162, 286, 'r'], ['평택', 359, 377, 'r'], ['안양', 250, 201, 'r'], ['군포', 234, 215, 'b'],
+];
+const NEAR = new Set(['김포', '일산', '인천 서구']); // 사무실(김포) 주변만 지도에 보이는 경우
+
+function AreaMap({ all }: { all?: boolean }) {
+  return (
+    <svg className="kmap" viewBox="0 0 500 410" aria-hidden="true">
+      <path className="kmap-land" d="M30 120 Q40 30 130 14 Q230 -8 330 8 Q440 30 474 110 Q500 200 452 290 Q420 380 350 400 Q250 412 170 330 Q90 300 60 220 Q20 170 30 120Z" />
+      <path className="kmap-river" d="M0 118 Q70 150 150 118 Q230 100 300 140 Q380 165 500 120" />
+      <ellipse className="kmap-seoul" cx="266" cy="128" rx="56" ry="36" />
+      <text className="kmap-seoul-t" x="266" y="132" textAnchor="middle">서울</text>
+      {!all && <circle className="kmap-range" cx="80" cy="103" r="52" />}
+      {SPOTS.map(([n, x, y, pos]) => {
+        const on = all || NEAR.has(n);
+        const tx = pos === 'r' ? x + 10 : pos === 'l' ? x - 10 : x;
+        const ty = pos === 'b' ? y + 19 : y + 4;
+        return (
+          <g key={n} className={n === '김포' ? 'pin on' : on ? 'on' : ''}>
+            {on && <circle className="kmap-halo" cx={x} cy={y} r="11" />}
+            <circle className="kmap-dot" cx={x} cy={y} r={n === '김포' ? 7 : 5} />
+            <text x={tx} y={ty} textAnchor={pos === 'r' ? 'start' : pos === 'l' ? 'end' : 'middle'}>{n}{n === '김포' ? ' (사무실)' : ''}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 
 const TYPES: [string, string, string, string][] = [
   ['출장·방문형', '크레인, 누수, 커튼, 이사, 입주청소', '지역 × 서비스 (+ 공간·목적)', '행정동 세대 수, 공동주택 단지, 지역 주거 형태 같은 공공데이터'],
@@ -144,20 +174,16 @@ export default function Home() {
 
       <section className="sec" id="why">
         <div className="wrap">
-          <Sh title="출장 업종은 지도 한 곳으로 부족합니다" sub="지도는 등록한 주소가 기준입니다. 일은 옆 시·군에서도 나오는데, 보이는 곳은 사무실 주변뿐입니다." />
+          <Sh title="지도는 한 곳, 검색 페이지는 수천·수만 곳" sub="지도는 등록한 주소 한 곳이 기준이라 사무실 주변에서만 보입니다. 지역 × 서비스로 페이지를 수천·수만 개 만들면, 일이 나오는 옆 시·군 검색마다 우리 업체가 보일 자리가 생깁니다." />
           <div className="cover">
             <figure>
               <span className="ba">BEFORE</span>
-              <div className="tiles" aria-hidden="true">
-                {TILES.map((t) => <span key={t} className={t === '김포' ? 'pin on' : NEAR.has(t) ? 'on' : ''}>{t}</span>)}
-              </div>
+              <AreaMap />
               <figcaption><b>지도 등록만 했을 때</b>사무실 주변 3곳에서만 보입니다.</figcaption>
             </figure>
             <figure className="good">
               <span className="ba">AFTER</span>
-              <div className="tiles" aria-hidden="true">
-                {TILES.map((t) => <span key={t} className={t === '김포' ? 'pin on' : 'on'}>{t}</span>)}
-              </div>
+              <AreaMap all />
               <figcaption><b>검색 페이지를 더했을 때</b>출장 가는 20곳 모두에 페이지가 있습니다.</figcaption>
             </figure>
           </div>

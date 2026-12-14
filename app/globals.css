@@ -907,3 +907,120 @@ mark.hk { background: linear-gradient(transparent 52%, #ffe14a 52%, #ffe14a 92%,
 .theme-onda .wall figcaption { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; background: rgba(8, 14, 51, .78); border-radius: 12px; padding: 8px 14px; color: #fff; }
 @media (max-width: 900px) { .theme-onda .wall::after { left: auto; right: 14px; bottom: 96px; } .theme-onda .wall figcaption { margin: 12px 18px 0; padding: 8px 12px; } }
 @media (min-width: 901px) { .theme-onda .wall::after { bottom: 230px; } }
+
+/* 지도(약도) — BEFORE/AFTER */
+.kmap { display: block; width: 100%; height: auto; overflow: visible; }
+.kmap-land { fill: #eef1fa; }
+.kmap-river { fill: none; stroke: #d5dcf2; stroke-width: 9; stroke-linecap: round; }
+.kmap-seoul { fill: #e2e7f6; }
+.kmap-seoul-t { font-size: 12px; font-weight: 700; fill: #aab3cf; }
+.kmap-range { fill: rgba(35, 71, 245, .1); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.kmap g text { font-size: 12.5px; font-weight: 700; fill: #b6bed6; }
+.kmap g .kmap-dot { fill: #cdd3e6; }
+.kmap g.on text { fill: var(--ink); font-weight: 800; }
+.kmap g.on .kmap-dot { fill: var(--accent); }
+.kmap g.on .kmap-halo { fill: rgba(35, 71, 245, .18); }
+.kmap g.pin .kmap-dot { fill: var(--ink); stroke: #fff; stroke-width: 2.5; }
+.cover .good .kmap-land { fill: rgba(255, 255, 255, .1); }
+.cover .good .kmap-river { stroke: rgba(255, 255, 255, .14); }
+.cover .good .kmap-seoul { fill: rgba(255, 255, 255, .1); }
+.cover .good .kmap-seoul-t { fill: rgba(255, 255, 255, .45); }
+.cover .good .kmap g.on text { fill: #fff; }
+.cover .good .kmap g.on .kmap-dot { fill: #d6ff3f; }
+.cover .good .kmap g.on .kmap-halo { fill: rgba(214, 255, 63, .28); transform-box: fill-box; transform-origin: center; animation: kpulse 2.4s ease-out infinite; }
+.cover .good .kmap g:nth-child(3n) .kmap-halo { animation-delay: -.8s; }
+.cover .good .kmap g:nth-child(3n+1) .kmap-halo { animation-delay: -1.6s; }
+.cover .good .kmap g.pin .kmap-dot { fill: #fff; stroke: var(--primary); }
+@keyframes kpulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cover .good .kmap .kmap-halo { animation: none; } }
+@media (max-width: 560px) { .kmap g text { font-size: 17px; } .kmap-seoul-t { font-size: 15px; } }
+
+/* ONDA — #samples 아래 구역 구성 변경 (2026-12-15) */
+/* 예시: 4열 격자 → 옆으로 넘기는 2줄 레일, 글은 사진 위에 */
+.theme-onda #samples > .wrap { max-width: none; padding: 0; }
+.theme-onda #samples .sh { padding: 0 22px; }
+.theme-onda .samples { grid-template-columns: none; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: min(380px, 78vw); gap: 18px; overflow-x: auto; padding: 8px max(22px, calc((100vw - 1180px) / 2)) 34px; scroll-snap-type: x proximity; scrollbar-color: var(--accent) transparent; }
+.theme-onda .sample { position: relative; border-radius: 26px; scroll-snap-align: start; background: var(--primary); }
+.theme-onda .sample-img { aspect-ratio: 4 / 3.3; }
+.theme-onda .sample-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 22px 20px; background: linear-gradient(180deg, rgba(8, 14, 51, 0) 0%, rgba(8, 14, 51, .94) 46%); }
+.theme-onda .sample-cap span { color: var(--lime); }
+.theme-onda .sample-cap b { color: #fff; font-size: 1.15rem; }
+.theme-onda .sample-cap p { color: rgba(255, 255, 255, .78); }
+.theme-onda .sample-cap small { color: #fff; }
+/* 사례: 남색 → 코발트, 숫자 카드 먼저, 단계는 가로 카드 4장 */
+.theme-onda #cases { background: radial-gradient(90% 50% at 100% 0%, #5f80ff 0%, rgba(95, 128, 255, 0) 60%), linear-gradient(160deg, #2347f5 0%, #1226b4 100%); color: rgba(255, 255, 255, .86); }
+.theme-onda #cases > .wrap { display: flex; flex-direction: column; }
+.theme-onda #cases .sh p, .theme-onda #cases .effect-cap, .theme-onda #cases .proof-text p, .theme-onda #cases .effect-steps span { color: rgba(255, 255, 255, .82); }
+.theme-onda #cases .effect-cap { order: 1; text-align: center; }
+.theme-onda #cases .cases { order: 2; }
+.theme-onda #cases .effect { order: 3; grid-template-columns: 1fr; gap: 28px; margin: 64px 0 0; }
+.theme-onda #cases .proof { order: 4; grid-template-columns: 1fr; justify-items: center; text-align: center; margin-top: 72px; }
+.theme-onda #cases .proof > * { width: 100%; max-width: 600px; }
+.theme-onda #cases .proof > :last-child { text-align: left; }
+.theme-onda .case { border-radius: 28px; box-shadow: 0 30px 60px -26px rgba(4, 9, 60, .7); }
+.theme-onda .effect-steps { order: -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.theme-onda .effect-steps li, .theme-onda .effect-steps li:last-child { padding: 24px 22px 26px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); border-radius: 22px; }
+.theme-onda .effect-steps li::before { position: static; margin-bottom: 14px; }
+.theme-onda .effect-steps li::after { display: none; }
+.theme-onda .effect-steps b { font-size: 1.1rem; }
+.theme-onda .effect-steps span { font-size: .93rem; }
+.theme-onda #cases .effect > :not(.effect-steps) { width: 100%; max-width: 660px; margin: 0 auto; }
+.theme-onda .serp-rot-list { justify-content: center; }
+/* 두 가지 형식: 좌우 번갈이 → 나란한 카드 2장 */
+.theme-onda .sec > .wrap:has(> .split) { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.theme-onda .sec > .wrap:has(> .split) > .sh { grid-column: 1 / -1; }
+.theme-onda .split { display: flex; flex-direction: column; gap: 24px; margin: 0; padding: 22px 22px 32px; background: var(--tint); border-radius: 30px; align-items: stretch; }
+.theme-onda .split.rev { background: var(--primary); }
+.theme-onda .split.rev h3 { color: #fff; }
+.theme-onda .split.rev p { color: rgba(255, 255, 255, .78); }
+.theme-onda .split.rev .browser { order: 0; }
+.theme-onda .split > div { padding: 0 8px; }
+.theme-onda .browser { border-radius: 20px; }
+.theme-onda .q-list li { background: #fff; border: 0; }
+.theme-onda .q-list li::before { border-color: var(--accent); }
+/* 진행 순서: 줄 → 카드, 안내표는 남색 카드 */
+.theme-onda .timeline { border-top: 0; gap: 14px; }
+.theme-onda .timeline li { background: #fff; border-radius: 22px; padding: 24px 20px 26px; }
+.theme-onda .timeline li::before { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--primary); color: var(--lime); font-size: 1rem; margin-bottom: 16px; }
+.theme-onda .two > :first-child { order: 2; }
+.theme-onda .info { background: var(--primary); border: 0; border-radius: 26px; padding: 14px 30px; }
+.theme-onda .info div { border-bottom-color: rgba(255, 255, 255, .14); }
+.theme-onda .info dt { color: var(--lime); }
+.theme-onda .info dd { color: #fff; }
+/* 업종 유형: 표 → 카드 6장 */
+.theme-onda .types { border-top: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.theme-onda .types-head { display: none; }
+.theme-onda .types-row { display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; background: #fff; border: 0; border-radius: 22px; box-shadow: 0 14px 30px -22px rgba(8, 14, 51, .35); }
+.theme-onda .types-row b { font-size: 1.25rem; }
+.theme-onda .types-row .ax { background: var(--tint); border-radius: 10px; padding: 8px 12px; font-size: .92rem; }
+.theme-onda .types-row span:last-child { font-size: .9rem; color: var(--muted); }
+.theme-onda .sec.tint { background: var(--tint); }
+.theme-onda .indrail img { border-radius: 50% 50% 22px 22px / 34% 34% 22px 22px; }
+/* 질문: 제목 왼쪽 고정 + 목록 오른쪽 */
+.theme-onda #faq { background: #fff; }
+.theme-onda #faq > .wrap { display: grid; grid-template-columns: .7fr 1.3fr; gap: 48px; align-items: start; }
+.theme-onda #faq > .wrap > .sh { text-align: left; margin: 0; position: sticky; top: 110px; }
+.theme-onda #faq > .wrap > .sh::before { margin-left: 0; }
+.theme-onda #faq .faq { max-width: none; margin: 0; }
+.theme-onda #faq .faq details { background: var(--tint); }
+/* 문의: 코발트 판 안에 안내 + 폼 */
+.theme-onda #inquiry > .wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 0; align-items: stretch; padding: 0; width: calc(100% - 32px); border-radius: 34px; overflow: hidden; background: radial-gradient(90% 70% at 0% 100%, #0f22a8 0%, rgba(15, 34, 168, 0) 70%), #2347f5; box-shadow: 0 40px 70px -40px rgba(15, 34, 168, .8); }
+.theme-onda #inquiry > .wrap > .sh { text-align: left; margin: 0; padding: 56px 44px; max-width: none; align-self: center; }
+.theme-onda #inquiry > .wrap > .sh::before { margin-left: 0; background: var(--lime); width: 34px; }
+.theme-onda #inquiry .sh h2 { color: #fff; }
+.theme-onda #inquiry .sh p { color: rgba(255, 255, 255, .85); }
+.theme-onda #inquiry .inq { max-width: none; margin: 10px; border: 0; border-radius: 26px; box-shadow: none; }
+@media (max-width: 900px) {
+  .theme-onda .samples { grid-template-rows: auto; grid-auto-columns: 80vw; gap: 12px; }
+  .theme-onda .effect-steps { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .theme-onda .effect-steps li, .theme-onda .effect-steps li:last-child { padding: 18px 16px 20px; }
+  .theme-onda .sec > .wrap:has(> .split), .theme-onda #faq > .wrap, .theme-onda #inquiry > .wrap { grid-template-columns: 1fr; }
+  .theme-onda #faq > .wrap { gap: 26px; }
+  .theme-onda #faq > .wrap > .sh { position: static; }
+  .theme-onda #inquiry > .wrap > .sh { padding: 36px 26px 20px; }
+  .theme-onda .types { grid-template-columns: 1fr; }
+  .theme-onda .timeline { grid-template-columns: 1fr 1fr; }
+  .theme-onda .two > :first-child { order: 0; }
+}
+.theme-onda #cases > .wrap > .sh::before { background: linear-gradient(90deg, #fff 0 68%, transparent 68% 78%, var(--lime) 78%); }
+@media (max-width: 700px) { .theme-onda .cover { grid-template-columns: 1fr; gap: 34px; } .theme-onda .cover::after { top: 50%; transform: translate(-50%, -50%) rotate(90deg); } }
