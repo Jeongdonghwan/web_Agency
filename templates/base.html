@@ -46,12 +46,11 @@
   <form class="inq" method="post" action="/apply">
     <label><span>업종 <i>필수</i></span><input name="company" required maxlength="80" value="{{ industry }}" placeholder="예: 인테리어, 필라테스, 병원"></label>
     <label><span>연락처 <i>필수</i></span><input name="phone" required maxlength="40" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" pattern="[^0-9]*([0-9][^0-9]*){8,}" title="전화번호를 숫자 8자리 이상으로 적어 주세요"></label>
-    <label class="inq-wide"><span>지금 홈페이지</span><select name="have"><option value="">선택해 주세요</option><option>없음 — 새로 만들기</option><option>있음 — 블로그만 붙이기</option><option>있음 — 새로 만들기</option></select></label>
     <label class="inq-wide"><span>문의 내용</span><textarea name="memo" rows="4" maxlength="2000"></textarea></label>
     <input class="inq-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="hidden" name="page" value="{{ request.path }}">
     <label class="inq-wide inq-agree"><input type="checkbox" name="agree" value="1" required>
-      <span>개인정보 수집·이용에 동의합니다. <small>수집 항목: 업종, 연락처, 홈페이지 유무, 문의 내용 / 목적: 제작 상담 / 보유 기간: 상담 목적 달성 후 지체 없이 파기</small></span></label>
+      <span>개인정보 수집·이용에 동의합니다. <small>수집 항목: 업종, 연락처, 문의 내용 / 목적: 제작 상담 / 보유 기간: 상담 목적 달성 후 지체 없이 파기</small></span></label>
     <div class="inq-wide inq-foot"><button class="inq-btn" type="submit">상담 신청하기</button></div>
   </form>
 </div></section>

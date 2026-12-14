@@ -98,7 +98,7 @@ def apply():
     recent = con.execute("SELECT COUNT(*) FROM leads WHERE ip = ? AND at > ?", (ip, (now - datetime.timedelta(minutes=10)).isoformat())).fetchone()[0]
     if recent < 5:  # 같은 곳에서 10분에 5건까지만 받는다
         con.execute("INSERT INTO leads (at, company, phone, industry, areas, memo, page, ip) VALUES (?,?,?,?,?,?,?,?)",
-                    (now.isoformat(timespec="seconds"), company, phone, f.get("have", "").strip()[:80], "",
+                    (now.isoformat(timespec="seconds"), company, phone, "", "",
                      f.get("memo", "").strip()[:2000], f.get("page", "")[:300], ip))
         con.commit()
     return jsonify(ok=True) if js else redirect("/신청완료/")
