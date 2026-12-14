@@ -131,3 +131,5 @@
   .fp-arr { margin: 0; transform: rotate(90deg); }
   .cmp { grid-template-columns: 1fr; }
 }
+@media (max-width: 900px) { .proof-bar { margin-top: 0; padding: 8px 0 0; } .theme-ai .ai-line { margin-bottom: 8px; } }
+.theme-ai .hero-lead span { display: inline; }
