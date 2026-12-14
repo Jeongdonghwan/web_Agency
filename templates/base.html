@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap&text=%EC%86%90%EB%8B%98AI%EB%8F%84%EC%B0%BE%EC%95%84%EC%99%80%EC%9A%94%20">
 <link rel="stylesheet" href="/static/ai.css?v=9">
 {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','3266520493548362');fbq('track','PageView');</script>
 </head>
 <body>
 <header class="hd"><div class="wrap hd-in">
@@ -84,7 +85,7 @@ const dlg=document.getElementById('done-dlg');
 document.querySelectorAll('form.inq').forEach(f=>f.addEventListener('submit',async e=>{
   if(!dlg.showModal)return;e.preventDefault();const b=f.querySelector('[type=submit]');b.disabled=true;
   try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{'X-Requested-With':'fetch'}});const j=await r.json();
-    if(j.ok){f.reset();dlg.showModal()}else alert(j.msg)}catch(_){alert('보내지 못했습니다. 잠시 뒤 다시 시도하시거나 전화로 연락해 주세요.')}
+    if(j.ok){f.reset();dlg.showModal();if(window.fbq)fbq('track','Lead',{content_name:'상담 문의'})}else alert(j.msg)}catch(_){alert('보내지 못했습니다. 잠시 뒤 다시 시도하시거나 전화로 연락해 주세요.')}
   b.disabled=false}))})();
 </script>
 <script>
@@ -93,5 +94,7 @@ addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>
 (()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('[data-reveal],.reveal-group').forEach(x=>io.observe(x))})();
 </script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=3266520493548362&ev=PageView&noscript=1"></noscript>
+<script>document.addEventListener('click',function(e){if(!window.fbq||!e.target.closest)return;var a=e.target.closest('a[href]'),h=a?a.getAttribute('href')||'':'',k=h.indexOf('tel:')===0?'phone':/kakao/.test(h)?'kakao':e.target.closest('form button[type=submit]')?'form':'';if(k)fbq('track','Contact',{method:k})},true)</script>
 </body>
 </html>
