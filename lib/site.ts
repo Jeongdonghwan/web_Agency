@@ -20,7 +20,7 @@ const SITES = {
     ogImage: '/og/main.jpg',
     landing: false, // 하위 페이지 있음
     index: true, // 검색 등록
-    theme: '',
+    theme: 'theme-onda',
     company: {
       legalName: '주식회사 제이디에이치',
       ceo: '정동환',

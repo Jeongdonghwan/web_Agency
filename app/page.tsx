@@ -54,11 +54,13 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-in">
           <div>
-            <h1 className="hero-hook">
-              <span><i>신규 고객,</i></span>
-              <span><i>어디서 <em className="hl">데려오세요?</em></i></span>
+            <p className="hero-kick">신규 고객, 어디서 데려오세요?</p>
+            <h1 className="hero-hook hero-mass">
+              <span><i>내 업체 페이지</i></span>
+              <span><i><mark className="hk">수천·수만 개</mark></i></span>
+              <span><i>검색에 깔아 드립니다</i></span>
             </h1>
-            <p className="hero-big">업체 페이지 <mark className="hk">수천·수만 개</mark>로<br />검색에서 손님 받으세요</p>
+            <p className="hero-big">검색어 하나에 내 업체 페이지 한 장씩. <b>클릭당 광고비 0원</b></p>
             <ul className="kw-grid" aria-label="업체 페이지를 만드는 검색어 예시">
               {KEYWORDS.map((k) => <li key={k}>{k}</li>)}
               <li className="kw-more">… 수천~수만 개</li>

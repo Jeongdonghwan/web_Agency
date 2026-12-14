@@ -787,3 +787,48 @@ mark.hk { background: linear-gradient(transparent 52%, #ffe14a 52%, #ffe14a 92%,
 .hook .btn-text { border-color: rgba(255, 255, 255, .6); color: #fff; }
 .hook .btn-text:hover { background: #fff; color: var(--primary); }
 @media (max-width: 560px) { .eq > i:nth-of-type(2) { display: none; } }
+
+/* 히어로 강화 (2026-12-15) — "수천·수만 개"가 제일 크게 */
+.hero-kick { display: inline-block; margin: 0 0 16px; background: var(--primary); color: #fff; font-weight: 900; font-size: clamp(1rem, 1.7vw, 1.25rem); padding: 8px 15px; border-radius: 6px; transform: rotate(-1.5deg); letter-spacing: -.02em; }
+.hero h1.hero-mass { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.18; }
+.hero h1.hero-mass mark.hk { display: inline-block; font-size: 1.95em; line-height: 1.05; background: #ffe14a; color: var(--primary); padding: .02em .12em .06em; margin: .06em 0 .1em -.06em; border-radius: 8px; transform: rotate(-1.2deg); letter-spacing: -.05em; white-space: nowrap; box-shadow: 5px 6px 0 var(--accent); }
+.hero-big { font-size: clamp(1.05rem, 1.7vw, 1.3rem); font-weight: 700; }
+.hero-big b { color: #ff3b30; font-weight: 900; white-space: nowrap; }
+.kw-grid { margin-top: 18px; }
+
+/* ONDA 테마 (2026-12-15) — 코발트 + 라임, 알약 헤더. JD8(흰 바탕·노랑)과 다르게 보이도록 */
+.theme-onda { --ink: #0a1030; --text: #2a3358; --muted: #5d6688; --line: #dfe4f5; --soft: #f4f6ff; --tint: #edf1ff; --accent: #2347f5; --accent-d: #1630c4; --primary: #080e33; --lime: #d6ff3f; --r: 22px; }
+.theme-onda .hd, .theme-onda .hd.on, .theme-onda .hd.scrolled { top: 10px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; padding: 0 12px; }
+.theme-onda .hd-in { height: 58px; margin-top: 7px; margin-bottom: 7px; padding: 0 8px 0 22px; background: rgba(255, 255, 255, .95); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 999px; box-shadow: 0 10px 36px rgba(8, 14, 51, .22); }
+.theme-onda .nav .tel { background: var(--ink); }
+.theme-onda .hero { margin-top: -72px; padding-top: 124px; color: #fff; background: radial-gradient(110% 70% at 90% 0%, #5f80ff 0%, rgba(95, 128, 255, 0) 60%), radial-gradient(90% 60% at 0% 100%, #0f22a8 0%, rgba(15, 34, 168, 0) 65%), #2347f5; }
+.theme-onda .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(80% 60% at 70% 40%, #000, transparent); mask-image: radial-gradient(80% 60% at 70% 40%, #000, transparent); }
+.theme-onda .hero::after { content: ''; position: absolute; width: 92px; height: 92px; left: -30px; bottom: 70px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 32% 28%, #f6ffb8 0%, #d6ff3f 45%, #93c400 100%); box-shadow: -10px 18px 36px rgba(6, 12, 80, .4); }
+.theme-onda .hero-in { position: relative; z-index: 1; }
+.theme-onda .hero h1, .theme-onda .hero-big, .theme-onda .hero-pts { color: #fff; }
+.theme-onda .hero-kick { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .32); border-radius: 999px; transform: none; font-weight: 700; padding: 7px 16px 7px 30px; position: relative; }
+.theme-onda .hero-kick::before { content: ''; position: absolute; left: 13px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(214, 255, 63, .25); }
+.theme-onda .hero h1.hero-mass mark.hk { background: var(--lime); color: var(--primary); box-shadow: 6px 7px 0 var(--primary); border-radius: 14px; }
+.theme-onda .hero-big { color: rgba(255, 255, 255, .9); }
+.theme-onda .hero-big b { color: var(--lime); }
+.theme-onda .kw-grid li { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .26); border-left-color: var(--lime); color: #fff; border-radius: 10px; }
+.theme-onda .kw-grid li.kw-more { background: var(--primary); border-color: var(--primary); color: var(--lime); }
+.theme-onda .btn { background: var(--lime); color: var(--primary); box-shadow: 0 12px 30px -8px rgba(6, 12, 80, .45); }
+.theme-onda .btn:hover { box-shadow: 0 18px 34px -8px rgba(6, 12, 80, .55); }
+.theme-onda .hero .btn-text { border-color: rgba(255, 255, 255, .5); background: rgba(255, 255, 255, .12); color: #fff; }
+.theme-onda .hero .btn-text:hover { background: #fff; color: var(--accent-d); }
+.theme-onda .cta-sub { color: rgba(255, 255, 255, .78); }
+.theme-onda .hero-pts { border-top-color: rgba(255, 255, 255, .22); }
+.theme-onda .hero-pts li::before { background-color: rgba(255, 255, 255, .22); }
+.theme-onda .wall img { border: 0; border-radius: 20px; box-shadow: 0 26px 50px -16px rgba(4, 9, 60, .6); }
+.theme-onda .wall figcaption, .theme-onda .wall figcaption a { color: rgba(255, 255, 255, .8); }
+.theme-onda mark.hk { background: linear-gradient(transparent 52%, var(--lime) 52%, var(--lime) 92%, transparent 92%); }
+.theme-onda .hook-kick { color: var(--lime); border-bottom-color: var(--lime); }
+.theme-onda .hook-h mark.hk { background: var(--lime); }
+.theme-onda .pen, .theme-onda .eq .eq-res b { color: var(--lime); }
+.theme-onda .hook::before { background: radial-gradient(800px 380px at 90% 0%, rgba(35, 71, 245, .55), transparent 70%); }
+.theme-onda .hook-vs > div, .theme-onda .hook-sum > div, .theme-onda .eq > div { border-radius: 22px; }
+.theme-onda .eq > div { border: 0; box-shadow: 0 16px 40px -18px rgba(8, 14, 51, .35); }
+.theme-onda .closing .wrap { background: radial-gradient(90% 90% at 90% 0%, #5f80ff 0%, rgba(95, 128, 255, 0) 60%), linear-gradient(135deg, #2347f5 0%, #0f22a8 100%); }
+.theme-onda .power li:nth-child(4) b { color: var(--lime); }
+@media (max-width: 900px) { .theme-onda .hero { padding-top: 100px; } }
