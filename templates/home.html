@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block body %}
+<main>
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <p class="kicker">홈페이지 제작, 이제 AI까지 같이 보세요</p>
+    <h1><span><i>아직 홈페이지만</i></span><span><i>만드세요?</i></span><span><i><em class="hl">웹블로그</em>까지 같이!</i></span></h1>
+    <p class="scribble" aria-hidden="true">손님 AI도 찾아와요</p>
+    <p class="hero-lead"><b>블로그 글이 네이버·구글 손님을 데려오고, <em>AI 답변</em>에도 인용돼요.</b>
+      <span><span class="rot" data-words="{% for d in demo %}{{ d[0] }}{{ ',' if not loop.last }}{% endfor %}"><span class="w">{{ demo[0][0] }}</span></span> 업체 홈페이지에 웹블로그를 붙여, 손님이 검색하는 질문마다 답하는 글을 쌓습니다.</span></p>
+    <div class="actions"><a class="btn" href="#apply"><span>무료 상담 받기</span></a><a class="btn-text" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer">카톡으로 문의</a></div>
+    <ul class="hero-pts"><li>홈페이지 30만원부터 · 평균 7일</li><li>블로그는 업체 도메인에</li><li>네이버·구글 등록까지</li></ul>
+  </div>
+  <figure class="combo" aria-label="홈페이지와 웹블로그를 같이 만든 예시 화면">
+    <div class="combo-row">
+      <div class="win site"><div class="win-bar"><i></i><i></i><i></i><span>{{ demo[0][1] }}</span></div>
+        <div class="site-hero"><small data-d="0">INTERIOR &amp; REMODELING</small><b>오래 살 집을,<br>오래 가게.</b><span class="site-btn">상담 신청</span></div>
+        <div class="site-menu"><span>시공 사례</span><span>견적 문의</span><span>블로그</span></div></div>
+      <span class="combo-plus" aria-hidden="true">+</span>
+      <div class="win blog"><div class="win-bar"><i></i><i></i><i></i><span>blog.</span></div>
+        <div class="blog-list"><b data-d="1">{{ demo[0][1] }} 블로그</b>
+          <p><small>시공</small><span data-d="3">{{ demo[0][3] }}</span></p>
+          <p><small>비용</small><span>평수별로 달라지는 견적 항목</span></p>
+          <p><small>체크</small><span>계약 전 확인할 5가지</span></p></div></div>
+    </div>
+    <div class="combo-out">
+      <div class="out"><span class="out-n">1</span><b>블로그 글이 검색에 걸려요</b>
+        <div class="q"><span class="tag">네이버</span><span data-d="2">{{ demo[0][2] }}</span></div>
+        <div class="hit"><b data-d="3">{{ demo[0][3] }}</b><small data-d="1">{{ demo[0][1] }} 블로그</small></div></div>
+      <div class="out"><span class="out-n">2</span><b>AI 답변에 출처로 나와요</b>
+        <div class="bub" data-d="4">{{ demo[0][4] }}</div>
+        <p class="ans"><span data-d="5">{{ demo[0][5] }}</span></p></div>
+    </div>
+    <figcaption>예시 화면입니다. 검색 순위와 AI 답변 인용은 각 서비스가 정합니다.</figcaption>
+  </figure>
+</div></section>
+
+<section class="proof-bar"><div class="wrap"><div class="pb">
+  <span class="pb-tag">실제 기록</span>
+  <p><b>JD8 고객사 한 달 <em>780번</em> 검색으로 찾아왔어요, 지난달 대비 <em>+405.8%</em></b>
+    <small>네이버 서치어드바이저 최근 30일 · 2026.12.13 기준</small></p>
+</div></div></section>
+
+<section class="sec" id="how"><div class="wrap">
+  <header class="sh"><h2>손님은 이렇게 세 번 찾아옵니다</h2>
+    <p>홈페이지만 있으면 상호를 아는 손님만 들어옵니다. 웹블로그 글이 쌓이면 상호를 모르는 손님이 질문으로 검색하다 들어오고, AI 답변을 보고도 들어옵니다.</p></header>
+  <ol class="ways">
+    <li data-reveal><span class="way-n">01</span><b>홈페이지</b><p>상호·지역으로 찾는 손님이 도착하는 곳. 휴대폰에서 바로 전화·카톡으로 이어지게 만듭니다.</p><small>업체 이름을 아는 손님</small></li>
+    <li data-reveal><span class="way-n">02</span><b>웹블로그</b><p>‘욕실 리모델링 기간’처럼 손님이 궁금한 것을 묻는 검색마다 답하는 글을 업체 도메인에 쌓습니다.</p><small>업체를 아직 모르는 손님</small></li>
+    <li data-reveal><span class="way-n">03</span><b>AI 답변 인용</b><p>네이버 AI 브리핑, 구글 AI 개요, 챗GPT가 답을 만들 때 출처로 가져가기 쉬운 구조로 씁니다.</p><small>검색 대신 AI에게 묻는 손님</small></li>
+  </ol>
+</div></section>
+
+<section class="sec soft" id="ai"><div class="wrap ai-in">
+  <div>
+    <header class="sh"><h2>AI가 인용하는 글은 구조가 다릅니다</h2>
+      <p>AI는 질문에 바로 답하는 문단, 정리된 표, 출처가 분명한 글을 가져갑니다. 블로그 글을 처음부터 그렇게 씁니다.</p></header>
+    <ul class="checks">
+      <li><b>답 먼저</b><span>제목의 질문에 첫 문단에서 바로 답합니다.</span></li>
+      <li><b>자주 묻는 질문</b><span>손님이 실제로 묻는 말로 질문과 답을 붙입니다.</span></li>
+      <li><b>표와 숫자</b><span>기간·비용 항목처럼 비교할 것은 표로 정리합니다. 업체가 확인한 내용만 씁니다.</span></li>
+      <li><b>업체 정보 표시</b><span>누가 쓴 글인지, 어디서 영업하는지 구조화 데이터로 표시합니다.</span></li>
+    </ul>
+  </div>
+  <figure class="chat" aria-label="AI 답변 예시">
+    <div class="chat-top"><span>AI 답변</span><small>예시</small></div>
+    <div class="me" data-d="4">{{ demo[0][4] }}</div>
+    <div class="bot"><p data-d="5">{{ demo[0][5] }}</p><span class="src">출처 · <b data-d="1">{{ demo[0][1] }}</b> 블로그</span></div>
+    <ul class="chat-pick" aria-label="업종 고르기">{% for d in demo %}<li><button type="button"{{ ' class="on" aria-pressed="true"' if loop.first else ' aria-pressed="false"' }} data-i="{{ loop.index0 }}">{{ d[0] }}</button></li>{% endfor %}</ul>
+  </figure>
+</div></section>
+
+<section class="sec dark" id="cases"><div class="wrap">
+  <header class="sh"><h2>글과 페이지를 연 뒤 한 달, 검색 노출이 5~7배로 늘었습니다</h2>
+    <p>JD8이 만든 사이트 두 곳의 네이버 서치어드바이저 화면입니다.</p></header>
+  <div class="cases">
+    <figure class="case" data-reveal><div class="case-top"><span>사이트 A</span><div><b>+443.9%</b><small>지난달 대비 노출</small></div></div>
+      <img src="/static/proof/a.png" width="396" height="443" loading="lazy" alt="사이트 A 네이버 서치어드바이저 노출·클릭 현황 — 최근 30일 클릭 6.0백, 노출 2.6만, CTR 2.3%">
+      <figcaption>최근 30일 노출 <b>2.6만</b> · 클릭 <b>6.0백</b> · 클릭 증가 <b>+729.2%</b></figcaption></figure>
+    <figure class="case" data-reveal><div class="case-top"><span>사이트 B</span><div><b>+584%</b><small>지난달 대비 노출</small></div></div>
+      <img src="/static/proof/b.png" width="507" height="568" loading="lazy" alt="사이트 B 네이버 서치어드바이저 노출·클릭 현황 — 최근 30일 클릭 5.2백, 노출 2.3만, CTR 2.2%">
+      <figcaption>최근 30일 노출 <b>2.3만</b> · 클릭 <b>5.2백</b> · 클릭 증가 <b>+779.7%</b></figcaption></figure>
+  </div>
+  <p class="effect-cap">최근 30일, 2026.12.04 업데이트 기준. 노출·클릭 결과는 업종·지역·경쟁 상황에 따라 달라지며 보장하지 않습니다.</p>
+</div></section>
+
+<section class="sec" id="pack"><div class="wrap">
+  <header class="sh"><h2>JD8에 맡기면 이렇게 들어갑니다</h2></header>
+  <div class="power"><ul>
+    <li><b>휴대폰 맞춤 홈페이지</b><span>업종에 맞는 메뉴와 전화·카톡 버튼. 30만원부터, 평균 7일.</span></li>
+    <li><b>웹블로그 서브도메인</b><span>blog.업체주소 처럼 업체 도메인 아래에 블로그를 엽니다.</span></li>
+    <li><b>손님 질문으로 글 주제</b><span>실제 검색되는 질문을 골라 글 주제를 정하고, 정한 주기로 글을 올립니다.</span></li>
+    <li><b>AI가 읽기 쉬운 구조</b><span>답 먼저 쓰는 문단, 자주 묻는 질문, 표, 구조화 데이터.</span></li>
+    <li><b>네이버·구글 직접 등록</b><span>사이트맵·RSS를 등록하고 수집되는지 확인합니다.</span></li>
+    <li><b>계약이 끝나도 업체 것</b><span>홈페이지와 글은 업체 도메인에 남습니다. 광고처럼 꺼지지 않습니다.</span></li>
+  </ul>
+  <div class="power-cta"><p>업종과 지금 홈페이지가 있는지만 알려 주세요. 구성과 글 주제, 견적을 정리해 드립니다.</p>
+    <div class="actions"><a class="btn" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer"><span>카톡으로 바로 문의</span></a><a class="btn-text" href="tel:{{ TEL }}">{{ TEL }}</a></div></div></div>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+  <header class="sh"><h2>이렇게 진행합니다</h2></header>
+  <ol class="timeline">
+    <li><b>상담</b><span>업종, 영업 지역, 지금 홈페이지가 있는지 확인합니다.</span></li>
+    <li><b>홈페이지 제작</b><span>시안을 보여 드리고 평균 7일에 엽니다. 이미 있으면 건너뜁니다.</span></li>
+    <li><b>웹블로그 열기</b><span>업체 도메인 아래 블로그를 열고 첫 글을 올립니다.</span></li>
+    <li><b>글 쌓기</b><span>손님 질문으로 고른 주제로 정한 주기마다 글을 올립니다.</span></li>
+    <li><b>검색 등록·확인</b><span>네이버·구글에 등록하고 노출·클릭을 같이 봅니다.</span></li>
+  </ol>
+  <dl class="info"><div><dt>홈페이지</dt><dd>30만원부터 · 평균 7일</dd></div><div><dt>웹블로그</dt><dd>글 수·기간에 따라 견적</dd></div>
+    <div><dt>포함</dt><dd>사이트맵·RSS, 네이버·구글 직접 등록</dd></div><div><dt>소유</dt><dd>도메인·글은 업체 명의, 계약 뒤에도 남습니다</dd></div></dl>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <header class="sh"><h2>자주 묻는 질문</h2></header>
+  <div class="faq">{% for q, a in faq %}<details{{ " open" if loop.first }}><summary><h3>{{ q }}</h3><i aria-hidden="true"></i></summary><p>{{ a }}</p></details>{% endfor %}</div>
+</div></section>
+</main>
+<script>
+(()=>{const D={{ demo|tojson }},bs=[...document.querySelectorAll('.chat-pick button')],rot=document.querySelector('.rot');let i=0,auto=true;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show=k=>{i=k;const x=D[k];document.querySelectorAll('[data-d]').forEach(e=>{if(e.dataset.d!=='0')e.textContent=x[+e.dataset.d]});
+  if(rot){const w=document.createElement('span');w.className='w';w.textContent=x[0];rot.replaceChildren(w)}
+  bs.forEach((b,n)=>{b.classList.toggle('on',n===k);b.setAttribute('aria-pressed',n===k)})};
+bs.forEach((b,n)=>b.onclick=()=>{auto=false;show(n)});
+if(!reduce)setInterval(()=>auto&&show((i+1)%D.length),3200)})();
+</script>
+{% endblock %}
+{% block apply %}{{ apply() }}
+<section class="closing"><div class="wrap">
+  <h2>홈페이지만 두지 말고, 웹블로그까지 같이</h2>
+  <p>검색 손님과 AI 답변을 보고 오는 손님까지 받는 구성을 정리해 드립니다.</p>
+  <div class="actions"><a class="btn" href="{{ KAKAO }}" target="_blank" rel="noopener noreferrer"><span>카톡으로 바로 문의</span></a><a class="btn-text" href="tel:{{ TEL }}">{{ TEL }}</a></div>
+  <p class="disclaimer">검색 노출·순위와 AI 답변 인용은 각 검색엔진·AI 서비스가 정하며, JD8은 이를 보장하지 않습니다.</p>
+</div></section>
+{% endblock %}
