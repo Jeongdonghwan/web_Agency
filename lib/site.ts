@@ -27,7 +27,7 @@ const SITES = {
       phone: '1566-3046',
       bizNumber: '503-87-03619',
       address: '경기도 용인시 기흥구 금화로 3, 제이20호',
-      kakao: 'http://pf.kakao.com/_qVxfhX/chat',
+      kakao: 'https://pf.kakao.com/_qVxfhX/chat',
     },
     inquiry: '/api/inquiry', // 메인 하단 상담 문의란 (server/inquiry.py, 에이치코와 따로 저장)
   },

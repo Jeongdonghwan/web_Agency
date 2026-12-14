@@ -249,7 +249,7 @@ export default function Home() {
             {CASES.map((c) => (
               <figure className="case" key={c.id} data-reveal>
                 <div className="case-top">
-                  <span>고객사 {c.id} · ○○ 업종</span>
+                  <span>고객사 {c.id} · 업종 비공개</span>
                   <div><b>{c.impUp}</b><small>지난달 대비 노출</small></div>
                 </div>
                 <img src={c.img} width={744} height={310} loading="lazy" alt={`웹문서 고객사 ${c.id} 네이버 서치어드바이저 노출·클릭 현황 — 최근 30일 노출 ${c.imp}, 클릭 ${c.clicks}`} />
