@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-splash="1400">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<script>(function(d){var s=/[?&]shot=1/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches;d.className+=s?' shot':' js'})(document.documentElement)</script>
 <title>로스터리 카페 원두 판매 | ○○커피 로스터스 (예시)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
@@ -110,9 +112,64 @@ details p{margin:0 0 24px;color:var(--sub)}
  .store dl div{grid-template-columns:72px 1fr}
  summary{font-size:16px}
 }
+
+/* ---- motion (common) ---- */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+a,button,summary{cursor:default}
+.splash{display:none}
+.js .splash{display:flex;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;flex-direction:column}
+.js.done .splash{display:none}
+.js [data-r]:not([data-r=stag]):not([data-r=clip]){opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.js [data-r].in.in.in{opacity:1;transform:none}
+.js [data-r=stag]>*{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js [data-r=stag].in>*{opacity:1;transform:none}
+.js [data-r=stag].in>:nth-child(2){transition-delay:.12s}
+.js [data-r=stag].in>:nth-child(3){transition-delay:.24s}
+.js [data-r=stag].in>:nth-child(4){transition-delay:.36s}
+.js [data-r=stag].in>:nth-child(5){transition-delay:.48s}
+.js [data-r=stag].in>:nth-child(6){transition-delay:.6s}
+.js [data-r=clip]{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease)}
+.js [data-r=clip].in{clip-path:inset(0 0 0 0)}
+.js .hi{opacity:0;transform:translateY(28px)}
+.js.ready .hi{opacity:1;transform:none;transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.js .hd{transform:translateY(-100%)}
+.js.ready .hd{transform:none;transition:transform .8s var(--ease) .1s,box-shadow .3s,background-color .3s}
+.js.ready .kb{animation:kb 10s var(--ease) both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hd nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.hd nav a:hover{background-size:100% 1px}
+.th{display:block;overflow:hidden;border-radius:var(--thr,0)}
+.th img{transition:transform .9s var(--ease)}
+a:hover .th img{transform:scale(1.07)}
+details>:not(summary){overflow:hidden}
+details[open]>:not(summary){animation:acc .5s var(--ease)}
+@keyframes acc{from{opacity:0;transform:translateY(-10px)}}
+.marq{overflow:hidden;white-space:nowrap}
+.marq .tr{display:inline-flex;animation:marq 36s linear infinite}
+.marq span{padding:0 28px}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--thr:2px}
+
+.js .splash{background:var(--ink);color:#fff}
+.sp-c{width:120px;height:120px;fill:none;stroke:#d8b49a;stroke-width:1.5;stroke-dasharray:340;stroke-dashoffset:340;animation:spDraw 1.1s var(--ease) forwards;transform:rotate(-90deg)}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+.sp-t{font-family:var(--serif);font-size:26px;margin-top:-80px;opacity:0;animation:spFade .8s var(--ease) .35s forwards}
+@keyframes spFade{to{opacity:1;margin-top:-76px}}
+.js.ready .splash{opacity:0;transform:scale(1.06);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.hd{position:sticky;top:0;z-index:20;background:#fff}
+.scrolled .hd{box-shadow:0 1px 0 var(--line)}
+.js .strip img{clip-path:inset(100% 0 0 0)}
+.js.ready .strip img{clip-path:inset(0 0 0 0);transition:clip-path 1.3s var(--ease)}
+.js.ready .strip img:nth-child(2){transition-delay:.15s}
+.js.ready .strip img:nth-child(3){transition-delay:.3s}
+.beansline{margin-top:72px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;font-family:var(--serif);font-size:22px}
+.beansline span::after{content:'·';margin-left:56px;color:var(--brand)}
+@media (max-width:640px){.beansline{margin-top:40px;font-size:18px;padding:12px 0}.beansline span{padding:0 16px}.beansline span::after{margin-left:32px}}
 </style>
 </head>
 <body>
+<div class="splash" aria-hidden="true"><svg class="sp-c" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg><b class="sp-t">○○커피 로스터스</b></div>
 <header class="hd"><div class="w">
  <a class="logo" href="#">○○커피 로스터스</a>
  <nav><a href="#beans">원두</a><a href="#store">매장 안내</a><a class="on" href="#blog">블로그</a><a href="#faq">자주 묻는 질문</a></nav>
@@ -125,36 +182,37 @@ details p{margin:0 0 24px;color:var(--sub)}
  <img src="./beans.jpg" alt="원두와 분쇄 커피가 담긴 포터필터">
 </div>
 <section class="intro"><div class="w">
- <h1>오늘 볶은 원두로 커피를 내립니다</h1>
- <p>매장 안 로스터에서 일주일에 몇 번씩 조금씩 볶습니다. 원두는 매장과 전화 주문으로 판매합니다.</p>
+ <h1 class="hi" style="--d:.35s">오늘 볶은 원두로 커피를 내립니다</h1>
+ <p class="hi" style="--d:.5s">매장 안 로스터에서 일주일에 몇 번씩 조금씩 볶습니다. 원두는 매장과 전화 주문으로 판매합니다.</p>
 </div></section>
 
+<div class="marq beansline" aria-hidden="true"><div class="tr"><span>하우스 블렌드</span><span>싱글 오리진</span><span>디카페인</span><span>에스프레소</span><span>핸드드립</span><span>원두 판매</span><span>하우스 블렌드</span><span>싱글 오리진</span><span>디카페인</span><span>에스프레소</span><span>핸드드립</span><span>원두 판매</span></div></div>
 <section class="sec" id="blog"><div class="w">
- <div class="tit"><h2>블로그</h2><p>원두 고르는 법, 집에서 내리는 법, 매장 소식을 적습니다.</p></div>
- <div class="cards">
-  <a class="card" href="#"><img src="./beans.jpg" alt="포터필터에 담긴 원두" style="object-position:30% 60%"><div><span class="cat">원두</span><h3>원두는 볶은 뒤 언제 마셔야 가장 맛있나요?</h3><p>볶은 직후에는 가스가 많이 나와 맛이 덜 잡힙니다. 핸드드립과 에스프레소로 나눠 마시기 좋은 때를 적었습니다.</p><span class="date">2026.12.10</span></div></a>
-  <a class="card" href="#"><img src="./cup.jpg" alt="나무 테이블 위 커피 컵" style="object-position:35% center"><div><span class="cat">홈카페</span><h3>집에서 분쇄도는 어떻게 맞추면 되나요?</h3><p>추출 시간이 너무 짧거나 길 때 어느 쪽으로 돌리면 되는지, 도구별로 정리했습니다.</p><span class="date">2026.11.30</span></div></a>
-  <a class="card" href="#"><img src="./counter.jpg" alt="카페 카운터" style="object-position:20% center"><div><span class="cat">매장 소식</span><h3>원두를 사면 매장에서 갈아 주시나요?</h3><p>쓰시는 도구를 알려 주시면 그에 맞게 갈아 드립니다. 통원두로 가져가실 때 보관법도 함께 적었습니다.</p><span class="date">2026.11.21</span></div></a>
+ <div class="tit" data-r><h2>블로그</h2><p>원두 고르는 법, 집에서 내리는 법, 매장 소식을 적습니다.</p></div>
+ <div class="cards" data-r="stag">
+  <a class="card" href="#"><span class="th"><img src="./beans.jpg" alt="포터필터에 담긴 원두" style="object-position:30% 60%"></span><div><span class="cat">원두</span><h3>원두는 볶은 뒤 언제 마셔야 가장 맛있나요?</h3><p>볶은 직후에는 가스가 많이 나와 맛이 덜 잡힙니다. 핸드드립과 에스프레소로 나눠 마시기 좋은 때를 적었습니다.</p><span class="date">2026.12.10</span></div></a>
+  <a class="card" href="#"><span class="th"><img src="./cup.jpg" alt="나무 테이블 위 커피 컵" style="object-position:35% center"></span><div><span class="cat">홈카페</span><h3>집에서 분쇄도는 어떻게 맞추면 되나요?</h3><p>추출 시간이 너무 짧거나 길 때 어느 쪽으로 돌리면 되는지, 도구별로 정리했습니다.</p><span class="date">2026.11.30</span></div></a>
+  <a class="card" href="#"><span class="th"><img src="./counter.jpg" alt="카페 카운터" style="object-position:20% center"></span><div><span class="cat">매장 소식</span><h3>원두를 사면 매장에서 갈아 주시나요?</h3><p>쓰시는 도구를 알려 주시면 그에 맞게 갈아 드립니다. 통원두로 가져가실 때 보관법도 함께 적었습니다.</p><span class="date">2026.11.21</span></div></a>
  </div>
- <a class="allpost" href="#">블로그 글 모두 보기</a>
+ <a class="allpost" data-r href="#">블로그 글 모두 보기</a>
 </div></section>
 
 <section class="sec alt" id="beans"><div class="w menu">
- <img src="./beans.jpg" alt="원두가 담긴 포터필터를 든 손">
+ <img data-r="clip" src="./beans.jpg" alt="원두가 담긴 포터필터를 든 손">
  <div>
   <h2>원두</h2>
   <p>산지와 로스팅 정도는 시즌마다 바뀝니다. 바뀔 때는 블로그에 먼저 알립니다.</p>
-  <div class="item"><h3>하우스 블렌드 <small>에스프레소 · 라테</small></h3><p>고소하고 묵직한 맛. 우유와 섞여도 단맛이 남도록 볶습니다.</p></div>
-  <div class="item"><h3>싱글 오리진 <small>핸드드립</small></h3><p>한 산지의 원두를 가볍게 볶아 산미와 향을 살립니다.</p></div>
-  <div class="item"><h3>디카페인 <small>에스프레소 · 핸드드립</small></h3><p>저녁에도 편하게 마실 수 있는 부드러운 맛입니다.</p></div>
+  <div class="item" data-r><h3>하우스 블렌드 <small>에스프레소 · 라테</small></h3><p>고소하고 묵직한 맛. 우유와 섞여도 단맛이 남도록 볶습니다.</p></div>
+  <div class="item" data-r><h3>싱글 오리진 <small>핸드드립</small></h3><p>한 산지의 원두를 가볍게 볶아 산미와 향을 살립니다.</p></div>
+  <div class="item" data-r><h3>디카페인 <small>에스프레소 · 핸드드립</small></h3><p>저녁에도 편하게 마실 수 있는 부드러운 맛입니다.</p></div>
  </div>
 </div></section>
 
 <section class="sec" id="store"><div class="w store">
- <img src="./counter.jpg" alt="에스프레소 머신과 조명이 있는 매장 카운터">
+ <img data-r="clip" src="./counter.jpg" alt="에스프레소 머신과 조명이 있는 매장 카운터">
  <div>
   <h2>매장 안내</h2>
-  <dl>
+  <dl data-r="stag">
    <div><dt>주소</dt><dd>○○시 ○○구 ○○로</dd></div>
    <div><dt>영업시간</dt><dd>블로그 공지에 매달 올립니다</dd></div>
    <div><dt>원두 주문</dt><dd>매장 방문 · 전화 주문</dd></div>
@@ -164,8 +222,8 @@ details p{margin:0 0 24px;color:var(--sub)}
 </div></section>
 
 <section class="sec alt" id="faq"><div class="w">
- <div class="tit"><h2>자주 묻는 질문</h2></div>
- <div class="faq">
+ <div class="tit" data-r><h2>자주 묻는 질문</h2></div>
+ <div class="faq" data-r>
   <details open><summary>원두는 어떻게 보관하면 좋을까요?</summary><p>밀폐 용기에 담아 햇빛이 들지 않는 서늘한 곳에 두시면 됩니다. 냉장 보관은 꺼낼 때 습기가 생겨 권하지 않습니다.</p></details>
   <details><summary>원두를 갈아서 받을 수 있나요?</summary><p>핸드드립, 모카포트, 에스프레소처럼 쓰시는 도구를 알려 주시면 그에 맞게 갈아 드립니다.</p></details>
   <details><summary>회의나 행사용 커피도 주문할 수 있나요?</summary><p>수량과 시간을 미리 알려 주시면 준비할 수 있는지 전화로 안내드립니다.</p></details>
@@ -176,5 +234,20 @@ details p{margin:0 0 24px;color:var(--sub)}
  <div><b>○○커피 로스터스</b><div class="info"><span>대표 ○○○</span><span>사업자등록번호 ○○○-○○-○○○○○</span><span>주소 ○○시 ○○구 ○○로</span></div><small>업종별 홈페이지 예시입니다. 상호·연락처는 가렸습니다.</small></div>
  <div><span class="tel">010-○○○○-○○○○</span></div>
 </div></footer>
+<script>
+(function(){var d=document.documentElement;
+document.addEventListener('click',function(e){if(e.target.closest('a,button'))e.preventDefault()},true);
+document.addEventListener('submit',function(e){e.preventDefault()},true);
+if(!d.classList.contains('js'))return;
+var S=+d.getAttribute('data-splash')||1300,io;
+setTimeout(function(){d.classList.add('ready');
+ io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){(e.target._r||e.target).classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('[data-r]').forEach(function(el){var t=el;if(el.getAttribute('data-r')=='clip'){t=el.parentNode;t._r=el}io.observe(t)})},S);
+setTimeout(function(){d.classList.add('done')},S+1100);
+var par=document.querySelectorAll('[data-par]'),t=0;
+function on(){d.classList.toggle('scrolled',scrollY>60);for(var i=0;i<par.length;i++)par[i].style.transform='translate3d(0,'+Math.min(scrollY*.2,200)+'px,0)'}
+addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(function(){t=0;on()})},{passive:true});on();
+})();
+</script>
 </body>
 </html>

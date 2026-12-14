@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-splash="1500">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<script>(function(d){var s=/[?&]shot=1/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches;d.className+=s?' shot':' js'})(document.documentElement)</script>
 <title>가죽·패브릭 소파 리폼, 방석 교체 | ○○소파 리폼 (예시)</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&display=swap">
@@ -111,33 +113,85 @@ details p{margin:0 0 24px;color:var(--sub)}
  .ct .tel{font-size:26px}
  .ft{font-size:13px}
 }
+
+/* ---- motion (common) ---- */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+a,button,summary{cursor:default}
+.splash{display:none}
+.js .splash{display:flex;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;flex-direction:column}
+.js.done .splash{display:none}
+.js [data-r]:not([data-r=stag]):not([data-r=clip]){opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.js [data-r].in.in.in{opacity:1;transform:none}
+.js [data-r=stag]>*{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js [data-r=stag].in>*{opacity:1;transform:none}
+.js [data-r=stag].in>:nth-child(2){transition-delay:.12s}
+.js [data-r=stag].in>:nth-child(3){transition-delay:.24s}
+.js [data-r=stag].in>:nth-child(4){transition-delay:.36s}
+.js [data-r=stag].in>:nth-child(5){transition-delay:.48s}
+.js [data-r=stag].in>:nth-child(6){transition-delay:.6s}
+.js [data-r=clip]{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease)}
+.js [data-r=clip].in{clip-path:inset(0 0 0 0)}
+.js .hi{opacity:0;transform:translateY(28px)}
+.js.ready .hi{opacity:1;transform:none;transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.js .hd{transform:translateY(-100%)}
+.js.ready .hd{transform:none;transition:transform .8s var(--ease) .1s,box-shadow .3s,background-color .3s}
+.js.ready .kb{animation:kb 10s var(--ease) both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.hd nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.hd nav a:hover{background-size:100% 1px}
+.th{display:block;overflow:hidden;border-radius:var(--thr,0)}
+.th img{transition:transform .9s var(--ease)}
+a:hover .th img{transform:scale(1.07)}
+details>:not(summary){overflow:hidden}
+details[open]>:not(summary){animation:acc .5s var(--ease)}
+@keyframes acc{from{opacity:0;transform:translateY(-10px)}}
+.marq{overflow:hidden;white-space:nowrap}
+.marq .tr{display:inline-flex;animation:marq 36s linear infinite}
+.marq span{padding:0 28px}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--thr:0}
+
+.js .splash{background:var(--brand);color:#fff}
+.sp-t{font-family:var(--serif);font-size:38px;font-weight:800;opacity:0;letter-spacing:.4em;animation:spTrack 1.2s var(--ease) .05s forwards}
+@keyframes spTrack{to{opacity:1;letter-spacing:0}}
+.sp-l{font-style:normal;font-size:15px;color:#c5d2cb;margin-top:12px;opacity:0;animation:spFade .8s var(--ease) .6s forwards}
+@keyframes spFade{to{opacity:1}}
+.js.ready .splash{transform:translateY(100%);transition:transform 1s cubic-bezier(.76,0,.24,1)}
+.hd{position:sticky;top:0;z-index:20;background:#fff}
+.scrolled .hd{box-shadow:0 1px 0 var(--line)}
+.cover{overflow:hidden}
+.js .cover{clip-path:inset(0 0 100% 0)}
+.js.ready .cover{clip-path:inset(0 0 0 0);transition:clip-path 1.4s var(--ease) .1s}
+@media (max-width:640px){.works{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.works>div{scroll-snap-align:start}}
 </style>
 </head>
 <body>
+<div class="splash" aria-hidden="true"><b class="sp-t">○○소파 리폼</b><i class="sp-l">공방에서 직접 고칩니다</i></div>
 <header class="hd"><div class="w">
  <nav><a href="#works">리폼 종류</a><a href="#flow">작업 순서</a><a class="on" href="#blog">블로그</a><a href="#faq">자주 묻는 질문</a></nav>
  <a class="logo" href="#">○○소파 리폼</a>
  <a class="tel" href="#ct">010-○○○○-○○○○</a>
 </div></header>
 
-<section class="cover"><img src="./hero.jpg" alt="초록 벽 거실에 놓인 브라운 가죽 소파"></section>
+<section class="cover"><img class="kb" src="./hero.jpg" alt="초록 벽 거실에 놓인 브라운 가죽 소파"></section>
 <section><div class="w lead">
- <h1>오래 쓴 소파, 겉감과 속만<br>새로 바꿔 드립니다</h1>
- <div><p>가죽 갈이, 원단 교체, 꺼진 방석 속 교체를 공방에서 직접 합니다. 소파 사진을 보내 주시면 어떤 작업이 맞는지 먼저 말씀드립니다.</p><a class="btn" href="#ct">사진으로 상담하기</a></div>
+ <h1 class="hi" style="--d:.4s">오래 쓴 소파, 겉감과 속만<br>새로 바꿔 드립니다</h1>
+ <div class="hi" style="--d:.55s"><p>가죽 갈이, 원단 교체, 꺼진 방석 속 교체를 공방에서 직접 합니다. 소파 사진을 보내 주시면 어떤 작업이 맞는지 먼저 말씀드립니다.</p><a class="btn" href="#ct">사진으로 상담하기</a></div>
 </div></section>
 
 <section class="sec" id="blog"><div class="w">
- <div class="tit"><div><h2>블로그</h2><p>상담 때 많이 받는 질문을 공방 작업과 함께 적습니다.</p></div><a class="more" href="#">전체 글 ›</a></div>
- <div class="cards">
-  <a class="card" href="#"><img src="./leather.jpg" alt="브라운 가죽 소파 방석" style="object-position:35% 60%"><div><span class="cat">가죽</span><h3>가죽 소파가 갈라졌는데, 부분 보수로 될까요?</h3><p>갈라진 면적과 가죽 종류에 따라 부분 보수와 전체 갈이가 나뉩니다. 사진으로 보는 기준을 정리했습니다.</p><span class="date">2026.12.06</span></div></a>
-  <a class="card" href="#"><img src="./fabric.jpg" alt="초록 벨벳 소파" style="object-position:45% center"><div><span class="cat">방석</span><h3>꺼진 소파 방석, 스펀지만 바꿔도 되나요?</h3><p>겉감 상태가 괜찮다면 속만 교체할 수 있습니다. 스펀지 단단함을 고르는 방법도 함께 적었습니다.</p><span class="date">2026.11.25</span></div></a>
-  <a class="card" href="#"><img src="./workshop.jpg" alt="원단이 걸린 공방" style="object-position:20% center"><div><span class="cat">원단</span><h3>반려동물이 있는 집은 어떤 원단이 좋을까요?</h3><p>털이 덜 붙고 발톱에 덜 긁히는 원단을 고르는 기준과 관리 방법입니다.</p><span class="date">2026.11.13</span></div></a>
+ <div class="tit" data-r><div><h2>블로그</h2><p>상담 때 많이 받는 질문을 공방 작업과 함께 적습니다.</p></div><a class="more" href="#">전체 글 ›</a></div>
+ <div class="cards" data-r="stag">
+  <a class="card" href="#"><span class="th"><img src="./leather.jpg" alt="브라운 가죽 소파 방석" style="object-position:35% 60%"></span><div><span class="cat">가죽</span><h3>가죽 소파가 갈라졌는데, 부분 보수로 될까요?</h3><p>갈라진 면적과 가죽 종류에 따라 부분 보수와 전체 갈이가 나뉩니다. 사진으로 보는 기준을 정리했습니다.</p><span class="date">2026.12.06</span></div></a>
+  <a class="card" href="#"><span class="th"><img src="./fabric.jpg" alt="초록 벨벳 소파" style="object-position:45% center"></span><div><span class="cat">방석</span><h3>꺼진 소파 방석, 스펀지만 바꿔도 되나요?</h3><p>겉감 상태가 괜찮다면 속만 교체할 수 있습니다. 스펀지 단단함을 고르는 방법도 함께 적었습니다.</p><span class="date">2026.11.25</span></div></a>
+  <a class="card" href="#"><span class="th"><img src="./workshop.jpg" alt="원단이 걸린 공방" style="object-position:20% center"></span><div><span class="cat">원단</span><h3>반려동물이 있는 집은 어떤 원단이 좋을까요?</h3><p>털이 덜 붙고 발톱에 덜 긁히는 원단을 고르는 기준과 관리 방법입니다.</p><span class="date">2026.11.13</span></div></a>
  </div>
 </div></section>
 
 <section class="sec alt" id="works"><div class="w">
- <div class="tit"><div><h2>리폼 종류</h2><p>소파 상태를 보고 필요한 작업만 고릅니다.</p></div></div>
- <div class="works">
+ <div class="tit" data-r><div><h2>리폼 종류</h2><p>소파 상태를 보고 필요한 작업만 고릅니다.</p></div></div>
+ <div class="works" data-r="stag">
   <div><img src="./leather.jpg" alt="브라운 가죽 3인 소파" style="object-position:15% center"><h3>가죽 갈이</h3><p>갈라지고 벗겨진 가죽을 새 가죽으로 바꿉니다.</p></div>
   <div><img src="./fabric.jpg" alt="초록 벨벳 원단 소파" style="object-position:70% center"><h3>원단 교체</h3><p>샘플을 보고 색과 재질을 고릅니다.</p></div>
   <div><img src="./hero.jpg" alt="거실의 소파" style="object-position:40% 70%"><h3>방석 속 교체</h3><p>꺼진 스펀지를 새로 재단해 넣습니다.</p></div>
@@ -146,10 +200,10 @@ details p{margin:0 0 24px;color:var(--sub)}
 </div></section>
 
 <section class="sec" id="flow"><div class="w flow">
- <img src="./workshop.jpg" alt="원단과 패턴이 걸린 공방에서 일하는 작업자">
+ <img data-r="clip" src="./workshop.jpg" alt="원단과 패턴이 걸린 공방에서 일하는 작업자">
  <div>
-  <div class="tit"><div><h2>작업 순서</h2></div></div>
-  <ol>
+  <div class="tit" data-r><div><h2>작업 순서</h2></div></div>
+  <ol data-r="stag">
    <li><div><h3>사진 상담</h3><p>소파 전체와 해진 부분 사진을 보내 주세요.</p></div></li>
    <li><div><h3>원단·가죽 선택</h3><p>샘플을 보고 고르거나 공방에 오셔서 직접 보셔도 됩니다.</p></div></li>
    <li><div><h3>수거와 공방 작업</h3><p>소파를 공방으로 옮겨 해체하고 속과 겉감을 새로 작업합니다.</p></div></li>
@@ -159,8 +213,8 @@ details p{margin:0 0 24px;color:var(--sub)}
 </div></section>
 
 <section class="sec alt" id="faq"><div class="w">
- <div class="tit"><div><h2>자주 묻는 질문</h2></div></div>
- <div class="faq">
+ <div class="tit" data-r><div><h2>자주 묻는 질문</h2></div></div>
+ <div class="faq" data-r>
   <details open><summary>새로 사는 것과 리폼, 어느 쪽이 나을까요?</summary><p>프레임이 튼튼하고 크기와 모양이 마음에 든다면 리폼을 권합니다. 틀이 상했다면 새로 사시는 편이 나을 수 있어 사진을 보고 솔직하게 말씀드립니다.</p></details>
   <details><summary>작업하는 동안 소파는 어디에 있나요?</summary><p>공방으로 수거해 작업합니다. 수거일과 설치일은 처음에 함께 정합니다.</p></details>
   <details><summary>식탁 의자나 침대 헤드도 작업하나요?</summary><p>천이나 가죽을 씌운 가구라면 상담할 수 있습니다. 사진을 먼저 보내 주세요.</p></details>
@@ -177,5 +231,20 @@ details p{margin:0 0 24px;color:var(--sub)}
  <div class="info"><span>대표 ○○○</span><span>사업자등록번호 ○○○-○○-○○○○○</span><span>공방 ○○시 ○○구 ○○로</span><span>전화 010-○○○○-○○○○</span></div>
  <small>업종별 홈페이지 예시입니다. 상호·연락처는 가렸습니다.</small>
 </div></footer>
+<script>
+(function(){var d=document.documentElement;
+document.addEventListener('click',function(e){if(e.target.closest('a,button'))e.preventDefault()},true);
+document.addEventListener('submit',function(e){e.preventDefault()},true);
+if(!d.classList.contains('js'))return;
+var S=+d.getAttribute('data-splash')||1300,io;
+setTimeout(function(){d.classList.add('ready');
+ io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){(e.target._r||e.target).classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('[data-r]').forEach(function(el){var t=el;if(el.getAttribute('data-r')=='clip'){t=el.parentNode;t._r=el}io.observe(t)})},S);
+setTimeout(function(){d.classList.add('done')},S+1100);
+var par=document.querySelectorAll('[data-par]'),t=0;
+function on(){d.classList.toggle('scrolled',scrollY>60);for(var i=0;i<par.length;i++)par[i].style.transform='translate3d(0,'+Math.min(scrollY*.2,200)+'px,0)'}
+addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(function(){t=0;on()})},{passive:true});on();
+})();
+</script>
 </body>
 </html>

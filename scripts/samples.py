@@ -1,6 +1,7 @@
 """업종별 예시 홈페이지 — static/sample/<id>/index.html 은 업종마다 따로 디자인한 단독 페이지다(손으로 만든다).
 이 스크립트는 그 페이지를 찍어 히어로 벽·갤러리 썸네일과 목록(data/samples.json)만 만든다(law_prj/scripts/samples.py 와 같은 방식).
 상호·전화번호는 ○○ 로 가리고, 페이지마다 <meta name="robots" content="noindex">.
+페이지는 스플래시·스크롤 등장 효과가 있는 메인 홈 시연이라, 찍을 때는 ?shot=1 로 열어 최종 상태를 찍는다.
 
   python -I -X utf8 scripts/samples.py  → static/sample/thumb/<id>.jpg(PC 첫 화면) + static/sample/m/<id>.jpg(모바일 1500px) + data/samples.json
 """
@@ -50,7 +51,7 @@ with sync_playwright() as p:
         meta.append({'id': sid, 'mobile': f'/static/sample/m/{sid}.jpg', 'href': f'/sample/{sid}/', 'img': f'/static/sample/thumb/{sid}.jpg', 'label': label, 'title': title, 'hook': hook})
         if only and sid not in only:
             continue
-        url = f'http://127.0.0.1:{srv.server_port}/sample/{sid}/'
+        url = f'http://127.0.0.1:{srv.server_port}/sample/{sid}/?shot=1'  # ?shot=1: 스플래시를 건너뛰고 등장 효과를 끝난 상태로
         png = os.path.join(OUT, 'thumb', sid + '.png')
         shot(pg, url, png)
         Image.open(png).convert('RGB').resize((800, 513), Image.LANCZOS).save(png[:-4] + '.jpg', quality=80, optimize=True)
