@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>문원동 보관이사 — 입주일이 안 맞을 때 짐을 맡기는 방법 | ○○물류 (예시)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--c:#1556e0;--c2:#0b2f86;--ink:#14213d;--bg2:#f2f5fb;--acc:#ffd43b;--acct:#14213d;--hl:#ffd43b;--hf:'Pretendard Variable',Pretendard,sans-serif;
+--ov:linear-gradient(180deg,rgba(8,30,90,.55) 0,rgba(8,30,90,.86) 100%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--hf);line-height:1.3;letter-spacing:-.02em;margin:0}
+.w{max-width:1200px;margin:0 auto;padding:0 32px}
+/* header */
+.hd{background:#fff;border-bottom:1px solid #e6e8ec;position:relative;z-index:5}
+.hd .w{display:flex;align-items:center;height:76px;gap:36px}
+.logo{font-family:var(--hf);font-size:25px;font-weight:800;text-decoration:none;color:var(--c2);white-space:nowrap;letter-spacing:-.03em}
+.logo span{color:var(--c)}
+.hd nav{display:flex;gap:30px;font-weight:600;font-size:16px;margin-left:auto}
+.hd nav a{text-decoration:none;color:#3b4250}
+.hd .call{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;color:var(--c2);white-space:nowrap}
+.hd .call i{width:38px;height:38px;border-radius:50%;background:var(--c);display:grid;place-items:center;flex:none}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hd .call i .ico{stroke:#fff;width:18px;height:18px}
+/* hero banner */
+.hero{position:relative;min-height:744px;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--c2)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:'';position:absolute;inset:0;background:var(--ov);z-index:1}
+.hero .w{position:relative;width:100%;z-index:2}
+.hero .tag{display:inline-block;font-size:19px;font-weight:700;padding:6px 16px;background:var(--acc);color:var(--acct);margin-bottom:22px}
+.hero h1{font-size:62px;font-weight:800;line-height:1.22;margin-bottom:28px}
+.hero h1 em{font-style:normal;color:var(--hl)}
+.pts{list-style:none;margin:0 0 36px;padding:0;display:grid;gap:10px}
+.pts li{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600}
+.pts li .ico{width:26px;height:26px;color:var(--hl);stroke-width:3;flex:none}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.tel{display:inline-block;text-decoration:none;font-size:42px;font-weight:800;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
+.tel small{display:block;font-size:16px;font-weight:600;opacity:.85;margin-bottom:6px;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;padding:18px 30px;border-radius:6px;background:var(--c);color:#fff;white-space:nowrap}
+.btn.kakao{background:#fee500;color:#191600}
+.btn.line{background:transparent;border:2px solid currentColor}
+/* sections */
+.sec{padding:100px 0}
+.sec.alt{background:var(--bg2)}
+.st{text-align:center;margin-bottom:54px}
+.st p.k{color:var(--c);font-weight:800;font-size:18px;margin:0 0 10px}
+.st h2{font-size:42px;font-weight:800}
+.st p.d{font-size:18px;color:#5a6170;margin:16px auto 0;max-width:660px}
+/* strengths */
+.str{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid var(--c2);background:#fff}
+.str div{padding:36px 26px 34px;border-right:1px solid #e3e6eb;border-bottom:1px solid #e3e6eb}
+.str div:last-child{border-right:0}
+.str b{display:block;font-family:var(--hf);font-size:28px;font-weight:800;color:var(--c2);line-height:1.3;margin-bottom:12px}
+.str b em{font-style:normal;color:var(--c)}
+.str p{margin:0;color:#4e5563;font-size:17px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.svc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.svc h3{font-size:25px;font-weight:800;margin:22px 0 8px;color:var(--c2)}
+.svc p{margin:0;color:#4e5563}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
+.steps li{counter-increment:s;background:#fff;padding:30px 22px;border-top:5px solid var(--c)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--c2);color:#fff;font-weight:800;font-size:21px;margin-bottom:18px}
+.steps b{display:block;font-size:21px;font-weight:800;margin-bottom:8px;color:var(--c2)}
+.steps p{margin:0;font-size:16px;color:#4e5563}
+/* area */
+.area{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:center}
+.area h2{font-size:40px;font-weight:800;margin-bottom:18px}
+.area p{color:#4e5563;margin:0}
+.area .list{font-size:20px;font-weight:600;line-height:2;color:var(--c2);border-left:5px solid var(--c);padding-left:32px}
+.area .list b{display:block;font-size:22px;font-weight:800;color:var(--c);margin-top:14px}
+.area .list b:first-child{margin-top:0}
+/* faq */
+.faq{max-width:860px;margin:0 auto}
+.faq details{border-bottom:1px solid #dfe2e7;padding:24px 4px}
+.faq details:first-child{border-top:2px solid var(--c2)}
+.faq summary{cursor:pointer;list-style:none;font-size:20px;font-weight:700;display:flex;gap:14px;align-items:flex-start}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:'Q';color:var(--c);font-weight:800;font-size:22px;line-height:1.3}
+.faq summary::after{content:'+';margin-left:auto;font-size:26px;line-height:1;color:#8a909c}
+.faq details[open] summary::after{content:'\2212'}
+.faq details p{margin:14px 0 0 32px;color:#4e5563}
+/* cta band */
+.band{background:var(--c2);color:#fff;padding:80px 0}
+.band .w{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.band h2{font-size:40px;font-weight:800}
+.band p{margin:12px 0 0;font-size:19px;opacity:.85}
+.band .r{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+/* footer */
+.ft{background:#1c1f25;color:#a9afba;padding:50px 0 60px;font-size:15px}
+.ft .nm{color:#fff;font-weight:800;font-size:20px;margin-bottom:12px}
+.ft .info{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 20px}
+.ft .demo{font-size:14.5px;margin:0;padding-top:20px;border-top:1px solid #343944}
+.ft .demo a{color:#fff;font-weight:700}
+.badge{position:fixed;left:16px;bottom:16px;z-index:40;background:#fff;color:#222;border:2px solid #222;font-size:14px;font-weight:700;padding:5px 12px}
+.mbar{display:none}
+@media (max-width:1000px){
+ .hd nav{display:none}
+ .str{grid-template-columns:1fr 1fr}
+ .str div:nth-child(2){border-right:0}
+ .steps{grid-template-columns:1fr 1fr}
+ .svc{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+ body{font-size:16px;padding-bottom:62px}
+ .w{padding:0 18px}
+ .hd .w{height:62px;gap:12px}
+ .logo{font-size:21px}
+ .hd .call{font-size:15px;margin-left:auto;gap:7px}
+ .hd .call i{width:32px;height:32px}
+ .hero{display:block;min-height:0;padding:0 0 46px}
+ .hero>img{position:relative;height:240px}
+ .hero::before{display:none}
+ .hero .w{padding-top:30px}
+ .hero .tag{font-size:15px;margin-bottom:16px}
+ .hero h1{font-size:34px;margin-bottom:20px}
+ .pts{margin-bottom:28px}
+ .pts li{font-size:17px}
+ .pts li .ico{width:22px;height:22px}
+ .tel{font-size:30px}
+ .btn{font-size:17px;padding:15px 22px}
+ .sec{padding:64px 0}
+ .st{margin-bottom:34px}
+ .st h2{font-size:29px}
+ .st p.d{font-size:16px}
+ .str div{padding:24px 16px}
+ .str b{font-size:21px}
+ .str p{font-size:15px}
+ .svc{grid-template-columns:1fr;gap:34px}
+ .svc h3{font-size:22px;margin-top:16px}
+ .steps{grid-template-columns:1fr;gap:10px}
+ .steps li{display:grid;grid-template-columns:46px 1fr;gap:0 16px;padding:20px 18px}
+ .steps li::before{margin:0;grid-row:span 2}
+ .steps b{font-size:19px;margin-bottom:2px}
+ .area{grid-template-columns:1fr;gap:28px}
+ .area h2{font-size:29px}
+ .area .list{font-size:17px;padding-left:20px;line-height:1.9}
+ .area .list b{font-size:18px}
+ .faq summary{font-size:17px}
+ .faq details p{margin-left:0}
+ .band{padding:56px 0}
+ .band h2{font-size:28px}
+ .band p{font-size:16px}
+ .badge{left:auto;right:10px;bottom:74px;font-size:13px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:50;height:62px;background:var(--c2)}
+ .mbar a{display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:800;font-size:16px;border-left:1px solid rgba(255,255,255,.18)}
+ .mbar a:first-child{border:0}
+ .mbar a.k{background:#fee500;color:#191600}
+ .mbar a:last-child{background:var(--c)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hd .call i{background:var(--c)}
+.hero{min-height:560px;align-items:flex-end;padding:0 0 64px}
+.hero .w{max-width:900px}
+.hero h1{font-size:52px;margin-bottom:20px}
+.hero .lead{font-size:20px;line-height:1.65;margin:0 0 26px;opacity:.95;max-width:760px}
+.by{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px;opacity:.85}
+.art{max-width:800px;margin:0 auto;padding:70px 32px 30px;font-size:18px;line-height:1.85}
+.art .sum{background:#fff8d6;border-left:6px solid #ffd43b;padding:26px 30px;margin:0 0 54px}
+.art .sum h3{font-size:21px;font-weight:800;margin-bottom:10px}
+.art .sum ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.art .sum li{display:flex;gap:10px}
+.art .sum li .ico{color:var(--c);flex:none;margin-top:5px;stroke-width:3}
+.art h2{font-size:32px;font-weight:800;margin:64px 0 20px;padding-left:18px;border-left:6px solid var(--c)}
+.art p{margin:0 0 20px}
+.art strong{background:linear-gradient(transparent 62%,#ffe680 62%)}
+.art figure{margin:34px 0}
+.art figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.art figcaption{font-size:15px;color:#5d6880;margin-top:10px}
+.flow{list-style:none;margin:26px 0;padding:0;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:56px 1fr;gap:0 18px;padding:20px 0;border-bottom:1px solid #e1e6ef}
+.flow li::before{content:counter(f);grid-row:span 2;width:48px;height:48px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:21px;display:grid;place-items:center}
+.flow b{font-size:21px}
+.flow b small{font-size:16px;color:var(--c);font-weight:700;margin-left:8px}
+.flow span{color:#45506a;font-size:17px}
+.cost{display:grid;gap:16px;margin:26px 0}
+.cost div{background:var(--bg2);padding:26px 28px}
+.cost h3{font-size:23px;font-weight:800;margin-bottom:8px;color:var(--c2)}
+.cost p{margin:0;font-size:17px;color:#38435c}
+.chk{list-style:none;margin:20px 0 26px;padding:28px 30px;border:2px solid var(--c2);display:grid;gap:12px}
+.chk li{display:flex;gap:12px}
+.chk li .ico{color:var(--c);flex:none;margin-top:5px;stroke-width:3}
+.tip{font-size:17px;background:var(--bg2);padding:18px 22px}
+.rel{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rel a{display:block;text-decoration:none;background:#fff;padding:24px 22px;border-top:4px solid var(--c);font-weight:700;font-size:18px;line-height:1.5}
+.rel a span{display:block;font-size:15px;color:var(--c);margin-bottom:6px}
+@media (max-width:1000px){.rel{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){
+ .hero{padding:0 0 40px}
+ .hero h1{font-size:30px}
+ .hero .lead{font-size:17px}
+ .by{font-size:14px}
+ .art{padding:44px 18px 10px;font-size:17px}
+ .art .sum{padding:20px 18px;margin-bottom:40px}
+ .art h2{font-size:25px;margin-top:48px;padding-left:14px}
+ .flow b{font-size:19px}.flow b small{display:block;margin:0}
+ .cost div{padding:20px 18px}.cost h3{font-size:20px}
+ .chk{padding:20px 18px}
+ .rel{grid-template-columns:1fr;gap:10px}
+}
+.art h3.h{font-size:22px;font-weight:800;margin:32px 0 10px;color:var(--c2)}
+.art h2 small{font-size:.5em;font-weight:600;color:#5d6880;margin-left:6px}
+.art ul.pl{margin:0 0 24px;padding-left:22px}
+.art ul.pl li{margin-bottom:8px}
+.pt{width:100%;border-collapse:collapse;margin:28px 0 10px;font-size:16.5px;line-height:1.65;border-top:2px solid var(--c2)}
+.pt th,.pt td{padding:15px 14px;border-bottom:1px solid #e1e6ef;text-align:left;vertical-align:top}
+.pt thead th{font-size:15px;color:#5d6880;font-weight:700}
+.pt tbody th{width:150px;color:var(--c2);font-weight:800}
+.pt td.p{white-space:nowrap;font-weight:800}
+.pt td.y{color:#45506a}
+.sm{font-size:14.5px;color:#5d6880;margin:0 0 22px}
+.case{border-top:2px solid var(--c2);margin:26px 0}
+.case>div{padding:24px 0;border-bottom:1px solid #e1e6ef}
+.case h3{font-size:21px;font-weight:800;margin-bottom:12px}
+.case dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:8px 14px;font-size:16.5px;line-height:1.7}
+.case dt{font-weight:800;color:var(--c)}
+.case dd{margin:0;color:#38435c}
+.jd8{padding:56px 0;background:#fff}
+.jd8 .bx{border:1px solid #cfd9ec;background:#f7f9fd;padding:30px 32px}
+.jd8 .lb{font-size:14px;font-weight:800;color:var(--c);margin:0 0 8px}
+.jd8 h2{font-size:24px;font-weight:800;margin-bottom:18px}
+.jd8 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.jd8 .chips span{font-size:15px;font-weight:600;padding:7px 12px;background:#fff;border:1px solid #cfd9ec}
+.jd8 .ds{margin:0;font-size:15.5px;color:#4e5563}
+@media (max-width:700px){
+ .art h3.h{font-size:19px}
+ .pt,.pt tbody{display:block}
+ .pt thead{display:none}
+ .pt tr{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:14px 0;border-bottom:1px solid #e1e6ef}
+ .pt th,.pt td{padding:0;border:0}
+ .pt tbody th{width:auto}
+ .pt td.y{grid-column:1/-1;margin-top:6px;font-size:15.5px}
+ .case dl{grid-template-columns:72px 1fr;gap:6px 10px;font-size:15.5px}
+ .case h3{font-size:19px}
+ .jd8{padding:40px 0}
+ .jd8 .bx{padding:22px 18px}
+ .jd8 h2{font-size:20px}
+ .jd8 .chips span{font-size:14px;padding:6px 10px}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="w">
+ <a class="logo" href="#">○○<span>물류</span></a>
+ <nav><a href="#">보관이사</a><a href="#">포장이사</a><a href="#">보관 창고</a><a href="#">이사 가이드</a></nav>
+ <a class="call" href="#"><i><svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></i>010-○○○○-○○○○</a>
+</div></header>
+
+<section class="hero">
+ <img src="/sample/isa/storage.jpg" alt="박스와 가구를 칸별로 적재한 실내 창고">
+ <div class="w">
+  <span class="tag">이사 가이드 · 과천 문원동</span>
+  <h1>문원동 보관이사 — 입주일이 안 맞을 때 짐을 맡기는 방법</h1>
+  <p class="lead">지금 집은 비워야 하는데 새집 입주는 2주 뒤. 과천 재건축 단지에서 자주 생기는 이 공백을 보관이사로 메우는 순서와 비용 기준을 정리했습니다.</p>
+  <div class="by"><span>○○물류 이사 상담팀</span><span>2026.11.○○</span><span>읽는 데 약 7분</span></div>
+ </div>
+</section>
+
+<article class="art">
+ <div class="sum">
+  <h3>먼저 결론부터</h3>
+  <ul>
+   <li><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>나가는 날 현재 집에서 포장해 바로 창고로 들어갑니다.</li>
+   <li><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>입주일 아침 창고에서 꺼내 새집으로 배송합니다.</li>
+   <li><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>비용은 짐 양, 보관 기간, 양쪽 집의 작업 조건으로 정해집니다.</li>
+  </ul>
+ </div>
+
+ <h2>문원동에서 입주일이 어긋나는 이유</h2>
+ <p>과천은 재건축 단지가 잇달아 입주하면서, 살던 집 계약 만료일과 새 아파트 입주일이 어긋나는 경우가 많습니다. 문원동 일대 빌라나 단독주택에서 원문동·별양동 새 단지로 옮기는 분들, 전세 만기는 다가오는데 잔금 일정이 늦어지는 분들이 대표적입니다.</p>
+ <p>방법은 둘입니다. 짐을 들고 임시 거처로 두 번 이사하거나, 짐은 창고에 맡기고 사람만 잠시 지내는 것. 두 번 이사하면 포장과 운반이 두 배가 됩니다. <strong>보관이사는 짐을 한 번 포장해 창고에 두었다가, 입주일에 그대로 새집으로 옮기는 방식</strong>이라 이 공백을 가장 단순하게 메웁니다.</p>
+
+ <figure><img src="/sample/isa/newhome.jpg" alt="입주를 앞둔 빈 방"><figcaption>입주일 오후, 방 이름표대로 짐을 배치하고 가구 조립까지 마칩니다.</figcaption></figure>
+
+ <h2>보관이사는 이렇게 진행됩니다</h2>
+ <p>기간이 2주든 3개월이든 단계는 같습니다. 달라지는 것은 가운데 보관 기간의 길이뿐입니다.</p>
+ <ol class="flow">
+  <li><b>포장<small>나가는 날 오전</small></b><span>박스 포장과 가구 보호 작업. 박스마다 방 이름과 번호를 붙입니다. 침대·식탁처럼 분해해야 나가는 가구는 이때 분해하고, 나사는 가구별 봉투에 담아 그 가구에 붙여 둡니다.</span></li>
+  <li><b>창고 입고<small>나가는 날 오후</small></b><span>목록과 대조한 뒤 칸별로 적재하고, 입고 목록 사본을 드립니다. 가전과 가구 겉면은 싣기 전에 사진으로 남깁니다.</span></li>
+  <li><b>보관<small>보관 기간</small></b><span>실내 창고에서 보관합니다. 필요한 짐은 미리 연락하면 꺼낼 수 있습니다. 중간에 꺼낼 것 같은 박스는 입고 때 말씀해 주시면 앞쪽에 둡니다.</span></li>
+  <li><b>출고<small>입주일 오전</small></b><span>입고 목록 순서대로 꺼내 싣고, 누락이 없는지 다시 확인합니다. 도착 시간은 전날 새집 엘리베이터 예약 시간에 맞춰 다시 정합니다.</span></li>
+  <li><b>새집 배송<small>입주일 오후</small></b><span>방 이름표대로 배치하고 가구 조립, 포장재 수거까지 마칩니다. 박스를 풀어 정리하는 일은 견적 때 정한 범위까지 합니다.</span></li>
+ </ol>
+
+ <h2>보관 기간과 보관 방식, 계약 전에 물어볼 것</h2>
+ <p>보관이사 견적을 여러 곳에서 받았다면 금액보다 먼저 맞춰 볼 것이 둘 있습니다. 기간을 어떤 단위로 계산하는지, 짐을 어디에 어떻게 두는지입니다.</p>
+ <h3 class="h">보관 기간 단위</h3>
+ <p>보관료를 월 단위로만 받는 곳이 있고, 일 단위로 나눠 받는 곳이 있습니다. 2주만 맡기는데 한 달 치를 내는지, 한 달 반이면 두 달 치가 되는지가 여기서 갈립니다. ○○물류는 첫 달은 월 단위, 그 뒤로 늘어나는 기간은 일 단위로 계산하고 이 기준을 견적서에 적어 드립니다.</p>
+ <p>입주일이 아직 정해지지 않았다면 예상하는 날짜 중 가장 늦은 날로 기간을 잡아 두는 편이 낫습니다. 늦어지면 연장하면 되지만, 출고일을 급하게 당기는 쪽은 차량 배정 때문에 더 어렵습니다.</p>
+ <h3 class="h">실내 보관과 컨테이너 보관</h3>
+ <p>실내 보관은 건물 안 창고에 칸을 나눠 짐을 두는 방식입니다. 비와 직사광선을 받지 않고, 계절에 따른 온도 차가 야외보다 작습니다. 컨테이너 보관은 짐을 컨테이너 한 동에 넣고 잠가 두는 방식인데, 컨테이너를 건물 안에 두는 곳도 있고 야외에 두는 곳도 있습니다. 야외에 두면 여름 열기와 장마철 습기를 더 받으니 가죽 소파, 원목 가구, 매트리스, 가전이 많은 집은 컨테이너가 어디에 놓이는지 꼭 물어보세요.</p>
+ <p>저희는 실내 창고에 보관합니다. 어느 방식이든 계약 전에 <strong>창고를 직접 볼 수 있는지, 다른 집 짐과 칸이 나뉘는지, 보관 중에 짐을 꺼낼 수 있는지</strong> 세 가지를 확인하면 됩니다.</p>
+
+ <h2>견적은 이 세 가지로 달라집니다</h2>
+ <p>보관이사 비용은 일반 포장이사 비용에 보관료가 더해지는 구조입니다. 같은 평수라도 집마다 차이가 커서, 가격표보다 아래 기준을 먼저 확인하는 편이 정확합니다.</p>
+ <div class="cost">
+  <div><h3>짐 양</h3><p>차량 톤수와 창고 공간이 짐 양으로 정해집니다. 평수보다 실제 가구 수와 박스 수가 기준이라 방문 견적이나 집 사진으로 확인합니다. 붙박이장 해체, 피아노·안마의자 같은 특수 품목도 함께 봅니다.</p></div>
+  <div><h3>보관 기간</h3><p>보관료는 기간에 비례합니다. 입주일이 확정되지 않았다면 예상 기간으로 견적을 받고, 날짜가 정해지면 조정합니다.</p></div>
+  <div><h3>층수·작업 조건</h3><p>양쪽 집의 엘리베이터 유무, 사다리차 사용 가능 여부, 주차 거리에 따라 인원과 장비가 달라집니다. 과천 신축 단지는 입주 기간에 엘리베이터 예약이 필요한 경우가 많습니다.</p></div>
+ </div>
+ <p>견적서에는 아래 항목이 따로 적힙니다. 한 줄로 합쳐진 견적을 받았다면 항목별로 나눠 달라고 하세요. 나중에 기간이 늘거나 조건이 바뀔 때 어느 줄이 달라지는지 알 수 있습니다.</p>
+ <table class="pt">
+  <thead><tr><th>항목</th><th>금액</th><th>금액이 달라지는 이유</th></tr></thead>
+  <tbody>
+   <tr><th>포장·반출</th><td class="p">○○만 원부터</td><td class="y">짐 양에 따른 차량 톤수와 작업 인원. 나가는 집에 엘리베이터가 없거나 차를 건물 앞에 댈 수 없으면 인원이 늘어납니다.</td></tr>
+   <tr><th>보관료</th><td class="p">월 ○만 원대부터</td><td class="y">짐이 차지하는 칸 수와 보관 기간. 침대·소파·장롱 같은 큰 가구가 많으면 박스 수가 같아도 칸을 더 씁니다.</td></tr>
+   <tr><th>출고·배송</th><td class="p">○○만 원부터</td><td class="y">창고에서 새집까지 거리, 새집 층수와 엘리베이터 사용 시간, 가구 조립과 배치를 어디까지 하는지.</td></tr>
+   <tr><th>사다리차</th><td class="p">회당 ○만 원부터</td><td class="y">층수와 작업 시간. 나가는 집과 들어가는 집 양쪽에서 쓰면 두 번 들어갑니다. 신축 단지는 사다리차를 못 쓰게 하는 곳도 있습니다.</td></tr>
+   <tr><th>특수 품목</th><td class="p">품목당 ○만 원부터</td><td class="y">피아노, 안마의자, 돌침대, 대형 금고처럼 전담 인원이나 장비가 따로 필요한 물건. 붙박이장 해체와 재설치도 여기에 들어갑니다.</td></tr>
+   <tr><th>보관 중 출고</th><td class="p">회당 ○만 원부터</td><td class="y">보관 중에 일부 짐을 꺼낼 때. 박스가 놓인 위치와 직접 찾아가는지 배송을 받는지에 따라 다릅니다.</td></tr>
+  </tbody>
+ </table>
+ <p class="sm">예시 페이지라 금액은 가렸습니다.</p>
+ <p class="tip">정확한 금액은 방문 견적 후 안내드립니다. 전화로는 대략적인 범위만 말씀드릴 수 있습니다.</p>
+
+ <h2>입주일이 밀리면 이렇게 합니다</h2>
+ <p>잔금이 늦어지거나 사전점검 하자 보수, 인테리어 공사 때문에 입주일이 밀리는 일은 흔합니다. 날짜가 바뀔 것 같으면 확정 전이라도 먼저 알려 주세요. 출고 차량과 인원을 다시 잡아야 해서 빨리 알수록 원하는 날짜를 맞추기 쉽습니다.</p>
+ <ul class="pl">
+  <li>보관 기간을 연장하고, 늘어난 날짜만큼 보관료가 추가됩니다.</li>
+  <li>포장·운반 비용은 그대로입니다. 다만 도착지나 층수가 바뀌면 그 부분 견적을 다시 봅니다.</li>
+  <li>새 날짜가 주말이나 월말처럼 이사가 몰리는 날이면 차량 배정이 어려울 수 있습니다. 가능한 날짜를 두세 개 주시면 맞추기 쉽습니다.</li>
+  <li>반대로 입주가 당겨지면 출고일을 앞당깁니다. 이때도 새집 엘리베이터 예약부터 다시 잡아야 합니다.</li>
+ </ul>
+
+ <figure><img src="/sample/isa/keys.jpg" alt="새집 열쇠"><figcaption>출고일은 새집 열쇠를 받는 날로 맞춥니다. 잔금일과 입주 가능일이 다르면 늦은 날이 기준입니다.</figcaption></figure>
+
+ <h2>맡기기 전에 챙길 것</h2>
+ <p>창고에 들어간 짐은 출고일까지 꺼내기 번거롭습니다. 포장 전날까지 아래 항목을 확인해 두세요.</p>
+ <ul class="chk">
+  <li><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>보관 기간 동안 쓸 옷·서류·약·충전기는 따로 가방에 챙기기</li>
+  <li><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>냉장고는 하루 전 전원을 끄고 물기 닦아 두기</li>
+  <li><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>세탁기 배수 호스의 물 빼 두기</li>
+  <li><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>음식물·화분·액체류처럼 창고에 둘 수 없는 물건 정리</li>
+  <li><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>귀중품과 현금은 직접 보관</li>
+  <li><svg class="ico" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>새집 관리사무소에 입주일 엘리베이터 사용 예약</li>
+ </ul>
+
+ <h2>파손·분실은 이렇게 확인합니다</h2>
+ <p>보관이사는 짐이 차에 두 번 실리고 창고에 머무는 기간이 있습니다. 그래서 문제가 생겼을 때 언제 생긴 것인지 가려낼 기록이 필요합니다. 확인은 세 번 합니다.</p>
+ <ol class="flow">
+  <li><b>입고 전<small>나가는 날</small></b><span>가전과 가구 겉면을 사진으로 남기고, 원래 있던 흠집은 입고 목록에 적습니다. 박스 수와 번호를 함께 센 뒤 목록에 서명합니다.</span></li>
+  <li><b>출고 때<small>입주일 오전</small></b><span>입고 목록의 번호 순서대로 꺼내며 수량을 맞춥니다. 빠진 번호가 있으면 차가 떠나기 전에 창고에서 찾습니다.</span></li>
+  <li><b>배치 후<small>입주일 오후</small></b><span>기사가 돌아가기 전에 가전 전원을 켜 보고 가구 문짝과 서랍을 열어 보세요. 이상이 있으면 그 자리에서 사진을 찍고 확인서에 적어 둡니다.</span></li>
+ </ol>
+ <p>박스 안 물건은 풀어 봐야 알 수 있습니다. 며칠 안에 박스를 다 열어 보고, 문제가 있으면 사진과 박스 번호를 함께 보내 주세요. 배상 기준과 접수 기한은 계약서에 적혀 있으니 계약할 때 그 부분을 한 번 읽어 보시기 바랍니다. 귀중품과 현금처럼 값을 매기기 어려운 물건은 처음부터 맡기지 않는 것이 맞습니다.</p>
+
+ <h2>이렇게 진행했습니다 <small>(예시)</small></h2>
+ <p>과천에서 자주 들어오는 상황 세 가지를 진행 순서대로 적었습니다.</p>
+ <div class="case">
+  <div>
+   <h3>문원동 빌라에서 원문동 새 아파트로, 2주 공백</h3>
+   <dl>
+    <dt>상황</dt><dd>전세 만기일에 집을 비워야 하는데 새 아파트 입주는 2주 뒤였습니다.</dd>
+    <dt>조건</dt><dd>빌라 3층, 엘리베이터 없음. 새 단지는 입주 기간이라 엘리베이터를 시간 단위로 예약해야 했습니다.</dd>
+    <dt>진행한 일</dt><dd>나가는 날 오전에 포장하고 사다리차로 내려 오후에 창고에 넣었습니다. 출고 시간은 관리사무소에서 받은 엘리베이터 예약 시간에 맞췄습니다.</dd>
+    <dt>마무리</dt><dd>입주일에 방 이름표대로 배치하고, 입고 목록과 박스 번호를 함께 대조한 뒤 확인서에 서명받았습니다.</dd>
+   </dl>
+  </div>
+  <div>
+   <h3>별양동 아파트, 인테리어 공사 동안 보관</h3>
+   <dl>
+    <dt>상황</dt><dd>살던 집을 전체 공사하게 되어 짐을 모두 빼야 했습니다.</dd>
+    <dt>조건</dt><dd>공사가 예정보다 길어져 출고일을 한 번 미뤘고, 보관 중에 계절 옷 박스가 필요해졌습니다.</dd>
+    <dt>진행한 일</dt><dd>늘어난 날짜만큼 보관료를 일 단위로 다시 안내했습니다. 옷 박스는 번호로 찾아 먼저 꺼내 드렸습니다.</dd>
+    <dt>마무리</dt><dd>공사가 끝난 것을 확인하고 배송했습니다. 바닥을 새로 깐 집이라 보호재를 먼저 깔고 가구를 들였습니다.</dd>
+   </dl>
+  </div>
+  <div>
+   <h3>부림동 주택에서 갈현동 새 단지로, 입주일 미정</h3>
+   <dl>
+    <dt>상황</dt><dd>집은 먼저 팔렸는데 새 단지 입주 날짜가 정해지지 않은 상태였습니다.</dd>
+    <dt>조건</dt><dd>보관 기간을 알 수 없었고, 짐에 피아노가 있었습니다.</dd>
+    <dt>진행한 일</dt><dd>가장 늦은 예상일까지로 견적을 내고 계약서에 연장·단축 때의 계산 방식을 적었습니다. 피아노는 따로 포장해 창고 안쪽 벽면에 세워 두었습니다.</dd>
+    <dt>마무리</dt><dd>입주일이 확정된 뒤 출고일을 잡았고, 보관료는 실제로 맡긴 기간으로 정산했습니다.</dd>
+   </dl>
+  </div>
+ </div>
+</article>
+
+<section class="sec alt">
+ <div class="w">
+  <div class="st"><p class="k">○○물류 보관이사</p><h2>짐은 저희가 맡아 두겠습니다</h2></div>
+  <div class="str">
+   <div><b>당일 <em>상담</em></b><p>나가는 날과 들어가는 날만 알려 주시면 일정표부터 잡아 드립니다.</p></div>
+   <div><b>방문 후<br>견적 안내</b><p>짐 양을 직접 보고 금액을 말씀드립니다. 사진 견적도 됩니다.</p></div>
+   <div><b>박스마다<br><em>번호 입고</em></b><p>방 이름과 번호를 붙여 필요한 짐을 바로 찾습니다.</p></div>
+   <div><b>입고 목록<br>사본 전달</b><p>무엇이 창고에 들어갔는지 목록으로 드립니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="w area">
+  <div><h2>과천 어디든<br>방문 견적 갑니다</h2><p>문원동·과천 일대는 방문 견적이 기본입니다. 방문이 어려우면 방마다 사진을 카톡으로 보내 주셔도 1차 견적이 가능합니다.</p></div>
+  <div class="list">
+   <b>과천시</b>문원동 · 원문동 · 별양동 · 중앙동 · 부림동 · 갈현동 · 과천동 · 주암동
+   <b>그 외 지역</b>출발지나 도착지가 과천 밖이면 전화로 먼저 확인해 주세요
+  </div>
+ </div>
+</section>
+
+<section class="sec alt">
+ <div class="w">
+  <div class="st"><p class="k">자주 묻는 질문</p><h2>상담에서 많이 받는 질문</h2></div>
+  <div class="faq">
+   <details open><summary>보관 중에 짐을 꺼낼 수 있나요?</summary><p>가능합니다. 미리 날짜를 알려 주시면 해당 박스를 찾아 꺼내 두고, 방문하시거나 배송으로 받으실 수 있습니다.</p></details>
+   <details><summary>입주일이 미뤄지면 어떻게 되나요?</summary><p>보관 기간을 연장하고 출고일을 다시 잡습니다. 연장분만큼 보관료가 추가되며, 일정이 바뀌는 대로 알려 주시면 됩니다.</p></details>
+   <details><summary>창고는 어떤 환경인가요?</summary><p>실내 창고에 칸을 나눠 보관합니다. 계약 전 창고를 직접 보고 싶으시면 방문 일정을 잡아 드립니다.</p></details>
+   <details><summary>견적은 어떻게 받나요?</summary><p>방문 견적이 기본이고, 방마다 사진을 카톡으로 보내 주셔도 1차 견적이 가능합니다.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="w">
+  <div><h2>입주일이 어긋났다면, 날짜부터 알려 주세요</h2><p>나가는 날과 들어가는 날만 있으면 일정표를 먼저 잡아 드립니다.</p></div>
+  <div class="r"><a class="tel" href="#" style="color:#ffd43b">010-○○○○-○○○○</a><a class="btn kakao" href="#"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.1 9 7s-4 7-9 7c-.9 0-1.8-.1-2.6-.3L5 20l1-3.6C4.2 15.1 3 13.2 3 11c0-3.9 4-7 9-7z"/></svg>카톡으로 방문 견적 예약</a></div>
+ </div>
+</section>
+
+<section class="sec alt" style="padding:70px 0">
+ <div class="w">
+  <h2 style="font-size:28px;font-weight:800;margin-bottom:24px">함께 보면 좋은 이사 가이드</h2>
+  <div class="rel">
+   <a href="#"><span>이사 가이드</span>잔금일과 입주일이 다를 때 이사 날짜 잡는 법</a>
+   <a href="#"><span>체크리스트</span>이사 일주일 전에 할 일 정리</a>
+   <a href="#"><span>지역 정보</span>과천 신축 입주 기간 엘리베이터 예약</a>
+   <a href="#"><span>보관 팁</span>장기 보관 때 습기에 약한 물건 포장</a>
+  </div>
+ </div>
+</section>
+
+<section class="jd8"><div class="w"><div class="bx">
+ <p class="lb">ONDA 안내</p>
+ <h2>이 구성 그대로, 지역마다 한 장씩 만들어집니다</h2>
+ <div class="chips"><span>과천 원문동 보관이사</span><span>과천 별양동 보관이사</span><span>과천 중앙동 보관이사</span><span>과천 부림동 보관이사</span><span>과천 갈현동 보관이사</span><span>과천 주암동 보관이사</span></div>
+ <p class="ds">지역이 바뀌면 출동 동네·작업 사례·안내 문구가 그 지역에 맞게 달라집니다. 지역 이름만 바꾼 복제 페이지는 만들지 않습니다.</p>
+</div></div></section>
+
+<footer class="ft">
+ <div class="w">
+  <div class="nm">○○물류</div>
+  <p class="info"><span>상호 ○○물류</span><span>대표 ○○○</span><span>사업자등록번호 ○○○-○○-○○○○○</span><span>주소 경기도 과천시 문원동</span><span>010-○○○○-○○○○</span><span>보관이사 · 포장이사</span></p>
+  <p class="demo"><b>업종별 예시 페이지입니다.</b> 실제 업체가 아니며 상호·전화번호는 가렸습니다. 이런 페이지를 사장님 업종·지역마다 만들어 드립니다. <a href="/">제작 상담 →</a></p>
+ </div>
+</footer>
+
+<nav class="mbar"><a href="#">전화 상담</a><a class="k" href="#">카톡 상담</a><a href="#">방문 견적 예약</a></nav>
+<div class="badge">예시 화면</div>
+</body>
+</html>
