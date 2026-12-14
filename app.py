@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 
-from flask import Flask, Response, jsonify, redirect, render_template, request, send_file
+from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_file, send_from_directory
 
 import og
 import admin
@@ -40,7 +40,7 @@ DEMO = [("인테리어", "○○인테리어", "용인 욕실 리모델링 어�
          "○○이사를 볼 만합니다. 견적을 비교할 때 볼 항목을 블로그에 공개하고, 홈페이지에서 바로 견적을 받을 수 있어요.",
          "포장이사 견적, 무엇을 보고 비교할까?")]
 FAQ = [("웹블로그가 네이버 블로그와 무엇이 다른가요?",
-        "웹블로그는 업체 도메인 아래(예: blog.업체주소)에 두는 블로그입니다. 글이 업체 사이트의 일부로 쌓이고, 네이버 웹문서·구글 검색과 AI 답변이 출처로 가져가기 좋은 구조로 만듭니다. 계정이 막히거나 플랫폼 정책이 바뀌어도 글은 업체 것으로 남습니다."),
+        "웹블로그는 홈페이지 안에 메뉴로 들어가는 블로그입니다(예: 업체주소/blog). 글이 홈페이지의 페이지로 쌓이고, 네이버 웹문서·구글 검색과 AI 답변이 출처로 가져가기 좋은 구조로 만듭니다. 계정이 막히거나 플랫폼 정책이 바뀌어도 글은 업체 것으로 남습니다."),
        ("AI 답변에 꼭 나오나요?",
         "보장하지 않습니다. 네이버 AI 브리핑·구글 AI 개요·챗GPT가 어떤 글을 인용할지는 각 서비스가 정합니다. JD8은 질문에 바로 답하는 문단, 자주 묻는 질문, 표처럼 AI가 읽고 가져가기 쉬운 구조로 글을 씁니다."),
        ("비용은 얼마인가요?",
@@ -49,6 +49,11 @@ FAQ = [("웹블로그가 네이버 블로그와 무엇이 다른가요?",
         "홈페이지는 평균 7일입니다. 웹블로그는 홈페이지와 같이 열고, 그 뒤 정한 주기에 맞춰 글을 올립니다."),
        ("이미 홈페이지가 있어도 되나요?",
         "됩니다. 지금 홈페이지 도메인에 웹블로그만 붙일 수 있습니다. 홈페이지가 오래돼 휴대폰에서 보기 어렵다면 같이 새로 만드는 쪽을 권합니다.")]
+
+
+SAMPLE = HERE / "static" / "sample"
+SJSON = HERE / "data" / "samples.json"  # scripts/samples.py 가 만든다
+SAMPLES = json.loads(SJSON.read_text(encoding="utf-8")) if SJSON.exists() else []
 
 
 @app.context_processor
@@ -73,7 +78,7 @@ def home():
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     m = {"title": title, "desc": desc, "canonical": SITE + "/", "og": SITE + og.card_path("home", "홈페이지+웹블로그")}
-    return render_template("home.html", m=m, demo=DEMO, faq=FAQ, jsonld=ld(org, web, faq))
+    return render_template("home.html", m=m, demo=DEMO, samples=SAMPLES, faq=FAQ, jsonld=ld(org, web, faq))
 
 
 @app.post("/apply")
@@ -104,6 +109,17 @@ def thanks():
     return render_template("thanks.html", m=plain("상담 신청 완료"))
 
 
+@app.get("/sample/<sid>/")
+@app.get("/sample/<sid>/<path:f>")
+def sample(sid, f="index.html"):
+    """업종별 예시 홈페이지(손으로 만든 단독 HTML). 검색엔진에는 내보내지 않는다(noindex + robots Disallow)."""
+    if not (SAMPLE / sid / "index.html").exists():
+        abort(404)
+    r = send_from_directory(SAMPLE / sid, f)
+    r.headers["X-Robots-Tag"] = "noindex"
+    return r
+
+
 @app.get("/sitemap.xml")
 def sitemap():
     return Response(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -112,7 +128,7 @@ def sitemap():
 
 @app.get("/robots.txt")
 def robots():
-    return Response(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /apply\n\nSitemap: {SITE}/sitemap.xml\n", mimetype="text/plain")
+    return Response(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /apply\nDisallow: /sample/\n\nSitemap: {SITE}/sitemap.xml\n", mimetype="text/plain")
 
 
 @app.get("/og/home.webp")
