@@ -832,3 +832,78 @@ mark.hk { background: linear-gradient(transparent 52%, #ffe14a 52%, #ffe14a 92%,
 .theme-onda .closing .wrap { background: radial-gradient(90% 90% at 90% 0%, #5f80ff 0%, rgba(95, 128, 255, 0) 60%), linear-gradient(135deg, #2347f5 0%, #0f22a8 100%); }
 .theme-onda .power li:nth-child(4) b { color: var(--lime); }
 @media (max-width: 900px) { .theme-onda .hero { padding-top: 100px; } }
+
+/* ONDA 테마 — 히어로 아래 구역 (2026-12-15) */
+.theme-onda .sec > .wrap > .sh { text-align: center; max-width: 820px; margin: 0 auto 52px; }
+.theme-onda .sec > .wrap > .sh::before { content: ''; display: block; width: 46px; height: 8px; border-radius: 99px; margin: 0 auto 22px; background: linear-gradient(90deg, var(--accent) 0 68%, transparent 68% 78%, var(--lime) 78%); }
+.theme-onda .sec.soft { background: var(--tint); }
+.theme-onda .cover figure { background: #fff; border: 2px dashed #cfd6ee; border-radius: 26px; padding: 26px; }
+.theme-onda .cover figure.good { border: 0; color: #fff; background: radial-gradient(110% 80% at 100% 0%, #5f80ff 0%, rgba(95, 128, 255, 0) 60%), linear-gradient(140deg, #2347f5 0%, #0f22a8 100%); box-shadow: 0 30px 60px -24px rgba(15, 34, 168, .7); }
+.theme-onda .cover .good .ba { background: var(--lime); color: var(--primary); }
+.theme-onda .tiles span { border-radius: 12px; background: #f1f3fb; }
+.theme-onda .tiles span.on { background: var(--tint); color: var(--accent-d); }
+.theme-onda .cover .good .tiles span.on { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+.theme-onda .cover .good .tiles span.pin { background: var(--lime) !important; color: var(--primary) !important; }
+.theme-onda .tiles span.pin::after { background: var(--primary); color: #fff; }
+.theme-onda .cover .good figcaption { color: rgba(255, 255, 255, .85); }
+.theme-onda .cover .good figcaption b { color: #fff; }
+.theme-onda .cover::after { background: var(--lime); color: var(--primary); box-shadow: 0 0 0 6px #fff; }
+.theme-onda .power { background: none; box-shadow: none; padding: 0; margin-top: 72px; color: var(--muted); }
+.theme-onda .power h3 { color: var(--ink); text-align: center; font-size: clamp(1.6rem, 3.4vw, 2.4rem); margin-bottom: 30px; }
+.theme-onda .power ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: pw; }
+.theme-onda .power li { counter-increment: pw; background: var(--tint); border: 0; border-radius: 22px; padding: 26px 26px 28px; transition: transform .35s var(--ease), box-shadow .35s; }
+.theme-onda .power li:hover { transform: translateY(-5px); box-shadow: 0 22px 40px -22px rgba(15, 34, 168, .45); }
+.theme-onda .power li::before { content: counter(pw, decimal-leading-zero); display: inline-block; font-size: .8rem; font-weight: 800; color: #fff; background: var(--accent); border-radius: 99px; padding: 3px 11px; margin-bottom: 16px; }
+.theme-onda .power li b, .theme-onda .power li:nth-child(n) b { color: var(--ink); font-size: clamp(1.3rem, 2.2vw, 1.65rem); }
+.theme-onda .power li:nth-child(2), .theme-onda .power li:nth-child(3) { background: var(--accent); color: rgba(255, 255, 255, .86); }
+.theme-onda .power li:nth-child(2) b { color: var(--lime); }
+.theme-onda .power li:nth-child(3) b { color: #fff; }
+.theme-onda .power li:nth-child(2)::before, .theme-onda .power li:nth-child(3)::before { background: var(--primary); }
+.theme-onda .power li span { font-size: .96rem; }
+.theme-onda .power-cta { margin-top: 16px; padding: 26px 30px; border: 0; border-radius: 22px; background: var(--primary); }
+.theme-onda .sec > .wrap > .note { text-align: center; }
+.theme-onda .sample { background: #fff; border-radius: 22px; box-shadow: 0 16px 36px -22px rgba(8, 14, 51, .4); }
+.theme-onda .sample:hover { box-shadow: 0 26px 48px -22px rgba(15, 34, 168, .5); }
+.theme-onda .sample-cap span { color: var(--accent); }
+.theme-onda .sample-cap b { color: var(--ink); }
+.theme-onda .sample-cap p { color: var(--muted); }
+.theme-onda .sample-cap small { color: var(--accent-d); font-weight: 700; }
+.theme-onda .effect-steps li::before { background: var(--lime); color: var(--primary); }
+.theme-onda .faq details { border-radius: 22px; border-color: transparent; background: #fff; }
+.theme-onda .faq details[open] { border-color: var(--accent); }
+.theme-onda .ft { background: var(--primary); color: #9aa6cf; border-top: 0; }
+.theme-onda .ft a { color: #fff; }
+@media (max-width: 900px) { .theme-onda .power ul { grid-template-columns: 1fr 1fr; gap: 10px; } .theme-onda .power li { padding: 18px 16px 20px; } .theme-onda .power-cta { padding: 22px 20px; } .theme-onda .cover figure { padding: 16px; } }
+
+/* ONDA 히어로 화면 벽 — 비스듬한 입체 배치 + 흰 테두리 폰 화면 + 떠 있는 카드 */
+.theme-onda .wall { position: relative; }
+.theme-onda .wall-cols { overflow: visible; -webkit-mask-image: none; mask-image: none; gap: 18px; }
+.theme-onda .wall img { border: 6px solid #fff; border-radius: 28px; height: 400px; box-shadow: 0 30px 50px -18px rgba(4, 9, 60, .65); }
+.theme-onda .wall-track { gap: 18px; }
+.theme-onda .wall::before { content: '검색어 1개 = 페이지 1장'; position: absolute; z-index: 3; left: -18px; top: 96px; background: #fff; color: var(--ink); font-weight: 800; font-size: .95rem; padding: 12px 18px 12px 38px; border-radius: 16px; box-shadow: 0 24px 44px -12px rgba(4, 9, 60, .55); animation: bob 5s ease-in-out infinite; background-image: radial-gradient(circle at 20px 50%, var(--accent) 0 6px, transparent 7px); }
+.theme-onda .wall::after { content: '× 수천·수만 개'; position: absolute; z-index: 3; right: -6px; bottom: 120px; background: var(--lime); color: var(--primary); font-weight: 900; font-size: 1.15rem; padding: 12px 20px; border-radius: 16px; transform: rotate(-4deg); box-shadow: 0 24px 44px -12px rgba(4, 9, 60, .6); animation: bob 6s ease-in-out -2s infinite; }
+@keyframes bob { 50% { translate: 0 -10px; } }
+@media (min-width: 901px) {
+  .theme-onda .hero { overflow: hidden; }
+  .theme-onda .wall-cols { height: 700px; transform: perspective(1500px) rotateX(20deg) rotateY(-18deg) rotateZ(8deg) scale(1.08); transform-origin: 55% 45%; }
+  .theme-onda .wall figcaption { position: relative; z-index: 3; margin-top: -26px; }
+}
+@media (max-width: 900px) {
+  .theme-onda .wall-cols { transform: rotate(-5deg) scale(1.08); height: 320px; gap: 10px; }
+  .theme-onda .wall { overflow: hidden; padding: 26px 0 0; }
+  .theme-onda .wall img { border-width: 4px; border-radius: 18px; height: 230px; }
+  .theme-onda .wall-track { gap: 10px; }
+  .theme-onda .wall::before { left: 14px; top: 14px; font-size: .82rem; padding: 9px 13px 9px 32px; background-image: radial-gradient(circle at 17px 50%, var(--accent) 0 5px, transparent 6px); }
+  .theme-onda .wall::after { right: 14px; bottom: 74px; font-size: .95rem; padding: 9px 14px; }
+  .theme-onda .wall figcaption { position: relative; z-index: 3; background: transparent; }
+}
+.theme-onda .wall-track { --g: 18px; animation-name: wallo; }
+@keyframes wallo { to { transform: translateY(calc(-50% - var(--g) / 2)); } }
+@media (max-width: 900px) { .theme-onda .wall-track { --g: 10px; } }
+.theme-onda .faq, .theme-onda .inq { margin-left: auto; margin-right: auto; }
+.theme-onda .inq-btn { background: var(--accent); }
+.theme-onda .sec > .wrap > .actions { justify-content: center; }
+.theme-onda .wall::after { right: auto; left: 8px; bottom: 150px; }
+.theme-onda .wall figcaption { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; background: rgba(8, 14, 51, .78); border-radius: 12px; padding: 8px 14px; color: #fff; }
+@media (max-width: 900px) { .theme-onda .wall::after { left: auto; right: 14px; bottom: 96px; } .theme-onda .wall figcaption { margin: 12px 18px 0; padding: 8px 12px; } }
+@media (min-width: 901px) { .theme-onda .wall::after { bottom: 230px; } }
