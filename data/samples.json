@@ -1,0 +1,56 @@
+[
+ {
+  "id": "interior",
+  "mobile": "/static/sample/m/interior.jpg",
+  "href": "/sample/interior/",
+  "img": "/static/sample/thumb/interior.jpg",
+  "label": "인테리어",
+  "title": "인테리어 홈페이지 + 블로그",
+  "hook": "욕실·주방 공사 질문을 글로 답해 두는 시공사 홈페이지"
+ },
+ {
+  "id": "cafe",
+  "mobile": "/static/sample/m/cafe.jpg",
+  "href": "/sample/cafe/",
+  "img": "/static/sample/thumb/cafe.jpg",
+  "label": "카페",
+  "title": "카페 홈페이지 + 블로그",
+  "hook": "원두 이야기와 매장 소식이 쌓이는 로스터리 홈페이지"
+ },
+ {
+  "id": "tax",
+  "mobile": "/static/sample/m/tax.jpg",
+  "href": "/sample/tax/",
+  "img": "/static/sample/thumb/tax.jpg",
+  "label": "세무회계",
+  "title": "세무회계 홈페이지 + 블로그",
+  "hook": "신고 시기마다 찾는 세금 질문에 먼저 답하는 사무소"
+ },
+ {
+  "id": "moving",
+  "mobile": "/static/sample/m/moving.jpg",
+  "href": "/sample/moving/",
+  "img": "/static/sample/thumb/moving.jpg",
+  "label": "이사",
+  "title": "이사 홈페이지 + 블로그",
+  "hook": "이사 준비 질문을 글로 풀어 두고 견적 전화로"
+ },
+ {
+  "id": "cleaning",
+  "mobile": "/static/sample/m/cleaning.jpg",
+  "href": "/sample/cleaning/",
+  "img": "/static/sample/thumb/cleaning.jpg",
+  "label": "입주청소",
+  "title": "입주청소 홈페이지 + 블로그",
+  "hook": "공간별 청소 범위와 준비 글이 함께 있는 홈페이지"
+ },
+ {
+  "id": "sofa",
+  "mobile": "/static/sample/m/sofa.jpg",
+  "href": "/sample/sofa/",
+  "img": "/static/sample/thumb/sofa.jpg",
+  "label": "소파 리폼",
+  "title": "소파 리폼 홈페이지 + 블로그",
+  "hook": "가죽·원단·방석 고민을 글로 답하는 공방 홈페이지"
+ }
+]

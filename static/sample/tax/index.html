@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>기장·종합소득세·부가세 신고 | ○○세무회계 (예시)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#191f28;--sub:#6b7684;--line:#e5e8eb;--bg2:#f2f4f6;--brand:#2b63f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:16px;line-height:1.7;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;line-height:1.4;letter-spacing:-.02em}
+.w{max-width:1140px;margin:0 auto;padding:0 40px}
+.hd{border-bottom:1px solid var(--line)}
+.hd .w{display:flex;align-items:center;height:72px;gap:48px}
+.logo{font-size:20px;font-weight:800;white-space:nowrap}
+.hd nav{display:flex;gap:32px;font-size:15px;color:#4e5968}
+.hd nav a.on{color:var(--brand);font-weight:700}
+.hd .btn{margin-left:auto;height:40px;padding:0 16px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;background:var(--brand);color:#fff;font-weight:700;border-radius:12px;white-space:nowrap}
+/* hero split */
+.hero .w{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-top:80px;padding-bottom:64px}
+.hero h1{font-size:44px;font-weight:800;line-height:1.35}
+.hero p{margin:24px 0 40px;color:#4e5968;font-size:18px}
+.hero .act{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.hero .tel{font-weight:700;font-size:18px}
+.hero .tel span{display:block;font-size:13px;font-weight:500;color:var(--sub)}
+.hero img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:24px}
+.hero .w.nt{display:block;padding-top:0;padding-bottom:0}
+.notice{display:flex;align-items:center;gap:16px;background:var(--bg2);border-radius:16px;padding:20px 24px;font-size:15px}
+.notice b{color:var(--brand);white-space:nowrap}
+.notice span{flex:1}
+.notice a{color:var(--sub);white-space:nowrap}
+/* sections */
+.sec{padding:112px 0}
+.sec.alt{background:var(--bg2)}
+.tit h2{font-size:32px;font-weight:800}
+.tit p{margin:8px 0 0;color:var(--sub)}
+/* blog */
+.bl{display:grid;grid-template-columns:320px 1fr;gap:64px;align-items:start}
+.bl .tit .more{display:inline-block;margin-top:24px;font-weight:600;color:var(--brand)}
+.post{display:grid;grid-template-columns:1fr 160px;gap:32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:center}
+.post:first-child{padding-top:0}
+.post .cat{font-size:14px;font-weight:700;color:var(--brand)}
+.post h3{font-size:20px;font-weight:700;margin:4px 0 8px}
+.post p{margin:0;color:var(--sub);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post .date{display:block;margin-top:8px;font-size:14px;color:#8b95a1}
+.post img{width:160px;height:120px;object-fit:cover;border-radius:12px}
+.post:hover h3{color:var(--brand)}
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
+.svc div{background:#fff;border-radius:20px;padding:32px}
+.svc h3{font-size:21px;font-weight:700;margin-bottom:8px}
+.svc p{margin:0;color:#4e5968}
+.svc small{display:block;margin-top:16px;font-size:14px;color:var(--sub)}
+/* steps */
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e8efff;color:var(--brand);font-weight:800;margin-bottom:16px}
+.steps h3{font-size:19px;margin-bottom:8px}
+.steps p{margin:0;color:var(--sub);font-size:15px}
+/* faq */
+.faq{margin-top:40px}
+details{background:var(--bg2);border-radius:16px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;padding:24px 56px 24px 24px;font-weight:700;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';position:absolute;right:28px;top:29px;width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(-135deg);top:34px}
+details p{margin:0;padding:0 24px 24px;color:#4e5968}
+/* contact */
+.ct{padding:0 0 112px}
+.ct .box{background:var(--ink);color:#fff;border-radius:24px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.ct h2{font-size:28px;font-weight:800}
+.ct p{margin:8px 0 0;color:#b0b8c1}
+.ct .tel{font-size:28px;font-weight:800;display:block;text-align:right}
+.ct .btn{margin-top:16px}
+.ft{border-top:1px solid var(--line);padding:40px 0 56px;font-size:14px;color:var(--sub);line-height:1.9}
+.ft b{color:var(--ink);font-size:16px}
+.ft .info span{display:inline-block;margin-right:16px}
+.ft small{display:block;margin-top:16px;font-size:13px;color:#8b95a1}
+@media (max-width:960px){
+ .hd nav{display:none}
+ .hero .w,.bl{grid-template-columns:1fr;gap:40px}
+ .steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ body{font-size:15px}
+ .w{padding:0 20px}
+ .hd .w{height:auto;flex-wrap:wrap;gap:0;padding-top:12px}
+ .logo{font-size:18px;padding-bottom:12px}
+ .hd .btn{height:36px;font-size:13px;padding:0 12px;border-radius:8px;margin-bottom:12px}
+ .hd nav{display:flex;order:3;width:100%;justify-content:space-between;gap:0;font-size:14px;padding:8px 0 12px}
+ .hero .w{padding-top:24px;padding-bottom:32px;gap:24px}
+ .hero img{order:-1;aspect-ratio:16/10;border-radius:16px}
+ .hero h1{font-size:28px}
+ .hero p{font-size:15px;margin:12px 0 24px}
+ .hero .btn{height:52px;flex:1}
+ .notice{flex-wrap:wrap;gap:4px 12px;padding:16px;font-size:14px;border-radius:12px}
+ .notice span{flex-basis:100%}
+ .sec{padding:56px 0}
+ .tit h2{font-size:24px}
+ .tit p{font-size:14px}
+ .bl{gap:24px}
+ .bl .tit .more{margin-top:8px;font-size:14px}
+ .post{grid-template-columns:1fr 88px;gap:16px;padding:20px 0}
+ .post h3{font-size:16px}
+ .post p{font-size:14px}
+ .post .cat,.post .date{font-size:13px}
+ .post img{width:88px;height:88px;border-radius:10px}
+ .svc{grid-template-columns:1fr;margin-top:24px;gap:8px}
+ .svc div{padding:24px;border-radius:16px}
+ .svc h3{font-size:18px}
+ .steps{grid-template-columns:1fr;gap:24px;margin-top:24px}
+ .steps li{display:grid;grid-template-columns:56px 1fr}
+ .steps li::before{grid-row:1/3;margin:0}
+ summary{font-size:15.5px;padding:20px 48px 20px 20px}
+ summary::after{right:22px;top:25px}
+ details[open] summary::after{top:30px}
+ details p{padding:0 20px 20px}
+ .ct{padding-bottom:56px}
+ .ct .box{padding:32px 24px;border-radius:16px}
+ .ct h2{font-size:21px}
+ .ct .tel{text-align:left;font-size:24px}
+ .ct .btn{width:100%}
+ .ft{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="w">
+ <a class="logo" href="#">○○세무회계</a>
+ <nav><a href="#svc">업무 안내</a><a href="#steps">맡기는 방법</a><a class="on" href="#blog">블로그</a><a href="#faq">자주 묻는 질문</a></nav>
+ <a class="btn" href="#ct">상담 예약</a>
+</div></header>
+
+<section class="hero"><div class="w">
+ <div>
+  <h1>사장님 세금 신고,<br>자료만 보내 주세요</h1>
+  <p>기장, 부가가치세, 종합소득세, 양도·증여세까지 세무사가 직접 상담합니다. 신고 전에 낼 세금을 미리 알려 드립니다.</p>
+  <div class="act"><a class="btn" href="#ct">상담 예약하기</a><a class="tel" href="#ct"><span>전화 상담</span>010-○○○○-○○○○</a></div>
+ </div>
+ <img src="./ledger.jpg" alt="세금 서류와 계산기를 놓고 영수증을 정리하는 손" style="object-position:center 40%">
+</div>
+<div class="w nt"><div class="notice"><b>신고 일정</b><span>2기 부가가치세 확정신고·납부 기한은 2027년 1월 25일입니다.</span><a href="#blog">준비 자료 보기 ›</a></div></div>
+</section>
+
+<section class="sec" id="blog"><div class="w bl">
+ <div class="tit"><h2>블로그</h2><p>상담에서 자주 받는 세금 질문을 신고 시기에 맞춰 정리합니다.</p><a class="more" href="#">전체 글 보기 ›</a></div>
+ <div>
+  <a class="post" href="#"><div><span class="cat">부가가치세</span><h3>부가세 신고 때 공제받을 수 있는 매입, 무엇을 챙겨야 하나요?</h3><p>사업용 카드, 세금계산서, 현금영수증 가운데 공제가 되는 것과 안 되는 것을 업종별 예와 함께 정리했습니다.</p><span class="date">2026.12.11</span></div><img src="./ledger.jpg" alt="영수증과 계산기" style="object-position:70% center"></a>
+  <a class="post" href="#"><div><span class="cat">사업자</span><h3>간이과세자에서 일반과세자로 바뀌면 무엇이 달라지나요?</h3><p>세금계산서 발급 의무와 신고 횟수가 바뀝니다. 전환 통지를 받았을 때 먼저 할 일을 적었습니다.</p><span class="date">2026.12.02</span></div><img src="./ledger.jpg" alt="세금 서류" style="object-position:15% 20%"></a>
+  <a class="post" href="#"><div><span class="cat">양도소득세</span><h3>1주택 비과세, 보유 기간은 언제부터 세나요?</h3><p>취득일을 언제로 보는지, 거주 요건이 붙는 경우는 언제인지 등기부등본으로 확인하는 방법입니다.</p><span class="date">2026.11.20</span></div><img src="./house.jpg" alt="집 모형과 열쇠" style="object-position:center 40%"></a>
+ </div>
+</div></section>
+
+<section class="sec alt" id="svc"><div class="w">
+ <div class="tit"><h2>업무 안내</h2><p>개인사업자와 법인, 부동산 세금을 상담합니다.</p></div>
+ <div class="svc">
+  <div><h3>기장 대리</h3><p>매출·매입 자료와 카드 내역을 매달 정리해 장부를 만들고, 직원 급여 신고도 함께 챙깁니다.</p><small>직원이 있거나 복식부기 의무가 생긴 사업자</small></div>
+  <div><h3>부가가치세 · 종합소득세 신고</h3><p>공제받을 수 있는 매입을 빠뜨리지 않도록 증빙을 확인하고, 신고 전에 예상 세액을 알려 드립니다.</p><small>신고만 따로 맡기려는 개인사업자·프리랜서</small></div>
+  <div><h3>양도 · 상속 · 증여</h3><p>집을 팔기 전, 가족에게 넘기기 전에 경우를 나눠 세금을 비교해 드립니다.</p><small>주택 처분이나 증여를 앞둔 분</small></div>
+  <div><h3>법인 설립 · 결산</h3><p>법인 전환 시점 검토부터 설립 후 결산과 법인세 신고까지 이어서 맡습니다.</p><small>법인 전환을 고민하는 대표</small></div>
+ </div>
+</div></section>
+
+<section class="sec" id="steps"><div class="w">
+ <div class="tit"><h2>처음 맡기실 때</h2><p>첫 상담에서 해야 할 신고와 준비 자료부터 정리합니다.</p></div>
+ <ol class="steps">
+  <li><h3>상담 예약</h3><p>전화나 카카오톡으로 업종과 궁금한 점을 남겨 주세요.</p></li>
+  <li><h3>자료 확인</h3><p>지난 신고서를 보고 놓친 신고가 없는지 확인합니다.</p></li>
+  <li><h3>수임 동의</h3><p>홈택스 수임 동의 후 카드·현금영수증 자료는 저희가 조회합니다.</p></li>
+  <li><h3>신고·결과 안내</h3><p>신고 전 예상 세액을, 신고 후에는 결과를 정리해 보내 드립니다.</p></li>
+ </ol>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="w">
+ <div class="tit"><h2>자주 묻는 질문</h2></div>
+ <div class="faq">
+  <details open><summary>세무사를 바꾸면 지난 자료는 어떻게 되나요?</summary><p>기존 사무소에서 장부와 신고서를 넘겨받는 절차를 저희가 안내합니다. 사장님이 따로 정리하실 필요는 없습니다.</p></details>
+  <details><summary>매출이 적어도 기장을 맡길 수 있나요?</summary><p>맡길 수 있습니다. 신고만 맡기는 편이 나은 경우도 있어 업종과 매출을 보고 맞는 방식을 말씀드립니다.</p></details>
+  <details><summary>사무실에 꼭 방문해야 하나요?</summary><p>첫 상담부터 신고까지 전화와 메신저로 진행할 수 있습니다. 대면 상담은 예약 후 방문하시면 됩니다.</p></details>
+ </div>
+</div></section>
+
+<section class="ct" id="ct"><div class="w"><div class="box">
+ <div><h2>업종과 사업 시작 시기만 알려 주셔도 됩니다</h2><p>지난 신고서가 있으면 함께 보내 주세요.</p></div>
+ <div><a class="tel" href="#">010-○○○○-○○○○</a><a class="btn" href="#">카카오톡으로 상담 예약</a></div>
+</div></div></section>
+<footer class="ft"><div class="w">
+ <b>○○세무회계</b>
+ <div class="info"><span>대표 세무사 ○○○</span><span>사업자등록번호 ○○○-○○-○○○○○</span><span>주소 ○○시 ○○구 ○○로 ○○빌딩</span><span>전화 010-○○○○-○○○○</span></div>
+ <small>업종별 홈페이지 예시입니다. 상호·연락처는 가렸습니다.</small>
+</div></footer>
+</body>
+</html>

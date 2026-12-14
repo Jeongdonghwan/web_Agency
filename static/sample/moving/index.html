@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>포장이사·원룸이사·보관이사 | ○○이사 (예시)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#1d2129;--sub:#6e7480;--line:#e6e8ec;--bg2:#f5f6f8;--brand:#ff6b2c}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:16px;line-height:1.7;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;line-height:1.4;letter-spacing:-.025em}
+.w{max-width:1160px;margin:0 auto;padding:0 40px}
+.hd .w{display:flex;align-items:center;height:76px;gap:48px}
+.logo{font-size:22px;font-weight:800;color:var(--brand);white-space:nowrap}
+.hd nav{display:flex;gap:32px;font-size:15px;font-weight:500}
+.hd nav a.on{color:var(--brand);font-weight:700}
+.hd .tel{margin-left:auto;font-weight:700;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;background:var(--brand);color:#fff;font-weight:700;border-radius:12px;white-space:nowrap;border:0;font:inherit;font-weight:700;cursor:pointer}
+/* hero */
+.hero{padding:56px 0 0;text-align:center}
+.hero h1{font-size:44px;font-weight:800}
+.hero>.w>p{margin:16px 0 40px;color:var(--sub);font-size:18px}
+.quote{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;text-align:left;box-shadow:0 8px 24px rgba(20,24,32,.06);position:relative;z-index:2;max-width:960px;margin:0 auto}
+.quote label{display:block;padding:8px 16px;border-radius:10px;background:var(--bg2);font-size:13px;color:var(--sub)}
+.quote label b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.hero .ph{margin-top:-32px}
+.hero .ph img{width:100%;height:480px;object-fit:cover;border-radius:24px}
+/* sections */
+.sec{padding:112px 0}
+.sec.alt{background:var(--bg2)}
+.tit{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
+.tit h2{font-size:32px;font-weight:800}
+.tit p{margin:8px 0 0;color:var(--sub)}
+.tit .more{color:var(--sub);font-size:15px;white-space:nowrap}
+/* blog */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px}
+.card .cat{display:inline-block;margin:16px 0 8px;font-size:13px;font-weight:700;color:var(--brand);background:#fff1ea;padding:2px 8px;border-radius:6px}
+.card h3{font-size:19px;font-weight:700}
+.card p{margin:8px 0 0;font-size:15px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .date{display:block;margin-top:12px;font-size:14px;color:#9aa0aa}
+.card:hover h3{color:var(--brand)}
+/* types */
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.types div{background:#fff;border-radius:16px;padding:28px 24px}
+.types h3{font-size:19px;margin-bottom:8px}
+.types p{margin:0;font-size:15px;color:var(--sub)}
+.store{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:16px;background:#fff;border-radius:16px;overflow:hidden}
+.store img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.store div{padding:48px}
+.store h3{font-size:24px;margin-bottom:12px}
+.store p{margin:0;color:var(--sub)}
+/* checklist */
+.chk{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.chk h3{font-size:20px;padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:8px}
+.chk ul{list-style:none;margin:0;padding:0}
+.chk li{padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.chk li::before{content:'';position:absolute;left:0;top:15px;width:14px;height:14px;border:2px solid #c5cad3;border-radius:4px}
+/* faq */
+.faq{max-width:880px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-weight:700;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';position:absolute;right:8px;top:30px;width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(-135deg);top:34px}
+details p{margin:0 0 24px;color:var(--sub)}
+.ct{background:var(--brand);color:#fff;padding:80px 0}
+.ct .w{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.ct h2{font-size:30px;font-weight:800}
+.ct p{margin:8px 0 0;opacity:.9}
+.ct .tel{background:#fff;color:var(--ink);font-size:22px;font-weight:800;padding:16px 32px;border-radius:12px}
+.ft{background:var(--ink);color:#9aa0aa;padding:48px 0;font-size:14px;line-height:1.9}
+.ft b{color:#fff;font-size:17px}
+.ft .info span{display:inline-block;margin-right:16px}
+.ft small{display:block;margin-top:16px;font-size:13px;color:#757b86}
+@media (max-width:960px){
+ .hd nav{display:none}
+ .quote{grid-template-columns:1fr 1fr}
+ .quote .btn{grid-column:1/-1}
+ .types{grid-template-columns:1fr 1fr}
+ .store{grid-template-columns:1fr}
+ .chk{grid-template-columns:1fr;gap:32px}
+}
+@media (max-width:640px){
+ body{font-size:15px}
+ .w{padding:0 20px}
+ .hd .w{height:auto;flex-wrap:wrap;gap:0;padding-top:16px}
+ .logo{font-size:20px;padding-bottom:12px}
+ .hd .tel{font-size:14px;padding-bottom:12px}
+ .hd nav{display:flex;order:3;width:100%;justify-content:space-between;gap:0;font-size:14px;border-top:1px solid var(--line);padding:10px 0}
+ .hero{padding-top:32px;text-align:left}
+ .hero h1{font-size:28px}
+ .hero>.w>p{font-size:15px;margin:8px 0 24px}
+ .quote{padding:8px;gap:6px;border-radius:14px}
+ .quote label{padding:6px 12px;font-size:12px}
+ .quote label b{font-size:14px}
+ .quote .btn{height:48px}
+ .hero .ph{margin-top:16px}
+ .hero .ph img{height:200px;border-radius:16px}
+ .sec{padding:56px 0}
+ .tit{margin-bottom:24px}
+ .tit h2{font-size:24px}
+ .tit p{font-size:14px}
+ .tit .more{font-size:14px}
+ .cards{grid-template-columns:1fr;gap:0}
+ .card{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+ .card:first-child{padding-top:0}
+ .card img{width:96px;height:96px;border-radius:12px;aspect-ratio:auto}
+ .card .cat{margin:0 0 4px;font-size:12px}
+ .card h3{font-size:16px}
+ .card p{font-size:14px;margin-top:4px}
+ .card .date{margin-top:4px;font-size:13px}
+ .types{gap:8px}
+ .types div{padding:20px 16px}
+ .types h3{font-size:16px}
+ .types p{font-size:14px}
+ .store img{min-height:0;aspect-ratio:16/10}
+ .store div{padding:24px 20px}
+ .store h3{font-size:19px}
+ summary{font-size:16px}
+ .ct{padding:56px 0}
+ .ct h2{font-size:22px}
+ .ct .tel{width:100%;text-align:center}
+ .ft{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="w">
+ <a class="logo" href="#">○○이사</a>
+ <nav><a href="#types">이사 종류</a><a href="#check">이사 준비</a><a class="on" href="#blog">블로그</a><a href="#faq">자주 묻는 질문</a></nav>
+ <a class="tel" href="#ct">010-○○○○-○○○○</a>
+</div></header>
+
+<section class="hero"><div class="w">
+ <h1>이사 날짜가 정해졌다면, 견적부터 받아 보세요</h1>
+ <p>짐의 양과 동선을 직접 보고 차량과 인원을 정합니다.</p>
+ <div class="quote">
+  <label>이사 종류<b>포장이사</b></label>
+  <label>이사 날짜<b>날짜 선택</b></label>
+  <label>출발지<b>○○시 ○○구</b></label>
+  <label>도착지<b>○○시 ○○구</b></label>
+  <a class="btn" href="#ct">견적 요청</a>
+ </div>
+ <div class="ph"><img src="./newhome.jpg" alt="짐을 들이기 전 비어 있는 새집 방" style="object-position:center 65%"></div>
+</div></section>
+
+<section class="sec" id="blog"><div class="w">
+ <div class="tit"><div><h2>블로그</h2><p>견적 전화에서 가장 많이 받는 질문을 글로 답해 둡니다.</p></div><a class="more" href="#">전체 보기 ›</a></div>
+ <div class="cards">
+  <a class="card" href="#"><img src="./keys.jpg" alt="집 모형과 열쇠" style="object-position:center 40%"><div><span class="cat">포장이사</span><h3>포장이사와 반포장이사, 어디까지 해 주나요?</h3><p>잔짐 포장, 가구 분해·조립, 새집 정리까지 두 방식이 어디서 갈리는지 항목별로 비교했습니다.</p><span class="date">2026.12.08</span></div></a>
+  <a class="card" href="#"><img src="./newhome.jpg" alt="빈 방" style="object-position:center 80%"><div><span class="cat">이사 준비</span><h3>이사 전날, 냉장고는 언제 비워야 하나요?</h3><p>전원을 끄는 시간과 물기를 닦는 순서, 당일 아침에 챙길 음식 보관법을 적었습니다.</p><span class="date">2026.11.29</span></div></a>
+  <a class="card" href="#"><img src="./storage.jpg" alt="보관 창고" style="object-position:30% center"><div><span class="cat">보관이사</span><h3>입주 날짜가 안 맞으면 짐은 어디에 맡기나요?</h3><p>나가는 날과 들어가는 날 사이가 뜰 때 보관이사를 어떻게 진행하는지 순서대로 설명합니다.</p><span class="date">2026.11.18</span></div></a>
+ </div>
+</div></section>
+
+<section class="sec alt" id="types"><div class="w">
+ <div class="tit"><div><h2>이사 종류</h2><p>어떤 방식이 맞는지 모르시면 견적 때 같이 정합니다.</p></div></div>
+ <div class="types">
+  <div><h3>포장이사</h3><p>그릇부터 옷장 속 옷까지 포장하고 새집에서 제자리에 정리합니다.</p></div>
+  <div><h3>반포장이사</h3><p>잔짐은 직접 싸 두시고 큰 가구와 가전은 저희가 옮깁니다.</p></div>
+  <div><h3>원룸이사</h3><p>짐이 적은 1인 가구 이사. 층수와 엘리베이터를 먼저 확인합니다.</p></div>
+  <div><h3>사무실이사</h3><p>퇴근 후나 주말에 옮겨 업무가 멈추는 시간을 줄입니다.</p></div>
+ </div>
+ <div class="store"><img src="./storage.jpg" alt="선반마다 상자가 쌓인 보관 창고"><div><h3>입주 날짜가 맞지 않을 때, 보관이사</h3><p>나가는 날과 들어가는 날이 다르면 짐을 보관 창고에 맡겼다가 입주일에 새집으로 옮깁니다. 보관 기간과 짐의 양을 듣고 견적을 드립니다.</p></div></div>
+</div></section>
+
+<section class="sec" id="check"><div class="w">
+ <div class="tit"><div><h2>이사 전에 챙길 것</h2><p>견적 상담 때 이 목록을 함께 보내 드립니다.</p></div></div>
+ <div class="chk">
+  <div><h3>일주일 전</h3><ul><li>버릴 가구 대형 폐기물 신고</li><li>인터넷·TV 이전 신청</li><li>도시가스 철거·설치 예약</li></ul></div>
+  <div><h3>하루 전</h3><ul><li>냉장고 비우고 전원 끄기</li><li>귀중품·서류는 따로 챙기기</li><li>세탁기 물 빼기</li></ul></div>
+  <div><h3>이사 당일</h3><ul><li>관리비·공과금 정산</li><li>새집 가구 배치 위치 알려 주기</li><li>마지막에 빠진 짐 함께 확인</li></ul></div>
+ </div>
+</div></section>
+
+<section class="sec alt" id="faq"><div class="w">
+ <div class="tit"><div><h2>자주 묻는 질문</h2></div></div>
+ <div class="faq">
+  <details open><summary>견적은 꼭 방문해서 받아야 하나요?</summary><p>짐이 적은 원룸은 사진과 영상으로도 견적을 드립니다. 가정·사무실 이사는 직접 보고 정하는 편이 당일 변수가 적습니다.</p></details>
+  <details><summary>사다리차가 필요한지 어떻게 아나요?</summary><p>층수, 엘리베이터 크기, 큰 가구의 크기를 보고 견적 때 판단해 함께 안내드립니다.</p></details>
+  <details><summary>에어컨 이전 설치도 함께 되나요?</summary><p>견적 때 말씀해 주시면 철거와 설치 일정을 이사 일정에 맞춰 잡습니다.</p></details>
+ </div>
+</div></section>
+
+<section class="ct" id="ct"><div class="w">
+ <div><h2>이사 날짜와 지금 사는 집 크기만 알려 주세요</h2><p>전화·문자·카카오톡으로 견적 일정을 잡습니다.</p></div>
+ <a class="tel" href="#">010-○○○○-○○○○</a>
+</div></section>
+<footer class="ft"><div class="w">
+ <b>○○이사</b>
+ <div class="info"><span>대표 ○○○</span><span>사업자등록번호 ○○○-○○-○○○○○</span><span>화물자동차 운송주선사업 허가 ○○-○○○○</span><span>주소 ○○시 ○○구 ○○로</span></div>
+ <small>업종별 홈페이지 예시입니다. 상호·연락처는 가렸습니다.</small>
+</div></footer>
+</body>
+</html>

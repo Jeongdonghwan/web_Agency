@@ -141,3 +141,12 @@
   .cmp-col li::before { left: 2px; }
 }
 @media (max-width: 380px) { .theme-ai .logo-x { display: none; } }
+/* 휴대폰: 시안 세로 띠를 '카톡으로 문의' 버튼 바로 아래에 */
+@media (max-width: 900px) {
+  .theme-ai .hero-in { display: flex; flex-direction: column; gap: 0; }
+  .theme-ai .hero-in > div:first-child { display: contents; }
+  .theme-ai .hero-in > div:first-child > * { order: 1; }
+  .theme-ai .hero .wall { order: 2; margin: 28px -18px 8px; }
+  .theme-ai .hero-in > div:first-child > .hero-pts, .theme-ai .hero-in > div:first-child > .ai-line { order: 3; }
+}
+@media (max-width: 900px) { .theme-ai .hero { padding-top: 36px; } }

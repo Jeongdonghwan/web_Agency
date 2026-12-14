@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>욕실·주방 리모델링 | ○○인테리어 (예시)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#222;--sub:#6b6b6b;--line:#e6e4e1;--bg2:#f6f5f3;--brand:#8a6a4f}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:16px;line-height:1.7;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;line-height:1.4;letter-spacing:-.02em}
+.w{max-width:1200px;margin:0 auto;padding:0 40px}
+/* header */
+.hd{position:absolute;left:0;right:0;top:0;z-index:5;color:#fff}
+.hd .w{display:flex;align-items:center;height:80px;gap:48px}
+.logo{font-size:20px;font-weight:700;white-space:nowrap}
+.hd nav{display:flex;gap:32px;font-size:15px}
+.hd nav a{opacity:.85}
+.hd nav a.on{opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+.hd .tel{margin-left:auto;font-weight:600;font-size:15px;white-space:nowrap}
+/* hero: full-bleed */
+.hero{position:relative;height:720px;color:#fff;background:#333 url(./hero.jpg) center 60%/cover}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 50%,rgba(0,0,0,.55))}
+.hero .w{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:72px}
+.hero h1{font-size:44px;font-weight:700}
+.hero p{margin:16px 0 32px;font-size:18px;opacity:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;background:var(--brand);color:#fff;font-weight:600;font-size:16px;align-self:flex-start}
+/* sections */
+.sec{padding:112px 0}
+.sec.alt{background:var(--bg2)}
+.tit{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;gap:24px}
+.tit h2{font-size:32px;font-weight:700}
+.tit p{margin:8px 0 0;color:var(--sub)}
+.tit .more{font-size:15px;color:var(--sub);white-space:nowrap}
+/* blog */
+.blog{display:grid;grid-template-columns:1.1fr 1fr;gap:48px}
+.feat img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px}
+.feat .cat,.row .cat{display:block;font-size:14px;font-weight:600;color:var(--brand);margin:24px 0 8px}
+.feat h3{font-size:24px;font-weight:700}
+.feat p,.row p{margin:8px 0 0;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.date{display:block;margin-top:16px;font-size:14px;color:#999}
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:1fr 152px;gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.row .cat{margin:0 0 4px}
+.row h3{font-size:18px;font-weight:700}
+.row p{font-size:15px}
+.row .date{margin-top:8px}
+.row img{width:152px;height:114px;object-fit:cover;border-radius:4px}
+.row:hover h3,.feat:hover h3{text-decoration:underline;text-underline-offset:4px}
+/* portfolio */
+.pf{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.pf figure{margin:0}
+.pf figure:nth-child(1){grid-column:span 8}
+.pf figure:nth-child(2){grid-column:span 4}
+.pf figure:nth-child(3),.pf figure:nth-child(4),.pf figure:nth-child(5){grid-column:span 4}
+.pf img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.pf figure:nth-child(1) img{aspect-ratio:16/10}
+.pf figure:nth-child(2) img{aspect-ratio:357/462}
+.pf figcaption{padding-top:16px;font-size:15px}
+.pf figcaption b{display:block;font-size:17px}
+.pf figcaption span{color:var(--sub)}
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+.steps li{counter-increment:s;padding-top:24px;border-top:2px solid var(--ink)}
+.steps li::before{content:counter(s)'단계';display:block;font-size:14px;font-weight:600;color:var(--brand);margin-bottom:8px}
+.steps h3{font-size:20px;margin-bottom:8px}
+.steps p{margin:0;color:var(--sub);font-size:15px}
+/* faq */
+.faq{max-width:880px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:24px 48px 24px 0;font-size:18px;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';position:absolute;right:8px;top:30px;width:9px;height:9px;border-right:2px solid #999;border-bottom:2px solid #999;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(-135deg);top:35px}
+details p{margin:0 0 24px;color:var(--sub)}
+/* contact */
+.ct{background:#2b2b2b;color:#fff;padding:96px 0}
+.ct .w{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.ct h2{font-size:30px;font-weight:700}
+.ct p{margin:8px 0 0;color:#bbb}
+.ct .tel{font-size:32px;font-weight:700;white-space:nowrap}
+.ft{background:#1f1f1f;color:#999;font-size:14px;padding:40px 0 48px;line-height:1.9}
+.ft b{color:#fff;font-size:16px}
+.ft .info span{margin-right:16px;display:inline-block}
+.ft small{display:block;margin-top:16px;color:#777;font-size:13px}
+@media (max-width:960px){
+ .hd nav{display:none}
+ .blog{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr;gap:32px 24px}
+}
+@media (max-width:640px){
+ body{font-size:15px}
+ .w{padding:0 20px}
+ .hd{position:static;color:var(--ink);border-bottom:1px solid var(--line)}
+ .hd .w{height:auto;flex-wrap:wrap;gap:0;padding-top:16px}
+ .logo{font-size:18px;padding-bottom:16px}
+ .hd .tel{font-size:14px;padding-bottom:16px;color:var(--brand)}
+ .hd nav{display:flex;order:3;width:100%;justify-content:space-between;gap:0;font-size:14px;padding:8px 0 12px}
+ .hd nav a.on{text-underline-offset:6px}
+ .hero{height:440px;background-position:40% center}
+ .hero .w{padding-bottom:32px}
+ .hero h1{font-size:26px}
+ .hero p{font-size:15px;margin:8px 0 24px}
+ .btn{height:48px;padding:0 24px;font-size:15px}
+ .sec{padding:56px 0}
+ .tit{margin-bottom:24px}
+ .tit h2{font-size:24px}
+ .tit p{font-size:14px}
+ .blog{gap:0}
+ .feat{display:none}
+ .row{grid-template-columns:1fr 104px;gap:16px;padding:20px 0}
+ .row img{width:104px;height:104px}
+ .row h3{font-size:16px}
+ .row p{font-size:14px}
+ .date{font-size:13px}
+ .pf{grid-template-columns:1fr 1fr;gap:24px 12px}
+ .pf figure:nth-child(n){grid-column:span 1}
+ .pf figure:nth-child(1){grid-column:1/-1}
+ .pf figure:nth-child(2){display:none}
+ .pf figcaption{padding-top:8px;font-size:13px}
+ .pf figcaption b{font-size:15px}
+ .steps{grid-template-columns:1fr;gap:24px}
+ summary{font-size:16px;padding:20px 40px 20px 0}
+ summary::after{top:26px}
+ details[open] summary::after{top:30px}
+ .ct{padding:56px 0}
+ .ct h2{font-size:22px}
+ .ct .tel{font-size:26px}
+ .ft{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="w">
+ <a class="logo" href="#">○○인테리어</a>
+ <nav><a href="#works">시공 사례</a><a href="#process">진행 과정</a><a class="on" href="#blog">블로그</a><a href="#faq">자주 묻는 질문</a><a href="#contact">견적 문의</a></nav>
+ <a class="tel" href="#contact">010-○○○○-○○○○</a>
+</div></header>
+
+<section class="hero"><div class="w">
+ <h1>욕실·주방 리모델링, ○○인테리어</h1>
+ <p>현장을 직접 재고, 공정표와 견적서를 함께 드립니다.</p>
+ <a class="btn" href="#contact">견적 문의하기</a>
+</div></section>
+
+<section class="sec" id="blog"><div class="w">
+ <div class="tit"><div><h2>블로그</h2><p>상담 때 많이 받는 질문에 현장 사진과 함께 답해 둡니다.</p></div><a class="more" href="#">전체 글 보기 ›</a></div>
+ <div class="blog">
+  <a class="feat" href="#"><img src="./bath.jpg" alt="리모델링을 마친 욕실 세면대" style="object-position:center 35%"><span class="cat">욕실</span><h3>욕실 타일, 덧방과 철거 중 어느 쪽이 맞을까요?</h3><p>기존 타일이 들떠 있는지, 바닥 높이에 여유가 있는지에 따라 달라집니다. 현장에서 두드려 보고 판단하는 기준을 정리했습니다.</p><span class="date">2026.12.09</span></a>
+  <div class="rows">
+   <a class="row" href="#"><div><span class="cat">주방</span><h3>싱크대만 바꿔도 상판까지 같이 교체해야 하나요?</h3><p>상판 재질과 싱크볼 크기에 따라 기존 상판을 살릴 수 있는 경우가 있습니다. 실측 때 확인하는 부분을 적었습니다.</p><span class="date">2026.11.28</span></div><img src="./tile.jpg" alt="주방 벽 서브웨이 타일" style="object-position:30% center"></a>
+   <a class="row" href="#"><div><span class="cat">공사 준비</span><h3>아파트 리모델링 전에 관리사무소에 무엇을 알려야 하나요?</h3><p>공사 신고서, 이웃 동의서, 엘리베이터 보양 일정을 미리 확인해 두면 공사가 중간에 멈추지 않습니다.</p><span class="date">2026.11.17</span></div><img src="./room.jpg" alt="철거를 마친 실내" style="object-position:center 60%"></a>
+   <a class="row" href="#"><div><span class="cat">욕실</span><h3>욕실 방수, 다시 해야 하는지 어떻게 알 수 있나요?</h3><p>아래층 천장 얼룩, 줄눈 사이로 스미는 물처럼 겉으로 보이는 신호부터 확인하는 순서를 정리했습니다.</p><span class="date">2026.11.05</span></div><img src="./work.jpg" alt="벽면 바탕을 손보는 작업자" style="object-position:center 60%"></a>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec alt" id="works"><div class="w">
+ <div class="tit"><div><h2>시공 사례</h2><p>욕실과 주방을 중심으로, 철거부터 마감까지 직접 맡은 현장입니다.</p></div></div>
+ <div class="pf">
+  <figure><img src="./hero.jpg" alt="원목 수납장과 샤워 부스를 설치한 욕실" style="object-position:center 55%"><figcaption><b>욕실 전체 리모델링</b><span>샤워 부스 · 원목 욕실장 · 바닥 타일</span></figcaption></figure>
+  <figure><img src="./cut.jpg" alt="자재를 재단하는 작업자"><figcaption><b>현장 재단</b><span>치수에 맞춰 현장에서 자릅니다</span></figcaption></figure>
+  <figure><img src="./bath.jpg" alt="벽 매립 수전과 사각 세면볼" style="object-position:70% center"><figcaption><b>세면대 교체</b><span>벽 매립 수전 · 사각 세면볼</span></figcaption></figure>
+  <figure><img src="./tile.jpg" alt="흰색 서브웨이 타일 벽"><figcaption><b>주방 벽 타일</b><span>서브웨이 타일 · 줄눈 마감</span></figcaption></figure>
+  <figure><img src="./room.jpg" alt="기존 마감재를 걷어 낸 철거 현장" style="object-position:center 70%"><figcaption><b>철거 공정</b><span>보양 후 기존 마감재 철거</span></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="sec" id="process"><div class="w">
+ <div class="tit"><div><h2>진행 과정</h2><p>공정이 끝날 때마다 사진으로 알려 드립니다.</p></div></div>
+ <ol class="steps">
+  <li><h3>상담·현장 실측</h3><p>원하는 범위를 듣고 치수와 배관 위치를 잽니다.</p></li>
+  <li><h3>견적·공정표</h3><p>공정별 금액과 날짜를 적은 견적서를 드립니다.</p></li>
+  <li><h3>철거·설비·방수</h3><p>철거 후 배관을 정리하고 방수층을 새로 만듭니다.</p></li>
+  <li><h3>마감·점검</h3><p>타일과 도기를 설치하고 함께 둘러보며 확인합니다.</p></li>
+ </ol>
+</div></section>
+
+<section class="sec alt" id="faq"><div class="w">
+ <div class="tit"><div><h2>자주 묻는 질문</h2></div></div>
+ <div class="faq">
+  <details open><summary>살면서 욕실 공사를 할 수 있나요?</summary><p>욕실이 두 개라면 한 곳씩 나눠 진행합니다. 하나뿐이라면 공정 일정을 미리 알려 드려 생활 계획을 세우실 수 있게 합니다.</p></details>
+  <details><summary>사진만 보고도 견적을 받을 수 있나요?</summary><p>대략적인 범위는 사진으로 상담할 수 있습니다. 철거 여부와 배관 상태에 따라 공사가 달라져 최종 견적은 실측 뒤에 드립니다.</p></details>
+  <details><summary>타일과 수전은 직접 골라도 되나요?</summary><p>됩니다. 샘플을 보여 드리고, 직접 사신 자재도 규격이 맞는지 먼저 확인한 뒤 시공합니다.</p></details>
+ </div>
+</div></section>
+
+<section class="ct" id="contact"><div class="w">
+ <div><h2>바꾸고 싶은 공간이 있다면 연락 주세요</h2><p>전화·문자·카카오톡으로 상담하고 실측 날짜를 잡습니다.</p></div>
+ <a class="tel" href="#">010-○○○○-○○○○</a>
+</div></section>
+<footer class="ft"><div class="w">
+ <b>○○인테리어</b>
+ <div class="info"><span>대표 ○○○</span><span>사업자등록번호 ○○○-○○-○○○○○</span><span>주소 ○○시 ○○구 ○○로</span><span>전화 010-○○○○-○○○○</span></div>
+ <small>업종별 홈페이지 예시입니다. 상호·연락처는 가렸습니다.</small>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>입주청소·이사청소 | ○○입주청소 (예시)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#17211e;--sub:#66726e;--line:#e2e8e5;--bg2:#eef5f2;--brand:#136b57}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:16px;line-height:1.7;color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;line-height:1.4;letter-spacing:-.025em}
+.w{max-width:1160px;margin:0 auto;padding:0 40px}
+.hd .w{display:flex;align-items:center;height:76px;gap:48px}
+.logo{font-size:21px;font-weight:800;color:var(--brand);white-space:nowrap}
+.hd nav{display:flex;gap:32px;font-size:15px}
+.hd nav a.on{color:var(--brand);font-weight:700;box-shadow:inset 0 -2px 0 var(--brand)}
+.hd .tel{margin-left:auto;font-weight:700;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;background:var(--brand);color:#fff;font-weight:700;border-radius:8px;white-space:nowrap}
+/* hero: photo left, text right */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;min-height:600px;background:var(--bg2)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:60% center}
+.hero .txt{padding:80px 64px;align-self:center;max-width:560px}
+.hero h1{font-size:40px;font-weight:800}
+.hero p{margin:20px 0 32px;color:#45524e;font-size:17px}
+.hero .sm{display:block;margin-top:16px;font-size:15px;color:var(--sub)}
+/* sections */
+.sec{padding:112px 0}
+.sec.alt{background:var(--bg2)}
+.tit{margin-bottom:40px}
+.tit h2{font-size:32px;font-weight:800}
+.tit p{margin:8px 0 0;color:var(--sub)}
+/* blog with category sidebar */
+.blog{display:grid;grid-template-columns:1fr 240px;gap:64px}
+.post{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:28px 0;border-bottom:1px solid var(--line)}
+.post:first-child{padding-top:0}
+.post img{width:200px;height:150px;object-fit:cover;border-radius:8px}
+.post .cat{font-size:14px;font-weight:700;color:var(--brand)}
+.post h3{font-size:20px;margin:4px 0 8px}
+.post p{margin:0;color:var(--sub);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post .date{display:block;margin-top:8px;font-size:14px;color:#98a29e}
+.post:hover h3{color:var(--brand)}
+.side h3{font-size:16px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.side ul{list-style:none;margin:0 0 32px;padding:0;font-size:15px}
+.side li a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.side li a:hover{color:var(--brand)}
+.side .btn{width:100%;height:48px;font-size:15px}
+/* scope */
+.scope{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.scope img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:20px}
+.scope h3{font-size:19px;margin-bottom:8px}
+.scope ul{margin:0;padding:0 0 0 18px;color:#45524e;font-size:15px}
+.scope li{padding:2px 0}
+.scope .noimg{background:#fff;border-radius:8px;padding:24px}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;padding:32px 24px 0 0}
+.steps li::before{content:counter(s)'.';display:block;font-size:28px;font-weight:800;color:var(--brand);margin-bottom:8px}
+.steps h3{font-size:19px;margin-bottom:8px}
+.steps p{margin:0;color:var(--sub);font-size:15px}
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 2fr;gap:64px}
+details{background:#fff;border-radius:8px;margin-bottom:8px}
+summary{list-style:none;cursor:pointer;padding:20px 48px 20px 24px;font-weight:700;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:24px;top:16px;font-size:22px;color:var(--brand)}
+details[open] summary::after{content:'−'}
+details p{margin:0;padding:0 24px 24px;color:var(--sub)}
+.ct{padding:96px 0;text-align:center}
+.ct h2{font-size:30px;font-weight:800}
+.ct p{color:var(--sub);margin:8px 0 32px}
+.ct .tel{display:block;font-size:36px;font-weight:800;color:var(--brand);margin-bottom:24px}
+.ft{background:var(--ink);color:#9aa5a1;padding:48px 0;font-size:14px;line-height:1.9}
+.ft b{color:#fff;font-size:17px}
+.ft .info span{display:inline-block;margin-right:16px}
+.ft small{display:block;margin-top:16px;font-size:13px;color:#7a8682}
+@media (max-width:960px){
+ .hd nav{display:none}
+ .hero{grid-template-columns:1fr}
+ .hero img{aspect-ratio:16/10;height:auto}
+ .hero .txt{padding:48px 40px}
+ .blog{grid-template-columns:1fr}
+ .scope{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .faq{grid-template-columns:1fr;gap:16px}
+}
+@media (max-width:640px){
+ body{font-size:15px}
+ .w{padding:0 20px}
+ .hd .w{height:auto;flex-wrap:wrap;gap:0;padding-top:16px}
+ .logo{font-size:19px;padding-bottom:12px}
+ .hd .tel{font-size:14px;padding-bottom:12px}
+ .hd nav{display:flex;order:3;width:100%;justify-content:space-between;gap:0;font-size:14px;border-top:1px solid var(--line);padding:10px 0}
+ .hero{min-height:0}
+ .hero img{aspect-ratio:4/3}
+ .hero .txt{padding:32px 20px 40px}
+ .hero h1{font-size:26px}
+ .hero p{font-size:15px;margin:12px 0 24px}
+ .hero .btn{width:100%}
+ .hero .sm{font-size:14px;text-align:center}
+ .sec{padding:56px 0}
+ .tit{margin-bottom:24px}
+ .tit h2{font-size:24px}
+ .tit p{font-size:14px}
+ .blog{gap:32px}
+ .post{grid-template-columns:96px 1fr;gap:16px;padding:16px 0}
+ .post img{width:96px;height:96px}
+ .post .cat,.post .date{font-size:13px}
+ .post h3{font-size:16px;margin:2px 0 4px}
+ .post p{font-size:14px}
+ .side{display:none}
+ .scope{gap:24px 12px}
+ .scope img{margin-bottom:12px}
+ .scope h3{font-size:16px}
+ .scope ul{font-size:14px}
+ .scope .noimg{padding:16px}
+ .steps{grid-template-columns:1fr}
+ .steps li{padding:20px 0 0;display:grid;grid-template-columns:40px 1fr}
+ .steps li::before{grid-row:1/3;font-size:22px}
+ summary{font-size:15.5px;padding:18px 44px 18px 18px}
+ summary::after{right:18px;top:13px}
+ details p{padding:0 18px 18px}
+ .ct{padding:56px 0}
+ .ct h2{font-size:22px}
+ .ct .tel{font-size:28px}
+ .ct .btn{width:100%}
+ .ft{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div class="w">
+ <a class="logo" href="#">○○입주청소</a>
+ <nav><a href="#scope">청소 범위</a><a href="#steps">진행 순서</a><a class="on" href="#blog">블로그</a><a href="#faq">자주 묻는 질문</a></nav>
+ <a class="tel" href="#ct">010-○○○○-○○○○</a>
+</div></header>
+
+<section class="hero">
+ <img src="./mop.jpg" alt="큰 창이 있는 밝은 거실에서 바닥을 닦는 사람">
+ <div class="txt">
+  <h1>짐 들어가기 전, 빈집일 때 깨끗하게</h1>
+  <p>새 아파트의 공사 먼지, 전에 살던 집의 묵은 때를 입주 전에 정리합니다. 평수와 입주 날짜를 알려 주시면 청소 날짜를 맞춰 드립니다.</p>
+  <a class="btn" href="#ct">청소 날짜 예약하기</a>
+  <span class="sm">전화 010-○○○○-○○○○ · 카카오톡 상담</span>
+ </div>
+</section>
+
+<section class="sec" id="blog"><div class="w">
+ <div class="tit"><h2>블로그</h2><p>예약 전화에서 자주 받는 질문을 글로 정리해 둡니다.</p></div>
+ <div class="blog">
+  <div>
+   <a class="post" href="#"><img src="./empty.jpg" alt="빈 아파트 거실" style="object-position:20% center"><div><span class="cat">입주청소</span><h3>입주청소는 이사 며칠 전에 하는 게 좋을까요?</h3><p>잔금일, 줄눈·탄성코트 같은 시공 일정과 겹치지 않게 날짜를 잡는 순서를 정리했습니다.</p><span class="date">2026.12.07</span></div></a>
+   <a class="post" href="#"><img src="./room.jpg" alt="밝은 원목 바닥의 빈 방" style="object-position:70% center"><div><span class="cat">새 아파트</span><h3>새 아파트 공사 먼지, 청소하면 얼마나 없어지나요?</h3><p>창틀 레일, 붙박이장 안쪽, 환풍기처럼 먼지가 쌓이는 곳과 청소 뒤에 환기하는 방법을 적었습니다.</p><span class="date">2026.11.26</span></div></a>
+   <a class="post" href="#"><img src="./bath.jpg" alt="닦아 낸 욕실 세면대" style="object-position:40% center"><div><span class="cat">체크리스트</span><h3>청소가 끝나고 무엇을 확인하면 되나요?</h3><p>욕실 줄눈, 주방 후드, 베란다 배수구처럼 함께 둘러볼 곳을 공간별로 정리한 확인 목록입니다.</p><span class="date">2026.11.15</span></div></a>
+  </div>
+  <aside class="side">
+   <h3>카테고리</h3>
+   <ul><li><a href="#">입주청소</a></li><li><a href="#">새 아파트</a></li><li><a href="#">이사청소</a></li><li><a href="#">체크리스트</a></li></ul>
+   <a class="btn" href="#">전체 글 보기</a>
+  </aside>
+ </div>
+</div></section>
+
+<section class="sec alt" id="scope"><div class="w">
+ <div class="tit"><h2>청소 범위</h2><p>현장 상태에 따라 더 볼 곳은 예약 때 미리 말씀드립니다.</p></div>
+ <div class="scope">
+  <div><img src="./empty.jpg" alt="빈 거실과 큰 창" style="object-position:30% center"><h3>거실·방</h3><ul><li>창틀과 방충망</li><li>몰딩·걸레받이</li><li>붙박이장 안쪽</li></ul></div>
+  <div><img src="./bath.jpg" alt="욕실 세면대와 수전" style="object-position:30% center"><h3>욕실</h3><ul><li>타일 줄눈 곰팡이</li><li>수전·거울 물때</li><li>배수구·환풍기</li></ul></div>
+  <div><img src="./room.jpg" alt="큰 유리문이 있는 방" style="object-position:85% center"><h3>베란다·창</h3><ul><li>샷시 레일 먼지</li><li>유리창 안쪽</li><li>바닥 배수구</li></ul></div>
+  <div class="noimg"><h3>주방·현관</h3><ul><li>후드 필터와 안쪽</li><li>싱크볼·배수구 물때</li><li>상부·하부장 안쪽</li><li>신발장 안팎</li><li>콘센트·스위치 커버</li></ul></div>
+ </div>
+</div></section>
+
+<section class="sec" id="steps"><div class="w">
+ <div class="tit"><h2>진행 순서</h2><p>청소가 끝나면 함께 둘러보며 빠진 곳이 없는지 확인합니다.</p></div>
+ <ol class="steps">
+  <li><h3>날짜 예약</h3><p>평수, 입주 날짜, 빈집이 되는 날을 알려 주세요.</p></li>
+  <li><h3>범위 확인</h3><p>스티커·곰팡이처럼 따로 볼 곳을 미리 확인합니다.</p></li>
+  <li><h3>공간별 청소</h3><p>위에서 아래로, 안쪽에서 바깥쪽 순서로 닦습니다.</p></li>
+  <li><h3>함께 점검</h3><p>같이 둘러보고 빠진 곳은 그 자리에서 다시 합니다.</p></li>
+ </ol>
+</div></section>
+
+<section class="sec alt" id="faq"><div class="w faq">
+ <div class="tit"><h2>자주 묻는 질문</h2></div>
+ <div>
+  <details open><summary>짐이 들어온 뒤에도 청소할 수 있나요?</summary><p>할 수 있지만 가구 뒤와 수납장 안쪽은 닦기 어렵습니다. 가능하면 빈집일 때 날짜를 잡으시길 권합니다.</p></details>
+  <details><summary>청소하는 동안 집에 있어야 하나요?</summary><p>시작할 때 출입 방법을 확인하고, 끝날 때 함께 점검해 주시면 됩니다. 중간에는 자리를 비우셔도 됩니다.</p></details>
+  <details><summary>도구와 세제는 준비해야 하나요?</summary><p>장비와 세제는 모두 가져갑니다. 물과 전기만 쓸 수 있으면 됩니다.</p></details>
+ </div>
+</div></section>
+
+<section class="ct" id="ct"><div class="w">
+ <h2>입주 날짜와 평수만 알려 주세요</h2>
+ <p>빈집이 되는 날과 이사 날짜 사이에 청소 일정을 맞춰 드립니다.</p>
+ <a class="tel" href="#">010-○○○○-○○○○</a>
+ <a class="btn" href="#">카카오톡으로 예약 문의</a>
+</div></section>
+<footer class="ft"><div class="w">
+ <b>○○입주청소</b>
+ <div class="info"><span>대표 ○○○</span><span>사업자등록번호 ○○○-○○-○○○○○</span><span>주소 ○○시 ○○구 ○○로</span><span>전화 010-○○○○-○○○○</span></div>
+ <small>업종별 홈페이지 예시입니다. 상호·연락처는 가렸습니다.</small>
+</div></footer>
+</body>
+</html>
