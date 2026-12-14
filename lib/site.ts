@@ -14,9 +14,9 @@ const SITES = {
     short: 'ONDA',
     logoMark: 'ONDA',
     logoText: '홈페이지 웹문서',
-    title: '홈페이지 제작·웹문서 대량제작·타지역서비스 | ONDA',
+    title: '서울·경기·인천 홈페이지제작업체·홈페이지만들기·웹사이트제작 | ONDA',
     description:
-      '업종 전용 홈페이지와 지역×서비스 웹문서 대량제작, 타지역서비스. 네이버·구글 등록까지 직접, 홈페이지 30만원부터.',
+      '서울·경기·인천 홈페이지제작업체 ONDA. 홈페이지만들기부터 웹사이트제작, 검색 페이지 대량 제작까지. 클릭당 광고비 없이 검색 손님을 받으세요',
     ogImage: '/og/main.jpg',
     landing: false, // 하위 페이지 있음
     index: true, // 검색 등록

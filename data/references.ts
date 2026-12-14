@@ -5,8 +5,8 @@ export const REFERENCES: Reference[] = [
   // { industry: '보관이사', region: '경기 ○○시', name: '○○보관이사', img: '/refs/sample.jpg' },
 ];
 
-// 실제 고객사 사례 — ONDA가 웹문서를 제작한 고객사 2곳(업체명 비공개)의 네이버 서치어드바이저 캡처(2026.11.01 기준, 최근 30일). 숫자는 캡처 그대로.
+// 실제 고객사 사례 — ONDA가 웹문서를 제작한 고객사 2곳(업체명 비공개)의 네이버 서치어드바이저 캡처(2026.12.13 기준, 최근 30일). 숫자는 캡처 그대로.
 export const CASES = [
-  { id: 'A', img: '/refs/case-a.png', clicks: '300', imp: '2.5만', clickUp: '+126.9%', impUp: '+337.3%' },
-  { id: 'B', img: '/refs/case-b.png', clicks: '456', imp: '9.7천', clickUp: '+126.2%', impUp: '+199.9%' },
+  { id: 'A', img: '/refs/case-a.png', clicks: '780', imp: '4.0만', clickUp: '+405.8%', impUp: '+220%' },
+  { id: 'B', img: '/refs/case-b.png', clicks: '730', imp: '3.0만', clickUp: '+389.9%', impUp: '+304.2%' },
 ];

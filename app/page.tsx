@@ -204,11 +204,11 @@ export default function Home() {
               </li>
               <li>
                 <b>노출 = 검색 결과에 보인 횟수</b>
-                <span>고객사 A는 한 달 동안 검색 결과에 2.5만 번 보였습니다. 지난달보다 337.3% 늘어난 숫자입니다. 페이지 수가 늘어난 만큼 보이는 검색어가 늘었기 때문입니다.</span>
+                <span>고객사 A는 한 달 동안 검색 결과에 4.0만 번 보였습니다. 지난달보다 220% 늘어난 숫자입니다. 페이지 수가 늘어난 만큼 보이는 검색어가 늘었기 때문입니다.</span>
               </li>
               <li>
                 <b>클릭 = 손님이 눌러 들어온 횟수</b>
-                <span>그 가운데 300번이 실제 방문으로 이어졌습니다(지난달 대비 +126.9%). 검색광고였다면 클릭마다 비용이 나갔을 방문입니다.</span>
+                <span>그 가운데 780번이 실제 방문으로 이어졌습니다(지난달 대비 +405.8%). 검색광고였다면 클릭마다 비용이 나갔을 방문입니다.</span>
               </li>
               <li>
                 <b>들어온 손님은 전화·카톡으로 문의합니다</b>
@@ -216,7 +216,7 @@ export default function Home() {
               </li>
             </ol>
           </div>
-          <p className="effect-cap">아래는 두 고객사의 네이버 서치어드바이저 화면입니다. 최근 30일, 2026.11.01 기준. 업체명과 키워드는 가렸습니다.</p>
+          <p className="effect-cap">아래는 두 고객사의 네이버 서치어드바이저 화면입니다. 최근 30일, 2026.12.13 기준. 업체명과 키워드는 가렸습니다.</p>
           <div className="cases">
             {CASES.map((c) => (
               <figure className="case" key={c.id} data-reveal>
@@ -224,7 +224,7 @@ export default function Home() {
                   <span>고객사 {c.id} · ○○ 업종</span>
                   <div><b>{c.impUp}</b><small>지난달 대비 노출</small></div>
                 </div>
-                <img src={c.img} width={507} height={472} loading="lazy" alt={`웹문서 고객사 ${c.id} 네이버 서치어드바이저 노출·클릭 현황 — 최근 30일 노출 ${c.imp}, 클릭 ${c.clicks}`} />
+                <img src={c.img} width={744} height={310} loading="lazy" alt={`웹문서 고객사 ${c.id} 네이버 서치어드바이저 노출·클릭 현황 — 최근 30일 노출 ${c.imp}, 클릭 ${c.clicks}`} />
                 <figcaption>최근 30일 노출 <b>{c.imp}</b> · 클릭 <b>{c.clicks}</b> · 클릭 증가 <b>{c.clickUp}</b></figcaption>
               </figure>
             ))}
