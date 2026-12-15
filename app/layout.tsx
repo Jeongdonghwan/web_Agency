@@ -115,12 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </a>
           )}
         </div>
-        {/* 메타 픽셀: 스크립트 꺼진 브라우저용 (web.jd8 만) */}
-        {SITE.key === 'jd8' && (
-          <>
-            <noscript><img height={1} width={1} style={{ display: 'none' }} alt="" src="https://www.facebook.com/tr?id=3266520493548362&ev=PageView&noscript=1" /></noscript>
-          </>
-        )}
+        {/* 메타 픽셀 noscript 이미지는 넣지 않는다 — 스크립트가 켜진 브라우저에서도 요청이 나가 PageView 가 두 번 찍힌다 */}
         {/* 전화·문자·카톡 링크 클릭을 같은 사이트 /_t 로 기록(운영 대시보드) + 메타 픽셀이 있으면 Contact 이벤트 */}
         <script dangerouslySetInnerHTML={{ __html: "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',k=h.indexOf('tel:')===0?'tel':h.indexOf('sms:')===0?'sms':/kakao/.test(h)?'kakao':'';if(k&&navigator.sendBeacon)navigator.sendBeacon('/_t?e='+k+'&p='+encodeURIComponent(location.pathname));if((k==='tel'||k==='kakao')&&window.fbq)fbq('track','Contact',{method:k==='tel'?'phone':'kakao'})},true)" }} />
         <Motion />
