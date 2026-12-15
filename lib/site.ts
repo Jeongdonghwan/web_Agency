@@ -17,7 +17,7 @@ const SITES = {
     title: '서울·경기·인천 홈페이지제작업체·홈페이지만들기·웹사이트제작 | ONDA',
     description:
       '서울·경기·인천 홈페이지제작업체 ONDA. 홈페이지만들기부터 웹사이트제작, 검색 페이지 대량 제작까지. 클릭당 광고비 없이 검색 손님을 받으세요',
-    ogImage: '/og/main.jpg',
+    ogImage: '/og/onda.jpg',
     landing: false, // 하위 페이지 있음
     index: true, // 검색 등록
     theme: 'theme-onda',
