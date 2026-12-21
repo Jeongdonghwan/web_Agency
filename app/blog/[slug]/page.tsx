@@ -79,7 +79,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
           ))}
         </div>
 
-        <TopPromo />
+        {!post.tags.includes('업체소개') && <TopPromo />}{/* 업체 소개 글에는 상단 제작 안내를 넣지 않는다 (2026-12-21) */}
 
         <article className="prose" dangerouslySetInnerHTML={{ __html: html }} />
 
