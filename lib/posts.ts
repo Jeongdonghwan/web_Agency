@@ -46,9 +46,11 @@ export function getAllPosts(): Post[] {
   if (cache) return cache;
   if (!fs.existsSync(POSTS_DIR)) return (cache = []);
   const files = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith('.md'));
+  const today = process.env.BUILD_DATE || new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
   cache = files
     .map((f) => parsePostFile(path.join(POSTS_DIR, f)))
-    .filter((p) => !p.draft)
+    // 날짜가 오늘(KST)보다 뒤인 글은 빌드에서 뺀다 — 미리 써 둔 글이 그 날짜에 열리게
+    .filter((p) => !p.draft && String(p.date).slice(0, 10) <= today)
     .sort((a, b) => (a.date < b.date ? 1 : -1));
   return cache;
 }
